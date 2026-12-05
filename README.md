@@ -1,4 +1,9 @@
-## Flood Fill (HackTheRidge 2026)
+## Fludder (HackTheRidge 2026)
+
+## Agentic Fractaling
+
+Fludder's framework. A planner model scans your project and sizes the job (trivial, small, medium, large), then builds only as big a tree as it needs: lead models turn their slice into precise tasks, and small worker models write the code in parallel, each with only the files it needs. The same split repeats at every level. In our example setup (Claude), Opus 5.5 plans and leads, Haiku 5.5 writes the code, and Fable 5.2 handles escalations. On our live runs this cut cost 68-89% and estimated water 59-70% versus one big model producing the same tokens.
+
 
 A big model plans and small models type. Each agent is a cloud over Iroquois Ridge High School, and the clouds rain and flood the school as tokens burn.
 1. Requirements: macOS, Bun, Python 3.11+, and a logged-in Claude Code (`claude auth login`). No API key is needed, because live runs use opencode's native `claude-agent` provider.
@@ -14,7 +19,7 @@ A big model plans and small models type. Each agent is a cloud over Iroquois Rid
 
 - `./station.sh`: web app at http://localhost:3000, with opencode (:4096) and the engine (:8787) started alongside it.
 - `./station.sh desktop`: Electron dev app. It starts opencode :4096 and the engine :8787 itself.
-- `./station.sh app`: builds an unsigned arm64 `.app` and installs it to `~/Applications/Flood Fill.app`. The app starts its own servers.
+- `./station.sh app`: builds an unsigned arm64 `.app` and installs it to `~/Applications/Fludder.app`. The app starts its own servers.
 
 Desktop logs land in `logs/desktop-*.log`. The composer "+" opens the harness switcher. The FOLDER chip picks the project folder that workers write into.
 

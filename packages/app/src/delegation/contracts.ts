@@ -1,4 +1,4 @@
-// FROZEN shared contracts for Flood Fill. Do not change without the delegator.
+// FROZEN shared contracts for Fludder. Do not change without the delegator.
 import type { JSX } from "solid-js"
 import type * as THREE from "three"
 

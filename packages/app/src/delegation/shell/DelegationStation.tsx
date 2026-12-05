@@ -66,7 +66,7 @@ export function DelegationStation() {
       <header class="ds-bar ds-bar--left">
         <div class="cr ds-brand">
           <span class="ds-brand-drop" />
-          Flood Fill
+          Fludder
         </div>
         <ChromeButton icon="home" onClick={showHome}>
           Home
@@ -105,7 +105,7 @@ export function DelegationStation() {
         <ChromeIconButton icon="gear" label="Settings" onClick={openSettings} />
       </div>
       <div class="ds-stage" classList={{ "ds-stage--docked": docked() }}>
-        <h1 class="ds-title">Flood Fill</h1>
+        <h1 class="ds-title">Fludder</h1>
         <p class="ds-subtitle">Big model plans. Small models type. Less water, same code.</p>
         <Composer onSubmit={onSubmit} />
       </div>

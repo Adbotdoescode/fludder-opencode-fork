@@ -1,4 +1,4 @@
-/* Flood Fill chrome kit: one liquid-metal look for every surface that is not the 3D scene.
+/* Fludder chrome kit: one liquid-metal look for every surface that is not the 3D scene.
    Everything hangs off the .cr class: a pale surface plus a thin chrome rim (::before ring) whose iridescent
    highlights slide slowly and lean towards the pointer (pointer.ts writes --cr-px / --cr-py / --cr-near / --cr-shift).
    Rules:

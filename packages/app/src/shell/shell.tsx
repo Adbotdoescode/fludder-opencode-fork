@@ -94,7 +94,7 @@ function SettingsWindowShell(props: ParentProps) {
         "--shell-bottom-inset": "8px",
       }}
     >
-      <Title>{`${language.t("sidebar.settings")} · Flood Fill`}</Title>
+      <Title>{`${language.t("sidebar.settings")} · Fludder`}</Title>
       <Show when={customTitlebar()}>
         <header
           data-slot="settings-window-titlebar"

@@ -3,7 +3,7 @@ import en from "./en"
 type Keys = keyof typeof en
 
 export const dict = {
-  "desktop.menu.app": "Flood Fill",
+  "desktop.menu.app": "Fludder",
   "desktop.menu.file": "Dosya",
   "desktop.menu.edit": "Düzen",
   "desktop.menu.view": "Görünüm",
@@ -43,11 +43,11 @@ export const dict = {
   "desktop.menu.nextProject": "Sonraki proje",
   "desktop.menu.minimize": "Simge durumuna küçült",
   "desktop.menu.maximize": "Ekranı kapla",
-  "desktop.menu.documentation": "Flood Fill belgeleri",
+  "desktop.menu.documentation": "Fludder belgeleri",
   "desktop.menu.supportForum": "Destek forumu",
   "desktop.menu.shareFeedback": "Geri bildirim paylaş",
   "desktop.menu.reportBug": "Hata bildir",
-  "desktop.menu.ariaLabel": "Flood Fill menüsü",
+  "desktop.menu.ariaLabel": "Fludder menüsü",
 
   "desktop.cli.installed.title": "CLI yüklendi",
   "desktop.cli.installed.message":
@@ -59,9 +59,9 @@ export const dict = {
   "desktop.recovery.action.exportLogs": "Günlükleri dışa aktar",
   "desktop.recovery.action.keepWaiting": "Beklemeye devam et",
   "desktop.recovery.action.quit": "Çık",
-  "desktop.recovery.loadFailed": "Flood Fill yüklenemedi",
-  "desktop.recovery.terminated": "Flood Fill penceresi beklenmedik şekilde sonlandırıldı",
-  "desktop.recovery.unresponsive": "Flood Fill yanıt vermiyor",
+  "desktop.recovery.loadFailed": "Fludder yüklenemedi",
+  "desktop.recovery.terminated": "Fludder penceresi beklenmedik şekilde sonlandırıldı",
+  "desktop.recovery.unresponsive": "Fludder yanıt vermiyor",
   "desktop.recovery.unresponsive.detail":
     "Uygulamayı yeniden başlatabilir, günlükleri açabilir veya beklemeye devam edebilirsiniz.",
   "desktop.recovery.loadFailed.detail": "Pencere: {{window}}\nURL: {{url}}\nHata: {{code}} {{description}}",
@@ -166,7 +166,7 @@ export const dict = {
   "dialog.model.manage": "Modelleri yönet",
   "dialog.model.manage.description": "Model seçicide hangi modellerin görüneceğini özelleştirin.",
 
-  "dialog.model.unpaid.freeModels.title": "Flood Fill tarafından sunulan ücretsiz modeller",
+  "dialog.model.unpaid.freeModels.title": "Fludder tarafından sunulan ücretsiz modeller",
   "dialog.model.unpaid.addMore.title": "Popüler sağlayıcılardan daha fazla model ekleyin",
   "dialog.model.unpaid.viewMoreProviders": "70'ten fazla sağlayıcı daha görüntüle",
 
@@ -178,7 +178,7 @@ export const dict = {
   "provider.connect.status.waiting": "Yetkilendirme bekleniyor",
   "provider.connect.status.failed": "Yetkilendirme başarısız: {{error}}",
   "provider.connect.apiKey.description":
-    "{{provider}} hesabınızı bağlamak ve Flood Fill'da {{provider}} modellerini kullanmak için API anahtarınızı girin.",
+    "{{provider}} hesabınızı bağlamak ve Fludder'da {{provider}} modellerini kullanmak için API anahtarınızı girin.",
   "provider.connect.apiKey.label": "{{provider}} API anahtarı",
   "provider.connect.apiKey.placeholder": "API anahtarı",
   "provider.connect.apiKey.required": "API anahtarı gerekli",
@@ -307,7 +307,7 @@ export const dict = {
   "error.page.action.checking": "Kontrol ediliyor…",
   "error.page.action.checkUpdates": "Güncellemeleri kontrol et",
   "error.page.action.updateTo": "{{version}} sürümüne güncelle",
-  "error.page.report.prefix": "Lütfen bu hatayı Flood Fill ekibine",
+  "error.page.report.prefix": "Lütfen bu hatayı Fludder ekibine",
   "error.page.report.discord": "Discord üzerinden bildirin",
   "error.page.version": "Sürüm: {{version}}",
 
@@ -326,7 +326,7 @@ export const dict = {
   "error.chain.modelNotFound": "Model bulunamadı: {{provider}}/{{model}}",
   "error.chain.checkConfig": "Yapılandırma dosyanızdaki (opencode.json) sağlayıcı/model adlarını kontrol edin",
   "error.chain.mcpFailed":
-    'MCP sunucusu "{{name}}" çalıştırılamadı. Not: Flood Fill henüz MCP kimlik doğrulamasını desteklemiyor.',
+    'MCP sunucusu "{{name}}" çalıştırılamadı. Not: Fludder henüz MCP kimlik doğrulamasını desteklemiyor.',
   "error.chain.providerAuthFailed": "Sağlayıcı kimlik doğrulaması başarısız ({{provider}}): {{message}}",
   "error.chain.providerInitFailed":
     '"{{provider}}" sağlayıcısı başlatılamadı. Kimlik bilgilerini ve yapılandırmayı kontrol edin.',
@@ -421,7 +421,7 @@ export const dict = {
   "settings.general.section.sounds": "Ses efektleri",
 
   "settings.general.row.language.title": "Dil",
-  "settings.general.row.language.description": "Flood Fill'un görünüm dilini değiştirin",
+  "settings.general.row.language.description": "Fludder'un görünüm dilini değiştirin",
   "settings.general.row.shell.title": "Terminal Kabuğu",
   "settings.general.row.shell.description":
     "Terminalinizde kullanılacak kabuğu seçin. Uyumlu kabuklar, ajan araç çağrılarında da kullanılır.",
@@ -429,9 +429,9 @@ export const dict = {
   "settings.general.row.shell.terminalOnly": "yalnızca terminal",
   "settings.general.row.colorScheme.title": "Renk şeması",
   "settings.general.row.colorScheme.description":
-    "Flood Fill'un sistem, açık veya koyu temayı takip etip etmeyeceğini seçin",
+    "Fludder'un sistem, açık veya koyu temayı takip etip etmeyeceğini seçin",
   "settings.general.row.theme.title": "Tema",
-  "settings.general.row.theme.description": "Flood Fill'un temasını özelleştirin.",
+  "settings.general.row.theme.description": "Fludder'un temasını özelleştirin.",
   "settings.general.row.font.title": "Kod yazı tipi",
   "settings.general.row.font.description": "Kod bloklarında kullanılan yazı tipini özelleştirin",
   "settings.general.row.terminalFont.title": "Terminal yazı tipi",
@@ -626,7 +626,7 @@ export const dict = {
   "command.project.copyID": "Proje kimliğini kopyala",
   "command.session.copyID": "Oturum kimliğini kopyala",
   "server.row.incompatible":
-    "Bu sunucu, bu uygulamayla uyumlu olmayan Flood Fill {{version}} sürümünü çalıştırıyor. Devam etmek için Flood Fill V2'ye yükseltin.",
+    "Bu sunucu, bu uygulamayla uyumlu olmayan Fludder {{version}} sürümünü çalıştırıyor. Devam etmek için Fludder V2'ye yükseltin.",
   "toast.session.copyID.failed.title": "Oturum kimliği kopyalanamadı",
   "toast.session.copyID.failed.description": "Oturum kimliği kopyalanırken bir hata oluştu",
   "toast.project.copyID.failed.title": "Proje kimliği kopyalanamadı",
@@ -636,7 +636,7 @@ export const dict = {
   "error.page.action.reload": "Yeniden yükle",
   "session.error.incompatible": "Bu sunucu sürümü desteklenmiyor",
   "session.error.incompatible.description":
-    "{{server}}, bu uygulamayla uyumlu olmayan Flood Fill {{version}} sürümünü çalıştırıyor. Devam etmek için sunucuyu Flood Fill V2'ye yükseltin.",
+    "{{server}}, bu uygulamayla uyumlu olmayan Fludder {{version}} sürümünü çalıştırıyor. Devam etmek için sunucuyu Fludder V2'ye yükseltin.",
   "session.background.moveInline": "Çalışan işi arka plana taşımak için {{keybind}} tuşuna basın",
 
   "command.session.background": "Arka plana taşı",
@@ -748,8 +748,8 @@ export const dict = {
   "settings.about.firstPublished": "İlk olarak Missouri, ABD'de yayınlandı",
   "settings.about.firstIllustrated": "İlk kez Londra, İngiltere'de resmedildi",
   "settings.about.website": "www.opencode.ai",
-  "settings.about.description": "Flood Fill, açık kaynak kodlama aracısı",
-  "settings.about.trademark": "Flood Fill, Anomaly Innovations, Inc.'in tescilli ticari markasıdır.",
+  "settings.about.description": "Fludder, açık kaynak kodlama aracısı",
+  "settings.about.trademark": "Fludder, Anomaly Innovations, Inc.'in tescilli ticari markasıdır.",
   "settings.about.typeset": "Inter ve OpenMono'da dizgi",
   "settings.about.tagline": "Yapay zeka siz olmadan mükemmel yazılım geliştiremez",
   "settings.about.copyright": "© Anomaly Innovations, Inc.",
@@ -791,7 +791,7 @@ export const dict = {
   "server.connect.scan": "QR kodunu tarayın",
   "server.connect.scan.description": "Kameranızı opencode pair tarafından gösterilen QR koduna doğrultun.",
   "server.connect.scan.invalid":
-    "Bu bir Flood Fill eşleştirme kodu değildir. opencode pair tarafından gösterilen kodu tarayın.",
+    "Bu bir Fludder eşleştirme kodu değildir. opencode pair tarafından gösterilen kodu tarayın.",
   "server.connect.camera": "Kamera eşleniyor",
   "server.connect.camera.starting": "Kamera açılıyor…",
   "server.connect.mixedContent":
@@ -827,18 +827,18 @@ export const dict = {
     "Temsilcilerin web'de arama yapmak için kullanacağı arama sağlayıcısını seçin",
   "settings.projects.search.placeholder": "Proje ara",
   "project.settings.name.title": "Proje adı",
-  "project.settings.name.description": "Flood Fill genelinde bu proje için gösterilen ad",
+  "project.settings.name.description": "Fludder genelinde bu proje için gösterilen ad",
   "project.settings.icon.description": "Önerilen: 128×128 piksel. Bir görseli yüklemek için tıklayın veya sürükleyin.",
   "project.settings.color.description": "Özel bir görüntü ayarlanmadığında proje simgesi için kullanılır",
   "project.settings.worktree.startup.description": "Yeni bir çalışma ağacı oluşturulduktan sonra bir kez çalıştırılır",
   "project.settings.worktree.startup.hint.base": "Temel çalışma ağacı için $OPENCODE_WORKTREE_BASE kullanın.",
   "project.settings.worktree.startup.hint.new": "Yeni çalışma ağacı için $OPENCODE_WORKTREE_PATH'yi kullanın.",
   "project.settings.extensions.empty.mcps.title": "Henüz MCPs yok",
-  "project.settings.extensions.empty.mcps.description": "Flood Fill tarafından kullanılabilen MCPs burada görünecek",
+  "project.settings.extensions.empty.mcps.description": "Fludder tarafından kullanılabilen MCPs burada görünecek",
   "project.settings.extensions.empty.plugins.title": "Henüz eklenti yok",
-  "project.settings.extensions.empty.plugins.description": "Flood Fill'de kullanılabilen eklentiler burada görünecek",
+  "project.settings.extensions.empty.plugins.description": "Fludder'de kullanılabilen eklentiler burada görünecek",
   "project.settings.extensions.empty.skills.title": "Henüz beceri yok",
-  "project.settings.extensions.empty.skills.description": "Flood Fill'nin kullanabileceği beceriler burada görünecek",
+  "project.settings.extensions.empty.skills.description": "Fludder'nin kullanabileceği beceriler burada görünecek",
   "project.settings.extensions.lsp.configured": "Yapılandırılmış dil sunucuları",
   "project.settings.extensions.lsp.status.enabled": "Yapılandırmada etkinleştirildi",
   "project.settings.extensions.lsp.status.disabled": "Yapılandırmada devre dışı bırakıldı",
@@ -858,7 +858,7 @@ export const dict = {
   "settings.timeline.collapsed.label": "{{activity}} çöktü",
   "session.new.workspace.search.empty": "Eşleşen çalışma ağacı yok",
   "settings.workspaces.description": "Çalışma ağaçlarını inceleyin ve disk kullanımını yönetin",
-  "settings.workspaces.empty.description": "Flood Fill'de oluşturulan çalışma ağaçları burada görünecek",
+  "settings.workspaces.empty.description": "Fludder'de oluşturulan çalışma ağaçları burada görünecek",
   "settings.workspaces.sessions.filtered.one": "{{count}} oturumu",
   "settings.workspaces.sessions.filtered.other": "{{count}} oturumları",
   "settings.workspaces.deleteAll.confirm.one": "Bu, {{count}} seçili çalışma ağacını kalıcı olarak silecektir.",
@@ -908,22 +908,22 @@ export const dict = {
   "voice.captions.hide": "Altyazıları gizle",
   "voice.connecting": "Bağlanıyor…",
   "voice.you": "Siz:",
-  "voice.assistant": "Flood Fill:",
+  "voice.assistant": "Fludder:",
   "voice.failure.unavailable": "Sesli aramalar için bu sunucuda bir OpenAI API anahtarı gerekir.",
   "voice.failure.microphone": "Arama yapmak için mikrofon erişimi gerekir.",
   "voice.failure.dropped": "Arama kesildi.",
   "voice.failure.connection": "Arama bağlanamadı.",
-  "desktop.microphoneUsage": "Flood Fill, sesli aramalar için mikrofonunuzu kullanır.",
+  "desktop.microphoneUsage": "Fludder, sesli aramalar için mikrofonunuzu kullanır.",
   "desktop.documentsFolderUsage":
-    "Flood Fill, açtığınız projeler ve orada çalıştırdığınız komutlar için Belgeler klasörünüzdeki dosyaları kullanır.",
+    "Fludder, açtığınız projeler ve orada çalıştırdığınız komutlar için Belgeler klasörünüzdeki dosyaları kullanır.",
   "desktop.desktopFolderUsage":
-    "Flood Fill, açtığınız projeler ve orada çalıştırdığınız komutlar için Masaüstünüzdeki dosyaları kullanır.",
+    "Fludder, açtığınız projeler ve orada çalıştırdığınız komutlar için Masaüstünüzdeki dosyaları kullanır.",
   "desktop.downloadsFolderUsage":
-    "Flood Fill, açtığınız projeler ve orada çalıştırdığınız komutlar için İndirilenler klasörünüzdeki dosyaları kullanır.",
+    "Fludder, açtığınız projeler ve orada çalıştırdığınız komutlar için İndirilenler klasörünüzdeki dosyaları kullanır.",
   "desktop.networkVolumesUsage":
-    "Flood Fill, açtığınız projeler ve orada çalıştırdığınız komutlar için ağ birimlerindeki dosyaları kullanır.",
+    "Fludder, açtığınız projeler ve orada çalıştırdığınız komutlar için ağ birimlerindeki dosyaları kullanır.",
   "desktop.removableVolumesUsage":
-    "Flood Fill, açtığınız projeler ve orada çalıştırdığınız komutlar için çıkarılabilir birimlerdeki dosyaları kullanır.",
+    "Fludder, açtığınız projeler ve orada çalıştırdığınız komutlar için çıkarılabilir birimlerdeki dosyaları kullanır.",
   "desktop.contextMenu.spellcheck": "Yazım denetimi",
   "desktop.contextMenu.spellcheckLanguages": "Yazım Denetimi Dilleri",
   "session.location.unavailable": "Oturum konumu kullanılamıyor",
@@ -936,7 +936,7 @@ export const dict = {
   "session.location.moveFailed": "Oturum taşınamadı",
   "server.thisComputer": "Bu bilgisayar",
   "command.provider.connect.description":
-    "Flood Fill Go, Flood Fill Console veya başka bir model sağlayıcısında oturum açın",
+    "Fludder Go, Fludder Console veya başka bir model sağlayıcısında oturum açın",
   "command.config.reload": "Yapılandırmayı yeniden yükle",
   "command.config.reload.description":
     "Ajanları, komutları, becerileri, MCP sunucularını ve eklentileri yapılandırmanızdan yeniden yükleyin",
@@ -944,7 +944,7 @@ export const dict = {
   "command.config.reload.done": "Yapılandırma yeniden yüklendi",
   "command.config.reload.failed": "Yapılandırma yeniden yüklenemedi",
   "command.usage.view": "Kullanımı görüntüle",
-  "command.usage.view.description": "Flood Fill Go kotanızı ve Console bütçelerinizi görün",
+  "command.usage.view.description": "Fludder Go kotanızı ve Console bütçelerinizi görün",
   "command.session.branch.choose": "Temel dalı seç",
   "session.location.toggle": "Oturum konumunu aç/kapat",
   "command.commands.search": "Komut ara",
@@ -965,7 +965,7 @@ export const dict = {
   "palette.group.settings": "Ayarlar",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Entegrasyonlar",
-  "dialog.provider.description": "Flood Fill'un kullanabilmesi için hizmetleri bağlayın.",
+  "dialog.provider.description": "Fludder'un kullanabilmesi için hizmetleri bağlayın.",
   "dialog.provider.group.services": "Hizmetler",
   "dialog.provider.environmentOnly": "Yalnızca ortam",
   "dialog.provider.signInRequired": "Oturum açılması gerekiyor →",
@@ -992,11 +992,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Bağlan",
   "provider.connect.breadcrumb.label": "Bağlantı adımları",
   "provider.connect.methods.description": "{{provider}} için bağlantı yöntemini seçin.",
-  "provider.connect.opencode.name": "Flood Fill",
-  "provider.connect.opencode.freeName": "Flood Fill Free",
+  "provider.connect.opencode.name": "Fludder",
+  "provider.connect.opencode.freeName": "Fludder Free",
   "provider.connect.console.retry": "Tekrar dene",
   "provider.connect.console.serviceKeyDescription":
-    "Flood Fill Console'dan alınan bir hizmet hesabı API anahtarıyla bağlanın.",
+    "Fludder Console'dan alınan bir hizmet hesabı API anahtarıyla bağlanın.",
   "provider.connect.console.instructions":
     "Tarayıcınızda devam edin. Orada gösterilen kodun aşağıdakiyle eşleştiğini doğrulayın.",
   "provider.connect.console.deviceCode": "Cihaz kodu",
@@ -1019,7 +1019,7 @@ export const dict = {
   "provider.connect.models.description": "Başlamak için bir model seçin. Modeli istediğiniz zaman değiştirebilirsiniz.",
   "provider.connect.models.available": "Kullanılabilir modeller",
   "provider.connect.chatgptWelcome.title": "ChatGPT bağlandı",
-  "provider.connect.chatgptWelcome.description": "Flood Fill'daki uygun istekler ChatGPT planınızı kullanabilir.",
+  "provider.connect.chatgptWelcome.description": "Fludder'daki uygun istekler ChatGPT planınızı kullanabilir.",
   "provider.connect.chatgptWelcome.usage": "Kullanımı ChatGPT ayarlarından yönetin",
   "provider.connect.chatgptWelcome.confirm": "Anladım",
   "provider.connect.models.list": "{{provider}} üzerinden kullanılabilir modeller",
@@ -1029,14 +1029,14 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Kapat",
   "provider.connect.console.refreshFailed":
     "Hesabınız bağlandı ancak modelleriniz yüklenemedi. Yenilemek için tekrar deneyin.",
-  "provider.connect.console.connected": "Flood Fill bağlandı",
+  "provider.connect.console.connected": "Fludder bağlandı",
   "provider.connect.console.noModels":
     "Hesabınız bağlandı ancak bu Console çalışma alanında kullanılabilir model yok. Kurulumunu Console'da kontrol edip yenileyin.",
   "provider.connect.console.refresh": "Modelleri yenile",
   "provider.connect.console.openingBrowser": "Tarayıcı açılıyor",
   "provider.connect.remote.label": "{{server}} üzerinde",
   "provider.connect.remote.description":
-    "Flood Fill kimlik bilgileriniz bu sunucuda saklanacak. Modeller bu sunucu üzerinden kullanılabilir olacak.",
+    "Fludder kimlik bilgileriniz bu sunucuda saklanacak. Modeller bu sunucu üzerinden kullanılabilir olacak.",
   "provider.connect.claudeAgent.description":
     "Claude planınızı veya başka bir Claude Code oturumunu kullanın. Önce Claude Code'u yükleyip oturum açın.",
   "provider.connect.claudeAgent.install": "Claude Code'u yükle",
@@ -1068,7 +1068,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Tarayıcınız açılamadı. Tekrar denemek için Tarayıcıyı aç'ı seçin.",
   "provider.connect.oauth.paste.toggle": "Başka bir cihazdan mı oturum açıyorsunuz?",
   "provider.connect.oauth.paste.description":
-    "Tarayıcınız Flood Fill'u çalıştıran makineye erişemiyorsa, yönlendirildiği URL'yi yapıştırın.",
+    "Tarayıcınız Fludder'u çalıştıran makineye erişemiyorsa, yönlendirildiği URL'yi yapıştırın.",
   "provider.connect.oauth.expired": "Yetkilendirmenin süresi doldu",
   "model.details.input.text": "Metin",
   "model.details.input.image": "Görsel",
@@ -1105,7 +1105,7 @@ export const dict = {
   "dialog.mcp.signIn": "Oturum aç",
   "dialog.mcp.signIn.open": "{{name}} hesabında oturum aç",
   "dialog.mcp.signIn.description":
-    "{{name}} hesabında oturum açabilmeniz için tarayıcınız açılır. Tarayıcı Flood Fill'u çalıştıran makineye erişemiyorsa, yönlendirildiği URL'yi aşağıya yapıştırın.",
+    "{{name}} hesabında oturum açabilmeniz için tarayıcınız açılır. Tarayıcı Fludder'u çalıştıran makineye erişemiyorsa, yönlendirildiği URL'yi aşağıya yapıştırın.",
   "dialog.mcp.signIn.syncFailed": "Oturum açıldı ancak {{name}} yenilenemedi: {{error}}",
   "dialog.mcp.error.details":
     "MCP sunucusu: {{name}}\nDurum: başarısız\nYapılandırma: mcp.servers.{{name}}\nHata: {{error}}",
@@ -1148,7 +1148,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} adresine ulaşılamadı. Bu cihazın sunucuya erişebildiğini kontrol edip tekrar deneyin.",
   "server.connect.link.legacy":
-    "Bu eşleştirme kodu Flood Fill'un eski bir sürümüne ait. Sunucudaki Flood Fill'u güncelleyip opencode pair komutunu yeniden çalıştırın.",
+    "Bu eşleştirme kodu Fludder'un eski bir sürümüne ait. Sunucudaki Fludder'u güncelleyip opencode pair komutunu yeniden çalıştırın.",
   "server.connect.camera.native":
     "Bu sayfa HTTP üzerinden kamerayı kullanamaz. Eşleştirme bağlantısını yukarıya yapıştırın.",
   "dialog.server.signedOut":
@@ -1170,7 +1170,7 @@ export const dict = {
   "home.sessions.load.timeout": "Sunucunun yanıt vermesi çok uzun sürdü",
   "tips.browse.title": "Tarayıcınızı kontrol edin",
   "tips.browse.description":
-    "Flood Fill'un sekmeleriniz, oturum açtığınız hesaplar ve uzantılarınızla tarayıcınızda çalışmasına izin verin.",
+    "Fludder'un sekmeleriniz, oturum açtığınız hesaplar ve uzantılarınızla tarayıcınızda çalışmasına izin verin.",
   "tips.browse.install": "Yükle",
   "tips.hex.title": "Sesinizi kullanın",
   "tips.hex.description":
@@ -1358,7 +1358,7 @@ export const dict = {
     'Anahtarlar yalnızca bir eklentinin masaüstü arayüzünü kapatır. Sunucu bölümünü kapatmak için genel opencode.json dosyanızdaki plugins listesine "-<id>" ekleyin; TUI bölümünü kapatmak için ise cli.json dosyasındaki plugins listesine "-" ve TUI eklentisinin kimliğini ekleyin.',
   "settings.about.copyVersionFailed": "Sürüm kopyalanamadı",
   "settings.about.notices.title": "Üçüncü taraf bildirimleri",
-  "settings.about.notices.description": "Flood Fill aşağıdaki açık kaynak yazılımları içerir.",
+  "settings.about.notices.description": "Fludder aşağıdaki açık kaynak yazılımları içerir.",
   "settings.about.notices.license": "Lisans metni",
   "settings.about.notices.fonts.title": "Office önizlemelerindeki yazı tipleri",
   "settings.about.notices.fonts.description":
@@ -1400,7 +1400,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Uzantı kaynakları yüklenemedi",
   "settings.extensions.console.temporary":
     "Anahtarlar, Console tercihlerinizi değil, geçerli projenin MCP bağlantılarını geçici olarak kontrol eder. Sunucu yapılandırması değişiklikleri bunları yeniden bağlayabilir.",
-  "settings.extensions.console.replaced": "Flood Fill Console'un yerini alır",
+  "settings.extensions.console.replaced": "Fludder Console'un yerini alır",
   "settings.extensions.console.connect": "{{name}} hizmetini Console'da bağla",
   "settings.extensions.console.manage": "{{name}} hizmetini Console'da yönet",
   "project.settings.autoAccept.description": "Bu projenin izin isteklerini sormadan onaylayın",
@@ -1476,8 +1476,8 @@ export const dict = {
   "lab.noControls": "Bu sayfada kontrol yok",
   "lab.grid": "Izgara",
   "usage.title": "Kullanım",
-  "usage.section.go": "Flood Fill Go",
-  "usage.section.console": "Flood Fill Console",
+  "usage.section.go": "Fludder Go",
+  "usage.section.console": "Fludder Console",
   "usage.workspace.fallback": "çalışma alanınız",
   "usage.time": "{{date}} {{time}} ({{zone}})",
   "usage.go.rolling": "Kayan",
@@ -1540,8 +1540,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Bütçeler {{time}} sıfırlanır",
   "usage.footer.creditsOnly": "Harcama yalnızca {{workspace}} kredileriyle sınırlıdır",
   "usage.footer.details": "Ayrıntıları görüntüle",
-  "usage.signedOut.title": "Flood Fill Console'da oturum açılmadı",
-  "usage.signedOut.body": "Çalışma alanınızın bütçelerini ve Go kullanımınızı görmek için Flood Fill Console'u bağlayın.",
+  "usage.signedOut.title": "Fludder Console'da oturum açılmadı",
+  "usage.signedOut.body": "Çalışma alanınızın bütçelerini ve Go kullanımınızı görmek için Fludder Console'u bağlayın.",
   "usage.error": "Kullanım sınırları yüklenemedi.",
   "usage.retry": "Tekrar dene",
 } satisfies Partial<Record<Keys, string>>

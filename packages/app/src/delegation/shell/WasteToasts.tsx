@@ -89,7 +89,7 @@ export function WasteToasts() {
     if (savedRunID === run.runId) return
     savedRunID = run.runId
     show({
-      text: `Delegating saved ${formatMl(water.savedMl)} vs one big model doing it all`,
+      text: `Agentic Fractaling saved ${formatMl(water.savedMl)} vs one big model doing it all`,
       tone: "saved",
     })
   })

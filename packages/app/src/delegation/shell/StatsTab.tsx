@@ -132,7 +132,7 @@ export function StatsTab() {
                             </For>
                           </div>
                           <p>{`We then multiply everything by ${state.constants.EXAGGERATION} so the number errs on the high side.`}</p>
-                          <p>Water saved = what one big model would have used, minus what this run really used.</p>
+                          <p>Agentic Fractaling splits the job: a big model plans, small models write the code. Water saved = what one big model would have used, minus what this run really used.</p>
                           <p>
                             {`To estimate the one-big-model figure we take exactly the same tokens, count them all as if Opus (the big model) on high effort had produced them, and add ${Math.round((state.constants.COUNTERFACTUAL_BLOAT - 1) * 100)}% (×${state.constants.COUNTERFACTUAL_BLOAT}), because a single model doing everything has to keep the whole project in mind and re-reads far more.`}
                           </p>

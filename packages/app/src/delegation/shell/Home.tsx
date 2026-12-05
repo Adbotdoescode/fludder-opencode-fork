@@ -374,7 +374,7 @@ export function Home() {
         }
       >
         <div class="cr-body">
-          "{state.deleting?.name}" will be removed from Flood Fill. The folder and its files stay where they are.
+          "{state.deleting?.name}" will be removed from Fludder. The folder and its files stay where they are.
         </div>
       </ChromeModal>
     </div>

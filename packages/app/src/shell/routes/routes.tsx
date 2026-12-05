@@ -64,7 +64,7 @@ export function preloadRoute(url: string) {
 }
 
 export function AppRoutes() {
-  // Flood Fill is the landing screen. It needs no opencode server, so it sits outside AppLayout;
+  // Fludder is the landing screen. It needs no opencode server, so it sits outside AppLayout;
   // opencode's own Home moved to /home and stays reachable from the station's header link.
   return (
     <>

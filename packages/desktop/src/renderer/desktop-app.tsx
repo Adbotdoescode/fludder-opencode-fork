@@ -55,7 +55,7 @@ export function DesktopApp(props: { api: ElectronAPI; version: string }) {
   const bootstrap = props.api.getWindowBootstrap()
   const settingsWindow = bootstrap.kind === "settings"
   const windowState = { id: props.api.getWindowID(), version: props.version, settingsWindow }
-  // Flood Fill: main windows always open on the station screen instead of the last active route.
+  // Fludder: main windows always open on the station screen instead of the last active route.
   const initialUrl = settingsWindow ? (bootstrap.initialUrl ?? "/settings") : "/"
   const url = new URL(initialUrl, "http://localhost")
   const platform = createDesktopPlatform(props.api, windowState)

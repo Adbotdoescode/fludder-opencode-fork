@@ -1,4 +1,4 @@
-// Flood Fill chrome kit. Every component is a thin wrapper over the classes in chrome.css, which also work on
+// Fludder chrome kit. Every component is a thin wrapper over the classes in chrome.css, which also work on
 // plain elements (the scene's cloud tags are raw DOM and use "cr cr-chip" directly).
 import "./chrome.css"
 import { createEffect, createSignal, createUniqueId, For, onCleanup, Show, splitProps } from "solid-js"

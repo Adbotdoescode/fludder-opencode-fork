@@ -74,7 +74,7 @@ function knownThemes() {
 
 const names = new Map(
   Object.entries({
-    "oc-2": "Flood Fill",
+    "oc-2": "Fludder",
     alabaster: "Alabaster",
     amoled: "AMOLED",
     aura: "Aura",

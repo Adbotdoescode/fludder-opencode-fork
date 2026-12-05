@@ -1,4 +1,4 @@
-"""FROZEN shared contracts for Flood Fill. Mirrors packages/app/src/delegation/contracts.ts."""
+"""FROZEN shared contracts for Fludder. Mirrors packages/app/src/delegation/contracts.ts."""
 from __future__ import annotations
 
 from typing import Literal, Optional, TypedDict, Union

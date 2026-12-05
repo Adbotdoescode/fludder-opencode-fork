@@ -1,5 +1,5 @@
 export const dict = {
-  "desktop.menu.app": "Flood Fill",
+  "desktop.menu.app": "Fludder",
   "desktop.menu.file": "Fitxer",
   "desktop.menu.edit": "Edita",
   "desktop.menu.view": "Veure",
@@ -38,18 +38,18 @@ export const dict = {
   "desktop.menu.nextProject": "Projecte següent",
   "desktop.menu.minimize": "Minimitzar",
   "desktop.menu.maximize": "Maximitzar",
-  "desktop.menu.documentation": "Flood Fill Documentació",
+  "desktop.menu.documentation": "Fludder Documentació",
   "desktop.menu.supportForum": "Fòrum de suport",
   "desktop.menu.shareFeedback": "Comparteix comentaris",
   "desktop.menu.reportBug": "Informar d'un error",
-  "desktop.menu.ariaLabel": "menú Flood Fill.",
+  "desktop.menu.ariaLabel": "menú Fludder.",
   "desktop.recovery.action.relaunch": "Relançar",
   "desktop.recovery.action.exportLogs": "Exporta registres",
   "desktop.recovery.action.keepWaiting": "Seguiu esperant",
   "desktop.recovery.action.quit": "Surt",
-  "desktop.recovery.loadFailed": "Flood Fill no s'ha pogut carregar",
-  "desktop.recovery.terminated": "La finestra Flood Fill s'ha acabat inesperadament",
-  "desktop.recovery.unresponsive": "Flood Fill no respon",
+  "desktop.recovery.loadFailed": "Fludder no s'ha pogut carregar",
+  "desktop.recovery.terminated": "La finestra Fludder s'ha acabat inesperadament",
+  "desktop.recovery.unresponsive": "Fludder no respon",
   "desktop.recovery.unresponsive.detail": "Podeu reiniciar l'aplicació, obrir els registres o continuar esperant.",
   "desktop.recovery.loadFailed.detail": "Finestra: {{window}}\nURL: {{url}}\nError: {{code}} {{description}}",
   "desktop.recovery.terminated.detail": "Finestra: {{window}}\nMotiu: {{reason}}\nCodi: {{code}}",
@@ -141,7 +141,7 @@ export const dict = {
   "dialog.model.empty": "No hi ha resultats del model",
   "dialog.model.manage": "Gestionar models",
   "dialog.model.manage.description": "Personalitza quins models apareixen al selector de models.",
-  "dialog.model.unpaid.freeModels.title": "Models gratuïts proporcionats per Flood Fill",
+  "dialog.model.unpaid.freeModels.title": "Models gratuïts proporcionats per Fludder",
   "dialog.model.unpaid.addMore.title": "Afegiu més models de proveïdors populars",
   "dialog.model.unpaid.viewMoreProviders": "Consulta més de 70 proveïdors més",
   "dialog.provider.viewAll": "Mostra més proveïdors",
@@ -151,7 +151,7 @@ export const dict = {
   "provider.connect.status.waiting": "Esperant l'autorització",
   "provider.connect.status.failed": "L'autorització ha fallat: {{error}}",
   "provider.connect.apiKey.description":
-    "Introduïu la clau API de {{provider}} per connectar el compte i utilitzar els models de {{provider}} a Flood Fill.",
+    "Introduïu la clau API de {{provider}} per connectar el compte i utilitzar els models de {{provider}} a Fludder.",
   "provider.connect.apiKey.label": "Tecla {{provider}} API.",
   "provider.connect.apiKey.placeholder": "tecla API.",
   "provider.connect.apiKey.required": "La clau API és necessària",
@@ -265,7 +265,7 @@ export const dict = {
   "error.page.action.checkUpdates": "Comproveu si hi ha actualitzacions",
   "error.page.action.updateTo": "Actualitza a {{version}}",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Informeu aquest error a l'equip Flood Fill.",
+  "error.page.report.prefix": "Informeu aquest error a l'equip Fludder.",
   "error.page.report.discord": "a Discord",
   "error.page.version": "Versió: {{version}}",
   "error.dev.rootNotFound":
@@ -288,7 +288,7 @@ export const dict = {
   "error.chain.modelNotFound": "No s'ha trobat el model: {{provider}}/{{model}}",
   "error.chain.checkConfig": "Comproveu els noms del vostre proveïdor/model de configuració (opencode.json).",
   "error.chain.mcpFailed":
-    'El servidor MCP "{{name}}" ha fallat. Tingueu en compte que Flood Fill encara no admet l\'autenticació MCP.',
+    'El servidor MCP "{{name}}" ha fallat. Tingueu en compte que Fludder encara no admet l\'autenticació MCP.',
   "error.chain.providerAuthFailed": "L'autenticació del proveïdor ha fallat ({{provider}}): {{message}}",
   "error.chain.providerInitFailed":
     'No s\'ha pogut inicialitzar el proveïdor "{{provider}}". Comproveu les credencials i la configuració.',
@@ -392,15 +392,15 @@ export const dict = {
   "settings.general.section.notifications": "Notificacions del sistema",
   "settings.general.section.sounds": "Efectes de so",
   "settings.general.row.language.title": "Llengua",
-  "settings.general.row.language.description": "Canvia l'idioma de visualització per a Flood Fill",
+  "settings.general.row.language.description": "Canvia l'idioma de visualització per a Fludder",
   "settings.general.row.shell.title": "Carcassa terminal",
   "settings.general.row.shell.description": "Shell utilitzat pel terminal i les eines d'agent",
   "settings.general.row.shell.autoDefault": "Automàtic (per defecte)",
   "settings.general.row.shell.terminalOnly": "només terminal",
   "settings.general.row.colorScheme.title": "Esquema de colors",
-  "settings.general.row.colorScheme.description": "Trieu si Flood Fill segueix el tema del sistema, clar o fosc",
+  "settings.general.row.colorScheme.description": "Trieu si Fludder segueix el tema del sistema, clar o fosc",
   "settings.general.row.theme.title": "Tema",
-  "settings.general.row.theme.description": "Personalitza la temàtica de Flood Fill.",
+  "settings.general.row.theme.description": "Personalitza la temàtica de Fludder.",
   "settings.general.row.font.title": "Font del codi",
   "settings.general.row.font.description": "Personalitzeu el tipus de lletra utilitzat als blocs de codi",
   "settings.general.row.terminalFont.title": "Tipus de lletra terminal",
@@ -615,7 +615,7 @@ export const dict = {
   "command.project.copyID": "Copia l'ID del projecte",
   "command.session.copyID": "Copia l'ID de la sessió",
   "server.row.incompatible":
-    "Aquest servidor executa Flood Fill {{version}}, que no és compatible amb aquesta aplicació. Actualitzeu-lo a Flood Fill V2 per continuar.",
+    "Aquest servidor executa Fludder {{version}}, que no és compatible amb aquesta aplicació. Actualitzeu-lo a Fludder V2 per continuar.",
   "toast.session.copyID.failed.title": "No s'ha pogut copiar l'ID de la sessió",
   "toast.session.copyID.failed.description": "S'ha produït un error en copiar l'ID de la sessió",
   "toast.project.copyID.failed.title": "No s'ha pogut copiar l'ID del projecte",
@@ -625,7 +625,7 @@ export const dict = {
   "error.page.action.reload": "Torna a carregar",
   "session.error.incompatible": "Aquesta versió del servidor no és compatible",
   "session.error.incompatible.description":
-    "{{server}} executa Flood Fill {{version}}, que no és compatible amb aquesta aplicació. Actualitzeu el servidor a Flood Fill V2 per continuar.",
+    "{{server}} executa Fludder {{version}}, que no és compatible amb aquesta aplicació. Actualitzeu el servidor a Fludder V2 per continuar.",
   "session.background.moveInline": "Premeu {{keybind}} per moure la feina en curs al segon pla",
   "session.background.runningCount.many": "{{count}} d'elements en curs en segon pla",
   "dialog.server.menu.hide": "Amaga de la llista de projectes",
@@ -681,8 +681,8 @@ export const dict = {
   "settings.about.firstPublished": "Publicat per primera vegada a Missouri, EUA",
   "settings.about.firstIllustrated": "Il·lustrat per primera vegada a Londres, Anglaterra",
   "settings.about.website": "www.opencode.ai",
-  "settings.about.description": "Flood Fill, l'agent de codificació de codi obert",
-  "settings.about.trademark": "Flood Fill és una marca registrada de Anomaly Innovations, Inc.",
+  "settings.about.description": "Fludder, l'agent de codificació de codi obert",
+  "settings.about.trademark": "Fludder és una marca registrada de Anomaly Innovations, Inc.",
   "settings.about.typeset": "Tipografia en Inter i OpenMono",
   "settings.about.tagline": "La IA no pot crear un gran programari sense tu",
   "settings.about.copyright": "© Anomaly Innovations, Inc.",
@@ -731,7 +731,7 @@ export const dict = {
   "server.connect.scan": "Escaneja el codi QR",
   "server.connect.scan.description": "Apunteu la càmera al codi QR que mostra opencode pair.",
   "server.connect.scan.invalid":
-    "Aquest no és un codi d'aparellament Flood Fill. Escaneja el codi mostrat per opencode pair.",
+    "Aquest no és un codi d'aparellament Fludder. Escaneja el codi mostrat per opencode pair.",
   "server.connect.camera": "Càmera d'aparellament",
   "server.connect.camera.starting": "Obertura de la càmera...",
   "server.connect.mixedContent":
@@ -767,7 +767,7 @@ export const dict = {
     "Seleccioneu el proveïdor de cerca que utilitzen els agents per cercar al web",
   "settings.projects.search.placeholder": "Cerca projectes",
   "project.settings.name.title": "Nom del projecte",
-  "project.settings.name.description": "El nom mostrat per a aquest projecte a tot Flood Fill",
+  "project.settings.name.description": "El nom mostrat per a aquest projecte a tot Fludder",
   "project.settings.icon.description": "Recomanat: 128×128px. Feu clic o arrossegueu per pujar una imatge.",
   "project.settings.color.description":
     "S'utilitza per a la icona del projecte quan no s'ha establert cap imatge personalitzada",
@@ -775,11 +775,11 @@ export const dict = {
   "project.settings.worktree.startup.hint.base": "Utilitzeu $OPENCODE_WORKTREE_BASE per a l'arbre de treball base.",
   "project.settings.worktree.startup.hint.new": "Utilitzeu $OPENCODE_WORKTREE_PATH per al nou arbre de treball.",
   "project.settings.extensions.empty.mcps.title": "Encara no MCPs",
-  "project.settings.extensions.empty.mcps.description": "MCPs disponible per a Flood Fill apareixerà aquí",
+  "project.settings.extensions.empty.mcps.description": "MCPs disponible per a Fludder apareixerà aquí",
   "project.settings.extensions.empty.plugins.title": "Encara no hi ha connectors",
-  "project.settings.extensions.empty.plugins.description": "Els connectors disponibles per a Flood Fill apareixeran aquí",
+  "project.settings.extensions.empty.plugins.description": "Els connectors disponibles per a Fludder apareixeran aquí",
   "project.settings.extensions.empty.skills.title": "Encara no hi ha habilitats",
-  "project.settings.extensions.empty.skills.description": "Les habilitats disponibles per a Flood Fill apareixeran aquí",
+  "project.settings.extensions.empty.skills.description": "Les habilitats disponibles per a Fludder apareixeran aquí",
   "project.settings.extensions.lsp.configured": "Servidors d'idiomes configurats",
   "project.settings.extensions.lsp.status.enabled": "Habilitat a la configuració",
   "project.settings.extensions.lsp.status.disabled": "Desactivat a la configuració",
@@ -800,7 +800,7 @@ export const dict = {
   "settings.timeline.collapsed.label": "{{activity}} col·lapsat",
   "session.new.workspace.search.empty": "No hi ha arbres de treball coincidents",
   "settings.workspaces.description": "Reviseu els arbres de treball i gestioneu l'ús del disc",
-  "settings.workspaces.empty.description": "Els arbres de treball creats a Flood Fill apareixeran aquí",
+  "settings.workspaces.empty.description": "Els arbres de treball creats a Fludder apareixeran aquí",
   "settings.workspaces.sessions.filtered.one": "Sessió {{count}}",
   "settings.workspaces.sessions.filtered.other": "{{count}} sessions",
   "settings.workspaces.deleteAll.confirm.one":
@@ -859,22 +859,22 @@ export const dict = {
   "voice.captions.hide": "Amaga els subtítols",
   "voice.connecting": "S'està connectant…",
   "voice.you": "Tu:",
-  "voice.assistant": "Flood Fill:",
+  "voice.assistant": "Fludder:",
   "voice.failure.unavailable": "Les trucades de veu necessiten una clau d'API d'OpenAI en aquest servidor.",
   "voice.failure.microphone": "Cal accés al micròfon per trucar.",
   "voice.failure.dropped": "La trucada s'ha desconnectat.",
   "voice.failure.connection": "No s'ha pogut connectar la trucada.",
-  "desktop.microphoneUsage": "Flood Fill utilitza el micròfon per a les trucades de veu.",
+  "desktop.microphoneUsage": "Fludder utilitza el micròfon per a les trucades de veu.",
   "desktop.documentsFolderUsage":
-    "Flood Fill utilitza fitxers de la carpeta Documents per als projectes que hi obriu i les ordres que hi executeu.",
+    "Fludder utilitza fitxers de la carpeta Documents per als projectes que hi obriu i les ordres que hi executeu.",
   "desktop.desktopFolderUsage":
-    "Flood Fill utilitza fitxers de l'Escriptori per als projectes que hi obriu i les ordres que hi executeu.",
+    "Fludder utilitza fitxers de l'Escriptori per als projectes que hi obriu i les ordres que hi executeu.",
   "desktop.downloadsFolderUsage":
-    "Flood Fill utilitza fitxers de la carpeta Baixades per als projectes que hi obriu i les ordres que hi executeu.",
+    "Fludder utilitza fitxers de la carpeta Baixades per als projectes que hi obriu i les ordres que hi executeu.",
   "desktop.networkVolumesUsage":
-    "Flood Fill utilitza fitxers de volums de xarxa per als projectes que hi obriu i les ordres que hi executeu.",
+    "Fludder utilitza fitxers de volums de xarxa per als projectes que hi obriu i les ordres que hi executeu.",
   "desktop.removableVolumesUsage":
-    "Flood Fill utilitza fitxers de volums extraïbles per als projectes que hi obriu i les ordres que hi executeu.",
+    "Fludder utilitza fitxers de volums extraïbles per als projectes que hi obriu i les ordres que hi executeu.",
   "desktop.contextMenu.spellcheck": "Correcció ortogràfica",
   "desktop.contextMenu.spellcheckLanguages": "Idiomes de la correcció ortogràfica",
   "session.location.unavailable": "La ubicació de la sessió no està disponible",
@@ -887,7 +887,7 @@ export const dict = {
   "session.location.moveFailed": "No s'ha pogut moure la sessió",
   "server.thisComputer": "Aquest ordinador",
   "command.provider.connect.description":
-    "Inicia la sessió a Flood Fill Go, Flood Fill Console o un altre proveïdor de models",
+    "Inicia la sessió a Fludder Go, Fludder Console o un altre proveïdor de models",
   "command.config.reload": "Torna a carregar la configuració",
   "command.config.reload.description":
     "Torna a carregar agents, ordres, habilitats, servidors MCP i connectors des de la configuració",
@@ -895,7 +895,7 @@ export const dict = {
   "command.config.reload.done": "S'ha tornat a carregar la configuració",
   "command.config.reload.failed": "No s'ha pogut tornar a carregar la configuració",
   "command.usage.view": "Mostra l'ús",
-  "command.usage.view.description": "Consulta la quota d'Flood Fill Go i els pressupostos de Console",
+  "command.usage.view.description": "Consulta la quota d'Fludder Go i els pressupostos de Console",
   "command.session.branch.choose": "Tria la branca base",
   "session.location.toggle": "Commuta la ubicació de la sessió",
   "command.commands.search": "Cerca ordres",
@@ -916,7 +916,7 @@ export const dict = {
   "palette.group.settings": "Configuració",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integracions",
-  "dialog.provider.description": "Connecteu serveis perquè Flood Fill els pugui utilitzar.",
+  "dialog.provider.description": "Connecteu serveis perquè Fludder els pugui utilitzar.",
   "dialog.provider.group.services": "Serveis",
   "dialog.provider.environmentOnly": "Només entorn",
   "dialog.provider.signInRequired": "Cal iniciar la sessió →",
@@ -943,11 +943,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Connecta",
   "provider.connect.breadcrumb.label": "Passos de connexió",
   "provider.connect.methods.description": "Trieu com voleu connectar {{provider}}.",
-  "provider.connect.opencode.name": "Flood Fill",
-  "provider.connect.opencode.freeName": "Flood Fill Free",
+  "provider.connect.opencode.name": "Fludder",
+  "provider.connect.opencode.freeName": "Fludder Free",
   "provider.connect.console.retry": "Torna-ho a provar",
   "provider.connect.console.serviceKeyDescription":
-    "Connecteu-vos amb una clau d'API d'un compte de servei d'Flood Fill Console.",
+    "Connecteu-vos amb una clau d'API d'un compte de servei d'Fludder Console.",
   "provider.connect.console.instructions":
     "Continueu al navegador. Confirmeu que el codi que s'hi mostra coincideix amb el de sota.",
   "provider.connect.console.deviceCode": "Codi del dispositiu",
@@ -973,7 +973,7 @@ export const dict = {
   "provider.connect.models.available": "Models disponibles",
   "provider.connect.chatgptWelcome.title": "ChatGPT connectat",
   "provider.connect.chatgptWelcome.description":
-    "Les sol·licituds aptes d'Flood Fill poden utilitzar el vostre pla de ChatGPT.",
+    "Les sol·licituds aptes d'Fludder poden utilitzar el vostre pla de ChatGPT.",
   "provider.connect.chatgptWelcome.usage": "Gestioneu l'ús a la configuració de ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Entesos",
   "provider.connect.models.list": "Models disponibles de {{provider}}",
@@ -983,14 +983,14 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Tanca",
   "provider.connect.console.refreshFailed":
     "El compte està connectat, però no hem pogut carregar els models. Torneu-ho a provar per actualitzar-los.",
-  "provider.connect.console.connected": "Flood Fill connectat",
+  "provider.connect.console.connected": "Fludder connectat",
   "provider.connect.console.noModels":
     "El compte està connectat, però aquest espai de treball de Console no té cap model disponible. Reviseu-ne la configuració a Console i actualitzeu.",
   "provider.connect.console.refresh": "Actualitza els models",
   "provider.connect.console.openingBrowser": "S'està obrint el navegador",
   "provider.connect.remote.label": "a {{server}}",
   "provider.connect.remote.description":
-    "Les credencials d'Flood Fill es desaran en aquest servidor. Els models estaran disponibles a través d'aquest servidor.",
+    "Les credencials d'Fludder es desaran en aquest servidor. Els models estaran disponibles a través d'aquest servidor.",
   "provider.connect.claudeAgent.description":
     "Utilitzeu el vostre pla de Claude o un altre inici de sessió de Claude Code. Primer instal·leu Claude Code i inicieu-hi la sessió.",
   "provider.connect.claudeAgent.install": "Instal·la Claude Code",
@@ -1024,7 +1024,7 @@ export const dict = {
     "No hem pogut obrir el navegador. Seleccioneu Obre el navegador per tornar-ho a provar.",
   "provider.connect.oauth.paste.toggle": "Inicieu la sessió des d'un altre dispositiu?",
   "provider.connect.oauth.paste.description":
-    "Si el navegador no pot accedir a la màquina on s'executa Flood Fill, enganxeu l'URL al qual s'ha redirigit.",
+    "Si el navegador no pot accedir a la màquina on s'executa Fludder, enganxeu l'URL al qual s'ha redirigit.",
   "provider.connect.oauth.expired": "L'autorització ha caducat",
   "model.details.input.text": "Text",
   "model.details.input.image": "Imatge",
@@ -1061,7 +1061,7 @@ export const dict = {
   "dialog.mcp.signIn": "Inicia la sessió",
   "dialog.mcp.signIn.open": "Inicia la sessió a {{name}}",
   "dialog.mcp.signIn.description":
-    "S'obrirà el navegador perquè inicieu la sessió a {{name}}. Si no pot accedir a la màquina on s'executa Flood Fill, enganxeu a sota l'URL al qual s'ha redirigit.",
+    "S'obrirà el navegador perquè inicieu la sessió a {{name}}. Si no pot accedir a la màquina on s'executa Fludder, enganxeu a sota l'URL al qual s'ha redirigit.",
   "dialog.mcp.signIn.syncFailed": "S'ha iniciat la sessió, però no s'ha pogut actualitzar {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Servidor MCP: {{name}}\nEstat: ha fallat\nConfiguració: mcp.servers.{{name}}\nError: {{error}}",
@@ -1104,7 +1104,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "No s'ha pogut accedir a {{url}}. Comproveu que aquest dispositiu pot accedir al servidor i torneu-ho a provar.",
   "server.connect.link.legacy":
-    "Aquest codi d'aparellament és d'una versió antiga d'Flood Fill. Actualitzeu Flood Fill al servidor i torneu a executar opencode pair.",
+    "Aquest codi d'aparellament és d'una versió antiga d'Fludder. Actualitzeu Fludder al servidor i torneu a executar opencode pair.",
   "server.connect.camera.native":
     "Aquesta pàgina no pot utilitzar la càmera per HTTP. Enganxeu l'enllaç d'aparellament a dalt.",
   "dialog.server.signedOut":
@@ -1127,7 +1127,7 @@ export const dict = {
   "home.sessions.load.timeout": "El servidor ha trigat massa a respondre",
   "tips.browse.title": "Controleu el navegador",
   "tips.browse.description":
-    "Deixeu que Flood Fill treballi al navegador amb les vostres pestanyes, sessions iniciades i extensions.",
+    "Deixeu que Fludder treballi al navegador amb les vostres pestanyes, sessions iniciades i extensions.",
   "tips.browse.install": "Instal·la",
   "tips.hex.title": "Feu servir la veu",
   "tips.hex.description":
@@ -1313,7 +1313,7 @@ export const dict = {
     'Els interruptors només desactiven la interfície d\'escriptori d\'un connector. Afegiu "-<id>" a plugins al vostre opencode.json global per desactivar-ne la part del servidor, o "-" i l\'ID del seu connector TUI a plugins a cli.json per desactivar-ne la part TUI.',
   "settings.about.copyVersionFailed": "No s'ha pogut copiar la versió",
   "settings.about.notices.title": "Avisos de tercers",
-  "settings.about.notices.description": "Flood Fill inclou el programari de codi obert següent.",
+  "settings.about.notices.description": "Fludder inclou el programari de codi obert següent.",
   "settings.about.notices.license": "Text de la llicència",
   "settings.about.notices.fonts.title": "Tipus de lletra de les previsualitzacions d'Office",
   "settings.about.notices.fonts.description":
@@ -1354,7 +1354,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "No s'han pogut carregar les fonts de les extensions",
   "settings.extensions.console.temporary":
     "Els interruptors controlen temporalment les connexions MCP del projecte actual, no les vostres preferències de Console. Els canvis a la configuració del servidor les poden tornar a connectar.",
-  "settings.extensions.console.replaced": "Substitueix Flood Fill Console",
+  "settings.extensions.console.replaced": "Substitueix Fludder Console",
   "settings.extensions.console.connect": "Connecta {{name}} a Console",
   "settings.extensions.console.manage": "Gestiona {{name}} a Console",
   "project.settings.autoAccept.description": "Aprova les sol·licituds de permís d'aquest projecte sense preguntar",
@@ -1432,8 +1432,8 @@ export const dict = {
   "lab.noControls": "Aquesta pàgina no té controls",
   "lab.grid": "Graella",
   "usage.title": "Ús",
-  "usage.section.go": "Flood Fill Go",
-  "usage.section.console": "Flood Fill Console",
+  "usage.section.go": "Fludder Go",
+  "usage.section.console": "Fludder Console",
   "usage.workspace.fallback": "el vostre espai de treball",
   "usage.time": "{{date}} a les {{time}} ({{zone}})",
   "usage.go.rolling": "Continu",
@@ -1496,9 +1496,9 @@ export const dict = {
   "usage.footer.budgetsReset": "Els pressupostos es restableixen {{time}}",
   "usage.footer.creditsOnly": "La despesa només està limitada pels crèdits de {{workspace}}",
   "usage.footer.details": "Mostra els detalls",
-  "usage.signedOut.title": "No heu iniciat la sessió a Flood Fill Console",
+  "usage.signedOut.title": "No heu iniciat la sessió a Fludder Console",
   "usage.signedOut.body":
-    "Connecteu Flood Fill Console per veure els pressupostos del vostre espai de treball i l'ús de Go.",
+    "Connecteu Fludder Console per veure els pressupostos del vostre espai de treball i l'ús de Go.",
   "usage.error": "No s'han pogut carregar els límits d'ús.",
   "usage.retry": "Torna-ho a provar",
   "dialog.provider.connections.count.many": "{{count}} connexions",

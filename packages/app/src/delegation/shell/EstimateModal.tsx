@@ -26,7 +26,7 @@ export function EstimateModal(props: { onCancel: () => void }) {
       open={state.estimate?.status === "pending"}
       onClose={cancel}
       title="Ready to start?"
-      subtitle="Here is what this run should use"
+      subtitle="Agentic Fractaling sized this run. Here is what it should use"
       width={460}
       footer={
         <>

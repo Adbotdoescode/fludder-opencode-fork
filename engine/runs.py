@@ -280,7 +280,7 @@ async def send_message(run: Run, text: str, target_id: str | None) -> str:
 def today_ml() -> float:
     """Water used by live runs that started today (local time); the daily flood level builds on it."""
     start = time.mktime(time.localtime()[:3] + (0, 0, 0, 0, 0, -1))
-    return sum(float(h.get("totalMl") or 0) for h in store.history() if (h.get("startedAt") or 0) / 1000 >= start)
+    return sum(float(h.get("totalMl") or 0) for h in store.history() if h.get("mode") == "live" and (h.get("startedAt") or 0) / 1000 >= start)
 
 
 async def replay(run: Run, path: Path = config.DEMO_FIXTURE, speedup: float = config.REPLAY_SPEEDUP) -> None:
