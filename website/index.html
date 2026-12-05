@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Flood Fill · Big model plans. Small models type.</title>
-    <meta name="description" content="Flood Fill is a macOS desktop agent harness. A big model plans the project, small models write the code, and a 3D school floods as your water use climbs.">
+    <title>Flood Fill · Agent delegation: big model plans, small models type</title>
+    <meta name="description" content="Flood Fill is a macOS app built on agent delegation. Opus plans your project and right-sizes a team, Haiku agents write the code with only the context they need, and you see the water and cost before anything runs.">
     <meta name="theme-color" content="#eef3ee" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#161b21" media="(prefers-color-scheme: dark)">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Flood Fill · Big model plans. Small models type.">
-    <meta property="og:description" content="Flood Fill is a macOS desktop agent harness. A big model plans the project, small models write the code, and a 3D school floods as your water use climbs.">
+    <meta property="og:title" content="Flood Fill · Agent delegation: big model plans, small models type">
+    <meta property="og:description" content="One big model plans. A right-sized crew of small models writes the code. Cheaper, faster and thirstier-for-less than one big agent doing everything.">
     <meta property="og:image" content="assets/hero-run.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Flood Fill · Big model plans. Small models type.">
-    <meta name="twitter:description" content="Less water, same code. A desktop agent harness that lets small models write most of the tokens.">
+    <meta name="twitter:title" content="Flood Fill · Agent delegation: big model plans, small models type">
+    <meta name="twitter:description" content="An architect and a crew: Opus plans, Haiku builds, and you don't pay architect rates for laying bricks.">
     <meta name="twitter:image" content="assets/hero-run.jpg">
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%232b7bd8' d='M8 1.5c2.6 3.1 4.2 5.5 4.2 7.6a4.2 4.2 0 0 1-8.4 0C3.8 7 5.4 4.6 8 1.5z'/%3E%3C/svg%3E">
@@ -25,7 +25,10 @@
 
     <link rel="stylesheet" href="css/chrome.css">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/delegation.css">
     <script src="js/site.js" defer></script>
+    <script src="js/diagram.js" defer></script>
+    <script src="js/calc.js" defer></script>
   </head>
   <body>
     <div class="flood" aria-hidden="true"><div class="flood-wave"></div></div>
@@ -34,30 +37,31 @@
       <div class="wrap nav-inner">
         <a class="cr cr-btn nav-brand" href="#top"><span class="brand-drop"></span>Flood Fill</a>
         <nav class="nav-links" aria-label="Sections">
-          <a href="#how">How it works</a>
+          <a href="#delegation">Delegation</a>
+          <a href="#framework">How it works</a>
+          <a href="#why">Why it's cheaper</a>
           <a href="#water">Water</a>
-          <a href="#features">Features</a>
-          <a href="#download">Download</a>
+          <a href="#faq">FAQ</a>
         </nav>
-        <a class="cr cr-btn cr-btn--primary cr-btn--sm nav-cta" href="#download">Download</a>
+        <a class="cr cr-btn cr-btn--primary cr-btn--sm nav-cta" href="#download">Get it</a>
       </div>
     </header>
 
     <main id="top">
+      <!-- ============ HERO ============ -->
       <section class="hero">
         <canvas id="rain" class="hero-rain" aria-hidden="true"></canvas>
         <div class="wrap hero-inner">
           <span class="cr cr-chip hero-chip"><span class="cr-dot" data-tone="ok" data-pulse="true"></span><span>Built for HackTheRidge 2026</span></span>
           <h1 class="hero-title">Flood Fill</h1>
           <p class="hero-tag">Big model plans. Small models type. <span class="hero-tag-em">Less water, same code.</span></p>
-          <p class="hero-lede">Opus plans your project and hands the typing to Haiku agents. Every agent is a cloud over a 3D model of Iroquois Ridge High School, and the school floods as your day's water use climbs.</p>
+          <p class="hero-lede">Flood Fill is a macOS app built around agent delegation. Opus reads your project, decides how big the job really is and plans it. Then a right-sized crew of small Haiku agents writes the code, each with one task and only the context it needs. You get the same project for a fraction of the tokens, money and water. A 3D school floods as your day's water use climbs, so you can watch the difference.</p>
           <div class="hero-actions">
-            <a class="cr cr-btn cr-btn--primary btn-lg" data-show-on="mac" href="https://github.com/Adbotdoescode/flood-fill/releases/latest/download/Flood-Fill-macOS-arm64.zip"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.8v7.4M4.6 7 8 10.4 11.4 7M3 13.2h10"/></svg>Download for macOS</a>
-            <a class="cr cr-btn cr-btn--primary btn-lg" data-show-on="other" href="https://github.com/Adbotdoescode/flood-fill#readme">Build from source</a>
-            <a class="cr cr-btn btn-lg" href="#how">See how it works</a>
+            <a class="cr cr-btn cr-btn--primary btn-lg dl-btn is-disabled" data-download aria-disabled="true" role="link"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.8v7.4M4.6 7 8 10.4 11.4 7M3 13.2h10"/></svg><span data-download-label>Download for macOS — coming soon</span></a>
+            <a class="cr cr-btn btn-lg" href="https://github.com/Adbotdoescode/flood-fill#readme" target="_blank" rel="noopener">Build from source</a>
+            <a class="cr cr-btn btn-lg" href="#delegation">How delegation works</a>
           </div>
-          <p class="hero-meta" data-show-on="mac">Apple Silicon · v0.1.0 · free and open source</p>
-          <p class="hero-meta" data-show-on="other">macOS only for now. Windows and Linux can build from source.</p>
+          <p class="hero-meta">macOS (Apple Silicon) · free and open source · the signed release is coming soon</p>
         </div>
 
         <figure class="wrap hero-shot">
@@ -71,59 +75,311 @@
               <img class="frame-img" src="assets/hero-run.jpg" width="1440" height="900" alt="A live Flood Fill run: a 3D model of Iroquois Ridge High School with agent clouds hovering over the buildings, some of them raining, and pond-blue water rising across the campus." fetchpriority="high">
             </div>
           </div>
-          <figcaption class="cr-caption">A live run. The Delegator (Opus) sits in the middle, with team leads and Haiku workers around it, and the pond-blue flood rises across the campus as the day's water use climbs.</figcaption>
+          <figcaption class="cr-caption">A delegated run, live. The Delegator (Opus) sits in the middle, its domain leads and Haiku workers form a sky of clouds around it, and every cloud rains as it spends tokens.</figcaption>
         </figure>
 
         <ul class="wrap stats">
-          <li class="cr cr-panel stat reveal"><span class="stat-num">26–52%</span><span class="stat-label">less water than one big model on our recorded runs</span></li>
-          <li class="cr cr-panel stat reveal"><span class="stat-num">0.3×</span><span class="stat-label">Haiku's water weight next to Opus in our model</span></li>
-          <li class="cr cr-panel stat reveal"><span class="stat-num">250 L</span><span class="stat-label">daily budget before the school is fully flooded</span></li>
+          <li class="cr cr-panel stat reveal"><span class="stat-num">40×</span><span class="stat-label">cheaper per output token: Haiku $0.50 vs Opus $20 per million</span></li>
+          <li class="cr cr-panel stat reveal"><span class="stat-num">52–70%</span><span class="stat-label">less water than one big model on our recorded multi-agent runs</span></li>
+          <li class="cr cr-panel stat reveal"><span class="stat-num">1 → 17</span><span class="stat-label">agents: one worker for a one-line fix, up to 4 leads and 12 workers for a full project</span></li>
         </ul>
       </section>
 
-      <section id="how" class="section">
+      <!-- ============ WHAT DELEGATION IS ============ -->
+      <section id="delegation" class="section section--delegation">
         <div class="wrap">
           <header class="section-head reveal">
-            <p class="eyebrow">How it works</p>
-            <h2 class="section-title">Describe it. The Delegator plans it. Clouds build it.</h2>
-            <p class="section-lede">Three steps from a prompt to a finished project. Nothing big runs until you have seen the estimate.</p>
+            <p class="eyebrow">The idea behind Flood Fill</p>
+            <h2 class="section-title">What is agent delegation?</h2>
+            <p class="section-lede">Most AI coding tools give one big model the whole job. It plans, reads every file, writes every line and carries the entire conversation the whole way. Agent delegation splits that work by kind. The big, expensive model does the small amount of thinking that really needs it. Small, cheap models do the large amount of typing that doesn't.</p>
           </header>
-          <ol class="steps">
-            <li class="cr cr-panel cr--grid step reveal">
-              <span class="step-num">01</span>
-              <h3 class="step-title">Describe what you want built</h3>
-              <p class="step-text">Type a prompt and pick a folder, or press Start run for a recorded demo.</p>
-              <img class="step-shot" src="assets/step-describe.jpg" width="1440" height="900" alt="The Flood Fill start screen with the prompt box labelled Describe what you want built." loading="lazy">
-            </li>
-            <li class="cr cr-panel cr--grid step reveal">
-              <span class="step-num">02</span>
-              <h3 class="step-title">The Delegator sizes and plans</h3>
-              <p class="step-text">Opus scans the folder and decides how big the job really is. A one-line fix gets one worker. A full project gets team leads and workers. You see an estimate of water and cost before anything runs, and you can Continue or Cancel.</p>
-              <img class="step-shot" src="assets/step-estimate.jpg" width="1440" height="900" alt="The Ready to start? estimate dialog, showing about 100 L of water and an estimate 52% lower than one big model doing the same job." loading="lazy">
-            </li>
-            <li class="cr cr-panel cr--grid step reveal">
-              <span class="step-num">03</span>
-              <h3 class="step-title">Clouds rain while agents build</h3>
-              <p class="step-text">Each agent is a cloud over the school. It rains as it burns tokens, and the flood rises. Hit Stop all to halt every agent at once, or open the chat and talk to the Delegator, or any agent, mid-run.</p>
-              <div class="step-controls">
-                <span class="cr cr-btn cr-btn--danger cr-btn--sm"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor" stroke="none"/></svg>Stop all</span>
-                <span class="cr cr-chip"><span class="cr-dot" data-tone="info"></span><span>Talk to the Delegator</span></span>
-              </div>
-              <img class="step-shot" src="assets/water-stats.jpg" width="1440" height="900" alt="The Water and cost panel during a run, showing the water used so far, the cost, and the share of the daily budget." loading="lazy">
-            </li>
-          </ol>
+
+          <div class="analogy">
+            <article class="cr cr-panel analogy-card reveal">
+              <span class="analogy-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.5h11M4 13.5V6.8L8 3.5l4 3.3v6.7M6.6 13.5v-3.2h2.8v3.2"/></svg></span>
+              <h3 class="analogy-title">The architect</h3>
+              <p>An architect walks the site, works out what the building needs and draws the plans. Their time is expensive, but there isn't much of it. In Flood Fill this is <strong>Opus</strong>: the Delegator and its domain leads. They read the project, size the job and write exact instructions. They never write the code.</p>
+            </article>
+            <article class="cr cr-panel analogy-card reveal">
+              <span class="analogy-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="9" width="5" height="4" rx=".6"/><rect x="8.5" y="9" width="5" height="4" rx=".6"/><rect x="5.5" y="4.5" width="5" height="4" rx=".6"/></svg></span>
+              <h3 class="analogy-title">The crew</h3>
+              <p>Specialists lay the bricks, run the wiring and plumb the pipes. Each one gets a clear job and the drawings for their part only. In Flood Fill these are <strong>Haiku workers</strong>. Each gets one task, the exact files it may touch and nothing else, and they work side by side.</p>
+            </article>
+            <article class="cr cr-panel analogy-card reveal">
+              <span class="analogy-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2c2.3 2.7 3.7 4.7 3.7 6.7a3.7 3.7 0 0 1-7.4 0c0-2 1.4-4 3.7-6.7z"/></svg></span>
+              <h3 class="analogy-title">The bill</h3>
+              <p>You don't pay architect rates for laying bricks. Opus costs $20 per million output tokens and Haiku costs $0.50, so every line the crew types instead of the architect is about 40 times cheaper. It also uses less water, because a small model needs far less compute for each token.</p>
+            </article>
+          </div>
+
+          <div class="cr cr-panel cr--grid compare reveal">
+            <div class="compare-col">
+              <p class="compare-kicker"><span class="cr-dot" data-tone="warn"></span>One big agent</p>
+              <ul class="compare-list">
+                <li>Opus writes every token, plan and code alike, at the top price.</li>
+                <li>One context window grows with the whole history: every file read, every edit, every tool result.</li>
+                <li>Works through the job one step at a time.</li>
+                <li>Uses the same heavyweight setup for a typo fix as for a new app.</li>
+              </ul>
+            </div>
+            <div class="compare-col compare-col--ff">
+              <p class="compare-kicker"><span class="cr-dot" data-tone="ok"></span>Flood Fill's delegation</p>
+              <ul class="compare-list">
+                <li>Opus writes a few hundred tokens of plan. Haiku writes the thousands of tokens of code.</li>
+                <li>Each worker starts fresh with a short brief: one task, its files, one line of project context.</li>
+                <li>Workers run in parallel, so the whole job finishes sooner.</li>
+                <li>The team is sized to the job. A typo gets one worker. A new app gets a full tree.</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
+      <!-- ============ THE FRAMEWORK, STEP BY STEP ============ -->
+      <section id="framework" class="section section--framework">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">The framework, step by step</p>
+            <h2 class="section-title">From one prompt to a right-sized team</h2>
+            <p class="section-lede">This is exactly what the Flood Fill engine does on every run. Scroll through the steps, or tap one, and watch the tree build.</p>
+          </header>
+
+          <div class="fw">
+            <figure class="cr cr-panel cr--lift dg" id="dg" data-step="1" data-size="large">
+              <svg id="dg-svg" class="dg-svg" viewBox="0 0 640 560" role="img" aria-labelledby="dg-title dg-desc" preserveAspectRatio="xMidYMid meet">
+                <title id="dg-title">The Flood Fill delegation tree</title>
+                <desc id="dg-desc">A project scan feeds the Delegator, which sizes the job and builds a tree of domain leads and Haiku workers. A Fable escalation node is used only for blockers, and a control bar lets you approve, talk to the Delegator or stop everything.</desc>
+              </svg>
+              <div class="dg-sizes" role="radiogroup" aria-label="Job size">
+                <button type="button" class="cr cr-chip dg-size" role="radio" data-size="trivial" aria-checked="false">Trivial</button>
+                <button type="button" class="cr cr-chip dg-size" role="radio" data-size="small" aria-checked="false">Small</button>
+                <button type="button" class="cr cr-chip dg-size" role="radio" data-size="medium" aria-checked="false">Medium</button>
+                <button type="button" class="cr cr-chip dg-size" role="radio" data-size="large" aria-checked="true">Large</button>
+              </div>
+              <figcaption class="dg-readout cr-caption" id="dg-readout" aria-live="polite">Large: 1 Delegator, 4 domain leads, 12 Haiku workers</figcaption>
+            </figure>
+
+            <ol class="fw-steps">
+              <li class="fw-step is-active" data-step="1" tabindex="0">
+                <span class="fw-num">01</span>
+                <h3 class="fw-title">Scan the project</h3>
+                <p>Before any model runs, the engine walks your folder. It skips noise like <code>.git</code>, <code>node_modules</code> and build output, then collects the file tree (up to 200 paths, shallowest first), the top of the README and manifests like <code>package.json</code> or <code>pyproject.toml</code>. An empty folder is noted as a fresh project.</p>
+                <p class="fw-why">Why: the planner sees the shape of the project in a few thousand tokens, without reading every file.</p>
+              </li>
+              <li class="fw-step" data-step="2" tabindex="0">
+                <span class="fw-num">02</span>
+                <h3 class="fw-title">The Delegator sizes the job</h3>
+                <p>The Delegator is Opus, the big model. It gets the scan and your request, writes no code and uses no tools. It sends back one short JSON plan. First it classifies the job, then it plans only as much tree as that size allows:</p>
+                <ul class="fw-sizes">
+                  <li><strong>Trivial</strong>: a question or a few-line change. It answers the question itself, or hands the change to one Haiku worker. No tree.</li>
+                  <li><strong>Small</strong>: one focused change. 1 domain lead, up to 2 workers.</li>
+                  <li><strong>Medium</strong>: a feature across 2–3 areas. 2–3 leads, up to 2 workers each.</li>
+                  <li><strong>Large</strong>: a new multi-part project. Up to 4 leads × 3 workers.</li>
+                </ul>
+                <p class="fw-why">Why: the planner is told to prefer the smallest size that fits, because every extra agent costs water and money. The engine also enforces the caps, so a chatty plan can't grow the tree.</p>
+              </li>
+              <li class="fw-step" data-step="3" tabindex="0">
+                <span class="fw-num">03</span>
+                <h3 class="fw-title">Domain leads write the briefs</h3>
+                <p>Each domain gets a lead: Opus again, at low effort for small jobs, medium for medium ones and high for large ones. A lead sees only its own slice of the plan and turns each planned task into a self-contained brief for a worker. The brief names the exact files to create or edit, what goes in each one and any interface it must match. Every task lists its files up front.</p>
+                <p class="fw-why">Why: the expensive thinking happens once, in short structured replies, so the workers don't have to rediscover the plan.</p>
+              </li>
+              <li class="fw-step" data-step="4" tabindex="0">
+                <span class="fw-num">04</span>
+                <h3 class="fw-title">Haiku workers write the code</h3>
+                <p>Workers are Haiku at low effort, and they write nearly all of the code. Each one sees only its brief: one line of project context, its task, the files it may touch ("touch nothing else") and the instructions. It never sees the other domains or the history of the run. Workers run in parallel. If two of them need the same file, the engine locks it, so the second waits until the first has finished. Nobody overwrites anyone.</p>
+                <p class="fw-why">Why: small contexts are cheap to re-read on every step, and parallel work finishes sooner.</p>
+              </li>
+              <li class="fw-step" data-step="5" tabindex="0">
+                <span class="fw-num">05</span>
+                <h3 class="fw-title">Escalate only for a real blocker</h3>
+                <p>If a domain lead hits something that truly blocks its slice, it says so in its plan. Only then does the engine bring in <strong>Fable</strong>, the most capable and most expensive model, once and for that blocker only. Fable's fix goes to the Delegator, which relays it to that domain's workers as a note. There are no retry loops and no agents arguing back and forth.</p>
+                <p class="fw-why">Why: the top model is on call for hard problems instead of on the clock for easy ones.</p>
+              </li>
+              <li class="fw-step" data-step="6" tabindex="0">
+                <span class="fw-num">06</span>
+                <h3 class="fw-title">You stay in control</h3>
+                <p>Once the plan exists, the run pauses on an estimate: the agent count, the expected water and cost, and what one big model would have used. Nothing else runs until you press Continue, and Cancel stops it with no more tokens spent. While it runs, you can message the Delegator or any agent. A busy agent picks up your message at its next step, and a finished one wakes up to answer. <strong>Stop all</strong> interrupts every agent in every run at once, and quitting the app does the same.</p>
+                <p class="fw-why">Why: delegation should never mean losing the wheel.</p>
+              </li>
+            </ol>
+          </div>
+
+          <ul class="app-shots">
+            <li class="cr cr-card app-shot reveal">
+              <img src="assets/step-describe.jpg" width="1440" height="900" alt="The Flood Fill start screen with the prompt box labelled Describe what you want built." loading="lazy">
+              <p><strong>Describe it.</strong> Type a prompt and pick a folder, or start a recorded demo run.</p>
+            </li>
+            <li class="cr cr-card app-shot reveal">
+              <img src="assets/step-estimate.jpg" width="1440" height="900" alt="The Ready to start? estimate dialog, showing about 100 L of water and an estimate 52% lower than one big model doing the same job." loading="lazy">
+              <p><strong>Approve the estimate.</strong> See the size, water and cost before anything big runs.</p>
+            </li>
+            <li class="cr cr-card app-shot reveal">
+              <img src="assets/water-stats.jpg" width="1440" height="900" alt="The Water and cost panel during a run, showing the water used so far, the cost, and the share of the daily budget." loading="lazy">
+              <p><strong>Watch it build.</strong> Live water, cost and tokens per agent, next to the single-agent figure.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ WHY IT'S MORE EFFICIENT ============ -->
+      <section id="why" class="section section--why">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">Why it's more efficient</p>
+            <h2 class="section-title">Four reasons delegation wins</h2>
+            <p class="section-lede">Delegation isn't a trick. It just puts each token on the cheapest model that can write it well.</p>
+          </header>
+
+          <ol class="reasons">
+            <li class="cr cr-panel reason reveal">
+              <span class="reason-num">1</span>
+              <h3 class="reason-title">Tokens split by job</h3>
+              <p>Planning is short: a few hundred to a few thousand output tokens from Opus. Code is long: tens of thousands of output tokens. Delegation puts the long part on Haiku, which costs 1/40 as much per output token and carries 0.3× the water weight in our model.</p>
+            </li>
+            <li class="cr cr-panel reason reveal">
+              <span class="reason-num">2</span>
+              <h3 class="reason-title">Small contexts stay small</h3>
+              <p>An agent re-reads its whole context on every step. A single agent's context keeps growing with every file it has opened and every edit it has made. A Flood Fill worker starts with a short brief and its own files, so each step re-reads far less. Our counterfactual adds 35% to a single agent for that bloat. It's a modest figure: one long session can reach hundreds of thousands of tokens.</p>
+            </li>
+            <li class="cr cr-panel reason reveal">
+              <span class="reason-num">3</span>
+              <h3 class="reason-title">Parallel crews finish sooner</h3>
+              <p>Domain leads plan at the same time and workers type at the same time. Only workers that share a file wait for each other. Twelve workers on separate files don't queue behind one agent's to-do list.</p>
+            </li>
+            <li class="cr cr-panel reason reveal">
+              <span class="reason-num">4</span>
+              <h3 class="reason-title">Right-sizing avoids agent spam</h3>
+              <p>Delegation has overhead: every agent loads its harness prompt. So Flood Fill only builds as much tree as the job needs. A one-line fix gets one worker, and a question gets answered with no workers at all.</p>
+            </li>
+          </ol>
+
+          <div class="examples">
+            <h3 class="examples-title reveal">Worked examples, real numbers</h3>
+            <p class="examples-lede reveal">Every figure below comes from a recorded run. "One big model" re-prices every token of that run as if Opus at high effort had written it, plus 35% for context bloat, which is how the app itself computes its comparison.</p>
+            <ul class="example-grid">
+              <li class="cr cr-panel example reveal">
+                <p class="example-kicker">Live run · old planner</p>
+                <h4 class="example-title">"print hello in python"</h4>
+                <p class="example-tree">1 Delegator · 4 leads · 12 Haiku workers</p>
+                <dl class="example-figs">
+                  <div><dt>Flood Fill</dt><dd>2.9 L · $0.25</dd></div>
+                  <div><dt>One big model</dt><dd>7.5 L · $0.77</dd></div>
+                </dl>
+                <p class="example-saved">62% less water, 68% less cost</p>
+                <p class="example-note">This run came before sizing existed, and it built a full tree for one line of Python. Even over-delegated, it beat a single big agent. It's also the run that taught us to right-size.</p>
+              </li>
+              <li class="cr cr-panel example reveal">
+                <p class="example-kicker">Live run · with sizing</p>
+                <h4 class="example-title">"Create hello.txt containing hello"</h4>
+                <p class="example-tree">Sized trivial: 1 Delegator · 1 Haiku worker</p>
+                <dl class="example-figs">
+                  <div><dt>Flood Fill</dt><dd>0.47 L · $0.025</dd></div>
+                  <div><dt>One big model</dt><dd>1.57 L · $0.24</dd></div>
+                </dl>
+                <p class="example-saved">70% less water, 89% less cost</p>
+                <p class="example-note">A job the same size as "print hello", sized as trivial this time. One worker did it, and the run used about a sixth of the water of the over-built tree.</p>
+              </li>
+              <li class="cr cr-panel example reveal">
+                <p class="example-kicker">Demo run · large project</p>
+                <h4 class="example-title">Solar school energy dashboard</h4>
+                <p class="example-tree">1 Delegator · 4 leads · 12 workers · 1 Fable escalation</p>
+                <dl class="example-figs">
+                  <div><dt>Flood Fill</dt><dd>100 L · $8.60</dd></div>
+                  <div><dt>One big model</dt><dd>210 L · $23.80</dd></div>
+                </dl>
+                <p class="example-saved">52% less water, 64% less cost</p>
+                <p class="example-note">The recorded demo you can replay in the app: Rust sensor ingest, a Python forecasting API, a SolidJS dashboard and a deploy pipeline. One lead hit a blocker and Fable stepped in once.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="cr cr-panel cr--lift calc dcalc reveal" id="calc">
+            <div class="calc-head">
+              <h3 class="cr-title">Try it: project size → water and cost</h3>
+              <span class="cr-caption">Same constants and prices as the app's engine</span>
+            </div>
+            <label class="calc-slider" for="calc-size">
+              <input id="calc-size" type="range" min="0" max="100" step="1" value="75" aria-label="Project size" aria-describedby="calc-tokens">
+              <output id="calc-tokens" for="calc-size">≈ 106k output tokens of code</output>
+            </label>
+            <div class="dcalc-tree">
+              <span class="cr cr-chip"><span class="cr-dot" data-tone="info"></span><span id="calc-tree">Large: 4 leads, 12 Haiku workers</span></span>
+              <span class="cr-caption" id="calc-example">a new multi-part project</span>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>One big model (Opus does everything)</span><strong><span id="calc-single-water">–</span> · <span id="calc-single-cost">–</span></strong></div>
+              <div class="bar"><span class="bar-fill bar-fill--big" id="calc-single-bar"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Flood Fill (Opus plans, Haiku types)</span><strong><span id="calc-ff-water">–</span> · <span id="calc-ff-cost">–</span></strong></div>
+              <div class="bar"><span class="bar-fill bar-fill--ff" id="calc-ff-bar"></span></div>
+            </div>
+            <div class="dcalc-split" aria-label="Who writes the output tokens">
+              <div class="bar-label"><span>Who writes the output tokens</span><strong id="calc-split-label">–</strong></div>
+              <div class="split-bar"><span class="split-plan" id="calc-split-plan"></span><span class="split-type" id="calc-split-type"></span></div>
+              <div class="split-legend"><span><i class="split-key split-key--plan"></i>Opus planning</span><span><i class="split-key split-key--type"></i>Haiku typing</span></div>
+            </div>
+            <div class="calc-result cr-well"><span class="calc-saved" id="calc-saved">–</span><span class="calc-relatable" id="calc-relatable">–</span></div>
+            <details class="calc-how">
+              <summary>How this is calculated</summary>
+              <p>Water per agent = (input × 0.02 + cache writes × 0.02 + output × 0.12 + cache reads × 0.002) mL × model weight (Haiku 0.3, Opus 1.0, Fable 2.0) × 1.5 exaggeration. Cost uses list prices per million tokens: Opus $4 in / $20 out, Haiku $0.10 / $0.50, Fable $8 / $40, with cached reads and writes at their own rates.</p>
+              <p>The tree follows the app's size caps. Workers split the code evenly, and each one carries the harness prompt the engine measured on live runs (about 68k cached tokens). The Delegator writes a plan about 2% as long as the code, and the leads together about 6%. "One big model" re-prices the same tokens as Opus × 1.35. This is an illustration, not a quote. Real runs vary, and our recorded runs saved 52–70% on water.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WHEN NOT TO DELEGATE ============ -->
+      <section id="sizing" class="section section--sizing">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">When not to delegate</p>
+            <h2 class="section-title">Smart, not agent spam</h2>
+            <p class="section-lede">More agents isn't always better. Every agent loads its own harness prompt before it does anything useful, so for a tiny job a big tree costs more than it saves. Flood Fill decides how much to delegate on every run, and tells you why.</p>
+          </header>
+
+          <div class="cr cr-panel size-table-wrap reveal">
+            <table class="size-table">
+              <thead>
+                <tr><th scope="col">Size</th><th scope="col">Example</th><th scope="col">Tree</th><th scope="col">Lead effort</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span class="size-pill" data-size="trivial">Trivial</span></th><td>"What does this function do?" or "rename this variable"</td><td>No tree. The Delegator answers the question itself, or one Haiku worker makes the change.</td><td>none</td></tr>
+                <tr><th scope="row"><span class="size-pill" data-size="small">Small</span></th><td>Add a settings toggle across a handful of files</td><td>1 lead, up to 2 workers</td><td>low</td></tr>
+                <tr><th scope="row"><span class="size-pill" data-size="medium">Medium</span></th><td>A feature with an API part, a UI part and docs</td><td>2–3 leads, up to 2 workers each</td><td>medium</td></tr>
+                <tr><th scope="row"><span class="size-pill" data-size="large">Large</span></th><td>A new multi-part project or a wide cross-cutting change</td><td>Up to 4 leads × 3 workers</td><td>high</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sizing-notes">
+            <div class="cr cr-card sizing-note reveal">
+              <h3 class="sizing-note-title">It explains its decision</h3>
+              <p>Every run starts with a line like this in the chat:</p>
+              <p class="decision cr-well"><code>Sized as TRIVIAL: no delegation, 1 worker does it directly — skipping a big tree saves ~2.1 L. This is a single new file containing a single word.</code></p>
+            </div>
+            <div class="cr cr-card sizing-note reveal">
+              <h3 class="sizing-note-title">Caps are enforced in code</h3>
+              <p>The planner is asked for the smallest size that fits, and the engine trims any plan to that size's limits. It also has a safe fallback. If no usable plan comes back, the job runs as a single small domain rather than an open-ended swarm.</p>
+            </div>
+            <div class="cr cr-card sizing-note reveal">
+              <h3 class="sizing-note-title">Shared files are planned around</h3>
+              <p>Each task lists the files it will touch, and the planner avoids giving two tasks the same file. When they do have to share one, the workers take turns.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WATER MODEL ============ -->
       <section id="water" class="section section--water">
-        <div class="wrap water">
+        <div class="wrap water water--solo">
           <div class="water-copy reveal">
             <p class="eyebrow">The water model</p>
-            <h2 class="section-title">Why small models save water</h2>
+            <h2 class="section-title">Why delegation saves water</h2>
             <p>Data centres use water to cool the chips, and power stations use water to make the electricity that feeds them. So every token an AI writes has a water cost.</p>
-            <p>Bigger models need more compute for every token they produce. Flood Fill keeps the big model on the short part of the work, the planning and the review, and lets small models write most of the tokens.</p>
-            <p>A single big model doing everything also re-reads more context. It carries the whole project in every call, so it burns more tokens for the same work.</p>
-            <p>How we count: we start from 0.12 mL per output token, rounded up from Mistral's figure, then multiply by 1.5 on purpose. That gives 0.18 mL for an Opus token. Haiku is weighted at 0.3× Opus.</p>
+            <p>Bigger models need more compute for every token they produce. Delegation keeps the big model on the short part of the work and lets small models write most of the tokens. Smaller contexts mean fewer tokens re-read at every step.</p>
+            <p>How we count: we start from 0.12 mL per output token, rounded up from Mistral's figure. Input and cache writes count 0.02 mL per token and cached reads 0.002 mL. Then we multiply by 1.5 on purpose, which makes an Opus output token 0.18 mL. Haiku is weighted at 0.3× Opus and Fable at 2×. The flood on the 3D school fills at 250 L for the day.</p>
             <ol class="sources">
               <li class="cr-card source">
                 <a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference" target="_blank" rel="noopener">Google: measuring the environmental impact of AI inference</a>
@@ -141,88 +397,101 @@
                 <span class="source-note">A 2025 life-cycle analysis of one 400-token reply. The figure we round from.</span>
               </li>
             </ol>
-            <p class="water-note">These are estimates, and they are deliberately high: we would rather overstate the water than hide it.</p>
-          </div>
-
-          <div class="cr cr-panel cr--lift calc reveal">
-            <div class="calc-head">
-              <h3 class="cr-title">Try a project size</h3>
-              <span class="cr-caption">Output tokens the agents write</span>
-            </div>
-            <label class="calc-slider" for="calc-tokens">
-              <input id="calc-tokens" type="range" min="20000" max="2000000" step="10000" value="400000" aria-label="Output tokens the agents write">
-              <output id="calc-tokens-out" for="calc-tokens">400k tokens</output>
-            </label>
-            <div class="bar-row">
-              <div class="bar-label"><span>One big model</span><strong id="calc-big">–</strong></div>
-              <div class="bar"><span class="bar-fill bar-fill--big" id="calc-big-bar"></span></div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label"><span>Flood Fill (Opus plans, Haiku types)</span><strong id="calc-ff">–</strong></div>
-              <div class="bar"><span class="bar-fill bar-fill--ff" id="calc-ff-bar"></span></div>
-            </div>
-            <div class="calc-result cr-well"><span class="calc-saved" id="calc-saved">–</span><span class="calc-relatable" id="calc-relatable">–</span></div>
-            <div class="budget">
-              <div class="bar-label"><span>Share of the 250 L daily budget</span><strong id="calc-budget">–</strong></div>
-              <div class="bar bar--budget"><span class="bar-fill bar-fill--budget" id="calc-budget-bar"></span></div>
-            </div>
-            <p class="calc-foot cr-caption">Simplified: counts output tokens only. Real runs also pay for input and cache reads, so recorded savings are smaller (26–52%).</p>
+            <p class="water-note">These are estimates, and they are deliberately high: we would rather overstate the water than hide it. The savings percentages hold whatever the absolute figure, because both sides use the same model.</p>
           </div>
         </div>
       </section>
 
+      <!-- ============ FEATURES ============ -->
       <section id="features" class="section">
         <div class="wrap">
           <header class="section-head reveal">
             <p class="eyebrow">Features</p>
-            <h2 class="section-title">Everything in one calm window</h2>
-            <p class="section-lede">Planning, building, watching the map and keeping an eye on water, in one place.</p>
+            <h2 class="section-title">Everything around the delegation, in one window</h2>
+            <p class="section-lede">Plan, approve, watch the tree build and keep an eye on water, all in one place.</p>
           </header>
           <ul class="features">
             <li class="cr cr-panel feature reveal">
               <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="3.8" r="1.6"/><circle cx="3.8" cy="12" r="1.6"/><circle cx="12.2" cy="12" r="1.6"/><path d="M8 5.4v2.4M8 7.8 4.4 10.5M8 7.8l3.6 2.7"/></svg></span>
-              <h3 class="feature-title">Smart project sizing</h3>
-              <p class="feature-text">The Delegator sizes each job as trivial, small, medium or large, then plans only the agents it needs.</p>
+              <h3 class="feature-title">Right-sized delegation</h3>
+              <p class="feature-text">Trivial, small, medium or large. The Delegator builds only the tree the job needs, and the engine enforces the caps.</p>
+            </li>
+            <li class="cr cr-panel feature reveal">
+              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13V8.5M6.3 13V4.5M9.7 13V7M13 13V3"/></svg></span>
+              <h3 class="feature-title">Estimate before you spend</h3>
+              <p class="feature-text">Water, cost and the single-agent comparison, shown before any worker starts. Continue or Cancel.</p>
+            </li>
+            <li class="cr cr-panel feature reveal">
+              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 4.2a1.4 1.4 0 0 1 1.4-1.4h8a1.4 1.4 0 0 1 1.4 1.4v5a1.4 1.4 0 0 1-1.4 1.4H7.4L4.6 13v-2.4H4a1.4 1.4 0 0 1-1.4-1.4z"/></svg></span>
+              <h3 class="feature-title">Talk to the Delegator</h3>
+              <p class="feature-text">Message the Delegator or any agent mid-run. Busy agents read it at their next step, and finished ones wake up to answer.</p>
+            </li>
+            <li class="cr cr-panel feature reveal">
+              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.4"/></svg></span>
+              <h3 class="feature-title">Stop all</h3>
+              <p class="feature-text">One click interrupts every agent in every run. Nothing keeps spending tokens in the background.</p>
             </li>
             <li class="cr cr-panel feature reveal">
               <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 8S4.2 3.8 8 3.8 14.2 8 14.2 8 11.8 12.2 8 12.2 1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.8"/></svg></span>
-              <h3 class="feature-title">A live 3D school</h3>
-              <p class="feature-text">Iroquois Ridge High School in Oakville, Ontario, built from OpenStreetMap data. Orbit, tilt, or follow a cloud.</p>
+              <h3 class="feature-title">The tree as a sky of clouds</h3>
+              <p class="feature-text">Every agent is a cloud over a 3D Iroquois Ridge High School, built from OpenStreetMap data. Orbit, tilt or follow a cloud.</p>
             </li>
             <li class="cr cr-panel feature reveal">
               <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2c2.3 2.7 3.7 4.7 3.7 6.7a3.7 3.7 0 0 1-7.4 0c0-2 1.4-4 3.7-6.7z"/></svg></span>
               <h3 class="feature-title">Daily water budget</h3>
-              <p class="feature-text">The flood level tracks today's total across every run. Set your own budget. The default is 250 L.</p>
+              <p class="feature-text">The flood tracks today's total across every run. The default budget is 250 L, and you can set your own.</p>
             </li>
             <li class="cr cr-panel feature reveal">
               <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.4 8 2.8l5.5 4.6M4 6.4v6.4h8V6.4M6.7 12.8V9.4h2.6v3.4"/></svg></span>
-              <h3 class="feature-title">Home and projects</h3>
-              <p class="feature-text">Every folder you have worked in, with its runs and agents, in one place.</p>
-            </li>
-            <li class="cr cr-panel feature reveal">
-              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13V8.5M6.3 13V4.5M9.7 13V7M13 13V3"/></svg></span>
-              <h3 class="feature-title">Stats</h3>
-              <p class="feature-text">Water, cost and tokens per run and all-time, next to what one big model would have used.</p>
-            </li>
-            <li class="cr cr-panel feature reveal">
-              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/></svg></span>
-              <h3 class="feature-title">Settings for veterans</h3>
-              <p class="feature-text">Choose the model for each role, the effort level, whether to skip the estimate, and your daily budget.</p>
-            </li>
-            <li class="cr cr-panel feature reveal">
-              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 4.2a1.4 1.4 0 0 1 1.4-1.4h8a1.4 1.4 0 0 1 1.4 1.4v5a1.4 1.4 0 0 1-1.4 1.4H7.4L4.6 13v-2.4H4a1.4 1.4 0 0 1-1.4-1.4z"/></svg></span>
-              <h3 class="feature-title">In-house chat</h3>
-              <p class="feature-text">Talk to the Delegator or any agent without leaving the map.</p>
+              <h3 class="feature-title">Home, projects and stats</h3>
+              <p class="feature-text">Every folder you've worked in, with its runs and agents, and water, cost and tokens next to the single-agent figure.</p>
             </li>
             <li class="cr cr-panel feature reveal">
               <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3" width="11.6" height="10" rx="1.6"/><path d="M5 6.6 7 8.2 5 9.8M8.6 10h2.4"/></svg></span>
               <h3 class="feature-title">Your Claude Code login</h3>
-              <p class="feature-text">Live runs use your own Claude Code subscription, with nothing to configure. Demo mode needs no login.</p>
+              <p class="feature-text">Live runs use your own Claude Code login, with no API key to configure. Demo mode needs no login at all.</p>
             </li>
           </ul>
         </div>
       </section>
 
+      <!-- ============ FAQ ============ -->
+      <section id="faq" class="section section--faq">
+        <div class="wrap faq-wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">FAQ</p>
+            <h2 class="section-title">Questions about delegation</h2>
+          </header>
+          <div class="faq">
+            <details class="cr cr-panel faq-item reveal" open>
+              <summary>Is it really cheaper?</summary>
+              <p>Yes. Haiku's output tokens cost $0.50 per million and Opus's cost $20, and the code is where most output tokens go. On our recorded runs Flood Fill used 52–70% less water and 64–89% less money than the same tokens priced as one Opus agent. One caveat: "one big model" is a model, not a second real run. It re-prices the run's own tokens as Opus and adds 35% for context bloat. Delegation does add some overhead, since every agent loads its harness prompt, and that's exactly why Flood Fill right-sizes the tree.</p>
+            </details>
+            <details class="cr cr-panel faq-item reveal">
+              <summary>Does quality drop with small models?</summary>
+              <p>The thinking still happens on Opus. The Delegator plans and the leads write exact briefs: which files, what goes in each one and which interfaces to match. A small model given a precise, focused task does well, and that's the kind of task every worker gets. Workers touch only their listed files, so a mistake stays contained. For the genuinely hard parts, leads can escalate to Fable, which is a stronger model than Opus.</p>
+            </details>
+            <details class="cr cr-panel faq-item reveal">
+              <summary>What if a worker gets stuck?</summary>
+              <p>If a domain lead sees something that blocks its slice, it reports a blocker. Fable is called once for that blocker, and the fix is relayed through the Delegator to the domain's workers. Every agent's status is live in the app, so you can see one that errors or stalls and message it directly, or tell the Delegator. There are no hidden retry loops quietly burning tokens.</p>
+            </details>
+            <details class="cr cr-panel faq-item reveal">
+              <summary>Can I stop it?</summary>
+              <p>At any point. The run pauses on an estimate before any worker starts, and Cancel ends it there. Mid-run, Stop all interrupts every agent's session, cancels anything still queued and marks unfinished agents as stopped. Quitting the app does the same, so nothing keeps running in the background.</p>
+            </details>
+            <details class="cr cr-panel faq-item reveal">
+              <summary>Which login does it use?</summary>
+              <p>Your own Claude Code login, on your Mac. Flood Fill runs on opencode's native Claude Code support, so you don't need an API key. If you're not signed in yet, run <code>claude auth login</code> once. Dollar figures use API list prices so the two sides compare fairly. On a subscription, the tokens count against your plan's usage instead. Demo mode replays a recorded run and needs no login.</p>
+            </details>
+            <details class="cr cr-panel faq-item reveal">
+              <summary>Which models play which role?</summary>
+              <p>Delegator: Opus 5.5, which plans and writes no code. Domain leads: Opus 5.5, at low to high effort depending on job size. Workers: Haiku 5.5 at low effort, writing the code. Escalation: Fable 5.2, for blockers only.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DOWNLOAD ============ -->
       <section id="download" class="section">
         <div class="wrap">
           <div class="cr cr-panel cr--grid cr--lift download reveal">
@@ -231,16 +500,16 @@
               <p class="eyebrow">Download</p>
               <h2 class="section-title">Get Flood Fill</h2>
               <div class="download-cta" data-show-on="mac">
-                <a class="cr cr-btn cr-btn--primary btn-xl" href="https://github.com/Adbotdoescode/flood-fill/releases/latest/download/Flood-Fill-macOS-arm64.zip"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.8v7.4M4.6 7 8 10.4 11.4 7M3 13.2h10"/></svg>Download for macOS (Apple Silicon)</a>
-                <p class="dl-meta">v0.1.0 · Flood-Fill-macOS-arm64.zip · needs macOS on an M-series chip</p>
-                <p id="arch-note" class="dl-warn" hidden>This looks like an Intel Mac. The download is built for Apple Silicon only; build from source instead.</p>
+                <span class="cr cr-chip dl-soon" data-download-chip><span class="cr-dot" data-tone="warn"></span><span>Release coming soon</span></span>
+                <a class="cr cr-btn cr-btn--primary btn-xl dl-btn is-disabled" data-download aria-disabled="true" role="link"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.8v7.4M4.6 7 8 10.4 11.4 7M3 13.2h10"/></svg><span data-download-label>Download for macOS — coming soon</span></a>
+                <p class="dl-meta">The signed macOS build (Apple Silicon) isn't published yet. Until it is, you can <a href="https://github.com/Adbotdoescode/flood-fill#readme" target="_blank" rel="noopener">build from source</a>. It's a few commands.</p>
+                <p id="arch-note" class="dl-warn" hidden>This looks like an Intel Mac. The download will be built for Apple Silicon only, so build from source instead.</p>
               </div>
               <div class="download-cta" data-show-on="other">
                 <span class="cr cr-chip"><span class="cr-dot" data-tone="warn"></span><span>macOS only for now</span></span>
-                <p class="dl-meta">Flood Fill ships for Apple Silicon Macs today. On Windows or Linux you can build it from source.</p>
+                <p class="dl-meta">Flood Fill targets Apple Silicon Macs. On Windows or Linux you can build it from source.</p>
                 <div class="dl-row">
-                  <a class="cr cr-btn cr-btn--primary btn-lg" href="https://github.com/Adbotdoescode/flood-fill#readme">Build from source</a>
-                  <a class="dl-alt" href="https://github.com/Adbotdoescode/flood-fill/releases/latest/download/Flood-Fill-macOS-arm64.zip">Download the macOS build anyway</a>
+                  <a class="cr cr-btn cr-btn--primary btn-lg" href="https://github.com/Adbotdoescode/flood-fill#readme" target="_blank" rel="noopener">Build from source</a>
                 </div>
               </div>
             </div>
@@ -249,8 +518,8 @@
               <li class="install-step">
                 <span class="install-num">1</span>
                 <div>
-                  <strong>Unzip it</strong>
-                  <p>Double-click Flood-Fill-macOS-arm64.zip in Downloads.</p>
+                  <strong>Get the app</strong>
+                  <p>Build it from source today, or download the zip once the release is out.</p>
                 </div>
               </li>
               <li class="install-step">
@@ -264,7 +533,7 @@
                 <span class="install-num">3</span>
                 <div>
                   <strong>First launch: right-click → Open</strong>
-                  <p>The app is not signed yet, so macOS asks once. Choose Open.</p>
+                  <p>The app isn't signed yet, so macOS asks once. Choose Open.</p>
                 </div>
               </li>
               <li class="install-step">
@@ -286,12 +555,12 @@
         <div class="footer-brand">
           <span class="brand-drop"></span>
           <strong>Flood Fill</strong>
-          <span class="cr-caption">Big model plans. Small models type. Less water, same code.</span>
+          <span class="cr-caption">Agent delegation: big model plans, small models type. Less water, same code.</span>
         </div>
         <nav class="footer-links" aria-label="Project links">
           <a href="https://github.com/Adbotdoescode/flood-fill" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://github.com/Adbotdoescode/flood-fill/releases" target="_blank" rel="noopener">Releases</a>
           <a href="https://github.com/Adbotdoescode/flood-fill#readme" target="_blank" rel="noopener">README</a>
+          <a href="#faq">FAQ</a>
         </nav>
         <p class="footer-credits">Built for HackTheRidge 2026 at Iroquois Ridge High School.<br>Built on <a href="https://github.com/sst/opencode" target="_blank" rel="noopener">opencode</a> (MIT).<br>3D campus from <a href="https://github.com/AenXeros/iroquois-ridge-3d" target="_blank" rel="noopener">github.com/AenXeros/iroquois-ridge-3d</a>.<br>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, ODbL. © <span id="year">2026</span> Flood Fill.</p>
       </div>

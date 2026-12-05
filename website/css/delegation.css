@@ -1,0 +1,1143 @@
+/* Delegation sections of the Flood Fill site: #delegation, #framework, #why, #sizing, the FAQ and the download
+   button states. Loaded after css/site.css. The chrome kit (.cr, .cr-panel, .cr-card, .cr-well, .cr-chip) and its
+   --cr-* tokens come from css/chrome.css; the .calc calculator styles come from css/site.css. */
+
+/* ---------- role colours: one token per semantic role ---------- */
+
+:root {
+  /* Opus: planner, leads, and the Opus side of every comparison */
+  --dg-opus: var(--water-3);
+  /* Haiku: text and strokes on light (the darker green) */
+  --dg-haiku: #4f8a57;
+  /* Haiku: fills, bars and packets (sage) */
+  --dg-haiku-fill: var(--sage);
+  /* Fable: the escalation model, blockers only */
+  --dg-fable: #c9892b;
+  /* Stop: the same red as the chrome danger button */
+  --dg-stop: var(--cr-danger);
+  /* solid, opaque surface for SVG boxes (the chrome surfaces are translucent or gradients) */
+  --dg-surface: #ffffff;
+  /* text on a solid role fill */
+  --dg-on-solid: #ffffff;
+}
+
+/* ---------- #delegation: the analogy cards and the compare panel ---------- */
+
+.analogy {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.analogy-card {
+  padding: 22px;
+}
+
+.analogy-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--cr-raise);
+  box-shadow:
+    inset 0 0 0 0.5px var(--cr-line-strong),
+    0 1px 2px rgba(20, 30, 50, 0.08);
+  color: var(--cr-ink);
+}
+
+.analogy-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.analogy-title {
+  margin: 14px 0 6px;
+  font-size: 16.5px;
+  line-height: 1.3;
+  font-weight: 680;
+  color: var(--cr-ink);
+}
+
+.analogy-card p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--cr-ink-2);
+}
+
+.analogy-card strong {
+  font-weight: 600;
+  color: var(--cr-ink);
+}
+
+.compare {
+  margin-top: 28px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.compare-col {
+  padding: 26px 28px;
+}
+
+.compare-col + .compare-col {
+  border-left: 1px solid var(--cr-line);
+}
+
+/* Flood Fill's side: a faint sage wash, rounded on the panel's right-hand corners */
+.compare-col--ff {
+  background: color-mix(in srgb, var(--dg-haiku-fill) 12%, transparent);
+  border-radius: 0 var(--cr-r-lg) var(--cr-r-lg) 0;
+}
+
+.compare-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cr-ink-2);
+}
+
+.compare-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compare-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cr-ink-2);
+}
+
+.compare-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cr-ink-3);
+}
+
+.compare-col--ff .compare-list li::before {
+  background: var(--dg-haiku-fill);
+}
+
+/* ---------- #framework: sticky diagram beside the steps ---------- */
+
+.fw {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.dg {
+  position: sticky;
+  top: 88px;
+  margin: 0;
+  padding: 16px;
+}
+
+.dg-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dg-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.dg-size {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.dg-size[aria-checked="true"] {
+  color: var(--cr-ink);
+  background: var(--cr-raise);
+  box-shadow:
+    var(--cr-inset),
+    0 0 0 1px var(--cr-line-strong),
+    var(--cr-shadow-sm);
+}
+
+.dg-size:focus-visible {
+  outline: 2px solid var(--cr-accent);
+  outline-offset: 2px;
+}
+
+.dg-readout {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.fw-steps {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fw-step {
+  border-left: 3px solid transparent;
+  border-radius: var(--cr-r-md);
+  padding: 18px 20px;
+  background: var(--cr-raise);
+  box-shadow:
+    inset 0 0 0 0.5px var(--cr-line-strong),
+    0 1px 2px rgba(20, 30, 50, 0.06);
+  opacity: 0.5;
+  cursor: pointer;
+  transition:
+    opacity 300ms ease,
+    border-color 300ms ease,
+    background 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.fw-step:focus-visible {
+  outline: 2px solid var(--cr-accent);
+  outline-offset: 3px;
+}
+
+.fw-step.is-active {
+  opacity: 1;
+  border-left-color: var(--dg-opus);
+  background: var(--cr-surface);
+  box-shadow:
+    var(--cr-inset),
+    var(--cr-shadow-sm);
+}
+
+.fw-num {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--cr-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--dg-opus);
+}
+
+.fw-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 680;
+  color: var(--cr-ink);
+}
+
+.fw-step p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cr-ink-2);
+}
+
+.fw-step p + p {
+  margin-top: 10px;
+}
+
+.fw-step .fw-why {
+  padding-top: 10px;
+  border-top: 1px solid var(--cr-line);
+  font-size: 13.5px;
+  color: var(--cr-ink-3);
+}
+
+.fw-sizes {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--cr-ink-2);
+}
+
+.fw-sizes strong,
+.fw-step strong {
+  font-weight: 600;
+  color: var(--cr-ink);
+}
+
+.fw-step code,
+.faq-item code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--cr-well);
+  font-family: var(--cr-mono);
+  font-size: 0.88em;
+  color: var(--cr-ink);
+}
+
+/* the SVG keeps its 640 x 560 aspect ratio: width shrinks with the height cap */
+@media (max-width: 899px) {
+  .fw {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .dg {
+    top: 72px;
+    z-index: 2;
+    padding: 10px 10px 8px;
+  }
+
+  .dg-svg {
+    width: min(100%, calc(30vh * 640 / 560));
+    max-height: 30vh;
+    margin: 0 auto;
+  }
+
+  .dg-sizes {
+    margin-top: 4px;
+  }
+
+  .dg-readout {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  .fw-steps {
+    margin-top: 24px;
+    padding-bottom: 30vh;
+  }
+}
+
+@media (min-width: 900px) {
+  .fw-step {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 46vh;
+  }
+}
+
+/* ---------- diagram: SVG classes written by js/diagram.js ---------- */
+
+/* an element appears from its data-from step and is dimmed; the focus step is full strength (declared last so it wins) */
+[data-from] {
+  opacity: 0;
+  transition:
+    opacity 420ms ease,
+    transform 420ms ease;
+}
+
+[data-from].is-on {
+  opacity: 0.38;
+}
+
+[data-from].is-focus {
+  opacity: 1;
+}
+
+.dg-box {
+  fill: var(--dg-surface);
+  stroke: var(--cr-ink-3);
+  stroke-width: 1.5;
+  transition:
+    stroke 300ms ease,
+    stroke-width 300ms ease,
+    fill 300ms ease,
+    fill-opacity 300ms ease;
+}
+
+.dg-node--scan .dg-box {
+  stroke: var(--cr-ink-3);
+  stroke-dasharray: 4 3;
+}
+
+.dg-node--delegator .dg-box,
+.dg-node--lead .dg-box {
+  stroke: var(--dg-opus);
+  fill: color-mix(in srgb, var(--dg-opus) 10%, var(--dg-surface));
+}
+
+.dg-node--worker .dg-box {
+  stroke: var(--dg-haiku);
+  fill: color-mix(in srgb, var(--dg-haiku-fill) 16%, var(--dg-surface));
+}
+
+.dg-node--fable .dg-box {
+  stroke: var(--dg-fable);
+  fill: color-mix(in srgb, var(--dg-fable) 10%, var(--dg-surface));
+}
+
+.is-focus .dg-box {
+  stroke-width: 2.2;
+}
+
+.dg-node--worker.is-waiting .dg-box {
+  stroke-dasharray: 3 3;
+  fill-opacity: 0.55;
+}
+
+.dg-label {
+  font-family: var(--site-font);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--cr-ink);
+}
+
+.dg-label--sm {
+  font-size: 9px;
+}
+
+.dg-sub {
+  font-family: var(--site-font);
+  font-size: 10.5px;
+  fill: var(--cr-ink-3);
+}
+
+.dg-edge {
+  fill: none;
+  stroke: var(--cr-ink-3);
+  stroke-opacity: 0.5;
+  stroke-width: 1.5;
+  transition:
+    opacity 420ms ease,
+    stroke 300ms ease,
+    stroke-opacity 300ms ease;
+}
+
+.dg-edge.is-focus {
+  stroke: var(--dg-opus);
+  stroke-opacity: 1;
+}
+
+.dg-edge[data-tier="worker"].is-focus {
+  stroke: var(--dg-haiku);
+}
+
+.dg-edge--fable {
+  stroke: var(--dg-fable);
+  stroke-dasharray: 5 4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dg-edge--fable {
+    animation: dg-dash 1.2s linear infinite;
+  }
+}
+
+@keyframes dg-dash {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+
+.dg-meter-cap {
+  font-family: var(--site-font);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--cr-ink-3);
+}
+
+.dg-meter-box {
+  fill: var(--dg-surface);
+  stroke: var(--cr-ink-3);
+  stroke-width: 1;
+  transition:
+    fill 300ms ease,
+    stroke 300ms ease;
+}
+
+.dg-meter-text {
+  font-family: var(--site-font);
+  font-size: 9px;
+  fill: var(--cr-ink-2);
+  transition: fill 300ms ease;
+}
+
+.dg-meter-chip.is-current .dg-meter-box {
+  fill: var(--dg-opus);
+  stroke: var(--dg-opus);
+}
+
+.dg-meter-chip.is-current .dg-meter-text {
+  fill: var(--dg-on-solid);
+  font-weight: 600;
+}
+
+.dg-tag-box {
+  fill: var(--cr-well);
+  stroke: none;
+}
+
+.dg-tag-text {
+  font-family: var(--cr-mono);
+  font-size: 9.5px;
+  fill: var(--cr-ink-2);
+}
+
+.dg-packet {
+  fill: var(--dg-haiku-fill);
+}
+
+.dg-lock-line {
+  fill: none;
+  stroke: var(--dg-haiku);
+  stroke-dasharray: 3 3;
+}
+
+.dg-lock-file {
+  fill: var(--dg-surface);
+  stroke: var(--cr-ink-2);
+  stroke-width: 1.2;
+}
+
+.dg-lock-glyph rect,
+.dg-lock-glyph path {
+  fill: none;
+  stroke: var(--dg-fable);
+  stroke-width: 1.2;
+}
+
+.dg-lock-text {
+  font-family: var(--site-font);
+  font-size: 10px;
+  font-weight: 500;
+  fill: var(--cr-ink-2);
+}
+
+.dg-pill-box {
+  fill: var(--dg-surface);
+  stroke: var(--cr-ink-3);
+  stroke-width: 1.2;
+}
+
+.dg-pill-text {
+  font-family: var(--site-font);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--cr-ink);
+}
+
+.dg-pill--stop .dg-pill-box {
+  fill: var(--dg-stop);
+  stroke: var(--dg-stop);
+}
+
+.dg-pill--stop .dg-pill-text {
+  fill: var(--dg-on-solid);
+  letter-spacing: 0.06em;
+}
+
+/* the escalation node is quiet when it is not needed, even when the focus step reaches it */
+.dg-node--fable.is-idle {
+  opacity: 0.38;
+}
+
+.dg-node--fable.is-idle.is-focus {
+  opacity: 0.45;
+}
+
+/* ---------- #why: reasons and worked examples ---------- */
+
+.reasons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reason {
+  position: relative;
+  padding: 22px;
+}
+
+.reason-num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--cr-surface);
+  box-shadow:
+    var(--cr-inset),
+    0 0 0 0.5px var(--cr-line-strong);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dg-opus);
+}
+
+.reason-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 680;
+  color: var(--cr-ink);
+}
+
+.reason p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--cr-ink-2);
+}
+
+.examples {
+  margin-top: 56px;
+}
+
+.examples-title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--cr-ink);
+}
+
+.examples-lede {
+  max-width: 70ch;
+  margin-bottom: 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cr-ink-2);
+}
+
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.example {
+  padding: 20px;
+}
+
+.example-kicker {
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cr-ink-3);
+}
+
+.example-title {
+  margin: 6px 0;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--cr-ink);
+}
+
+.example-tree {
+  margin: 0 0 14px;
+  font-family: var(--cr-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cr-ink-2);
+}
+
+.example-figs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+
+.example-figs > div {
+  padding: 10px;
+  border-radius: var(--cr-r-sm);
+  background: var(--cr-well);
+  box-shadow: inset 0 0 0 0.5px var(--cr-line);
+}
+
+.example-figs dt {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--cr-ink-3);
+}
+
+.example-figs dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--cr-ink);
+}
+
+.example-figs > div:first-child dd {
+  color: var(--dg-haiku);
+}
+
+.example-saved {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dg-haiku);
+}
+
+.example-note {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--cr-ink-2);
+}
+
+/* the calculator reuses .calc from site.css; these rules only size it and add the split bar */
+.dcalc {
+  max-width: 860px;
+  margin-inline: auto;
+  margin-top: 48px;
+}
+
+.dcalc-tree {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 14px;
+}
+
+.dcalc-split {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.split-bar {
+  display: flex;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--cr-well);
+  box-shadow:
+    inset 0 1px 2px rgba(60, 75, 100, 0.16),
+    inset 0 0 0 0.5px var(--cr-line);
+}
+
+.split-plan,
+.split-type {
+  height: 100%;
+  width: 0;
+  transition: width 300ms ease;
+}
+
+.split-plan {
+  background: var(--dg-opus);
+}
+
+.split-type {
+  background: var(--dg-haiku-fill);
+}
+
+.split-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--cr-ink-3);
+}
+
+.split-key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+.split-key--plan {
+  background: var(--dg-opus);
+}
+
+.split-key--type {
+  background: var(--dg-haiku-fill);
+}
+
+.calc-how {
+  margin-top: 14px;
+}
+
+.calc-how summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cr-ink-2);
+}
+
+.calc-how p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--cr-ink-3);
+}
+
+.calc-how p + p {
+  margin-top: 8px;
+}
+
+/* ---------- #sizing: the size table and the notes ---------- */
+
+.size-table-wrap {
+  padding: 0;
+}
+
+.size-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.size-table th,
+.size-table td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--cr-line);
+}
+
+.size-table tbody tr:last-child th,
+.size-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.size-table thead th {
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cr-ink-3);
+}
+
+.size-table td {
+  line-height: 1.55;
+  color: var(--cr-ink-2);
+}
+
+.size-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.size-pill[data-size="trivial"] {
+  background: color-mix(in srgb, var(--dg-haiku-fill) 24%, transparent);
+  color: var(--dg-haiku);
+}
+
+.size-pill[data-size="small"] {
+  background: color-mix(in srgb, var(--dg-opus) 14%, transparent);
+  color: var(--dg-opus);
+}
+
+.size-pill[data-size="medium"] {
+  background: color-mix(in srgb, var(--dg-opus) 30%, transparent);
+  color: var(--cr-ink);
+}
+
+.size-pill[data-size="large"] {
+  background: var(--dg-opus);
+  color: var(--dg-on-solid);
+}
+
+/* the table scrolls itself, not the panel: a .cr element must not scroll, or its chrome rim scrolls away */
+@media (max-width: 639px) {
+  .size-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .size-table th,
+  .size-table td {
+    min-width: 130px;
+  }
+}
+
+.sizing-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.sizing-note {
+  padding: 18px;
+}
+
+.sizing-note-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--cr-ink);
+}
+
+.sizing-note p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--cr-ink-2);
+}
+
+.decision {
+  margin-top: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--cr-ink);
+}
+
+.decision code {
+  display: block;
+  font-family: var(--cr-mono);
+  font-size: 12.5px;
+  white-space: normal;
+  word-break: break-word;
+  color: var(--cr-ink);
+}
+
+/* ---------- #why and #sizing: the reveal stagger for the new lists ---------- */
+
+.analogy > :nth-child(2),
+.reasons > :nth-child(2),
+.example-grid > :nth-child(2),
+.sizing-notes > :nth-child(2),
+.app-shots > :nth-child(2) {
+  --reveal-delay: 60ms;
+}
+
+.analogy > :nth-child(3),
+.reasons > :nth-child(3),
+.example-grid > :nth-child(3),
+.sizing-notes > :nth-child(3),
+.app-shots > :nth-child(3) {
+  --reveal-delay: 120ms;
+}
+
+.reasons > :nth-child(4),
+.app-shots > :nth-child(4) {
+  --reveal-delay: 180ms;
+}
+
+/* ---------- app screenshots under the framework steps ---------- */
+
+.app-shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-shot {
+  padding: 10px;
+}
+
+.app-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.app-shot p {
+  margin: 10px 4px 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cr-ink-2);
+}
+
+/* ---------- #water: the water copy takes the full column ---------- */
+
+.water--solo {
+  grid-template-columns: 1fr;
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+/* ---------- #faq: native details with a drawn plus that turns on open ---------- */
+
+.faq-wrap {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.faq {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  padding: 0;
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--cr-ink);
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background:
+    linear-gradient(var(--cr-ink-2), var(--cr-ink-2)) center / 12px 1.5px no-repeat,
+    linear-gradient(var(--cr-ink-2), var(--cr-ink-2)) center / 1.5px 12px no-repeat;
+  transition: transform 200ms ease;
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--cr-accent);
+  outline-offset: -6px;
+  border-radius: var(--cr-r-md);
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 22px 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cr-ink-2);
+}
+
+/* ---------- download: the disabled primary button keeps its look ---------- */
+
+.dl-btn.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: saturate(0.6);
+}
+
+.dl-soon {
+  margin-bottom: 12px;
+}
+
+.hero-actions .dl-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 479px) {
+  .hero-actions .dl-btn {
+    height: auto;
+    min-height: 46px;
+    padding: 12px 20px;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* ---------- layout breakpoints ---------- */
+
+@media (max-width: 960px) {
+  .example-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .analogy {
+    grid-template-columns: 1fr;
+  }
+
+  .sizing-notes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .reasons {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shots {
+    grid-template-columns: 1fr;
+  }
+
+  .compare {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-col + .compare-col {
+    border-left: 0;
+    border-top: 1px solid var(--cr-line);
+  }
+
+  .compare-col--ff {
+    border-radius: 0 0 var(--cr-r-lg) var(--cr-r-lg);
+  }
+}
+
+/* ---------- dark mode: the role colours brighten for text on dark; the surfaces and wells come from chrome.css ---------- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dg-opus: #5aa2f0;
+    --dg-haiku: #8fc596;
+    --dg-fable: #e0a24a;
+    --dg-surface: #262d38;
+    --dg-on-solid: #0b1118;
+  }
+}
+
+/* ---------- reduced motion: no transitions, no dash animation, no step easing ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .dg,
+  .dg *,
+  .fw-step,
+  .split-plan,
+  .split-type,
+  .faq-item summary::after {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,8 +1,11 @@
 /* Flood Fill marketing site. Plain script, loaded with defer, no dependencies.
    Sections in order: JS marker, OS and chip detection, pointer glint, scroll (nav, flood, glint),
-   reveal, rain, water calculator, copy buttons, footer year. */
+   reveal, rain, download state, copy buttons, footer year. */
 (function () {
   "use strict";
+
+  // Flip on the macOS download: set this to the release asset URL (e.g. https://github.com/Adbotdoescode/flood-fill/releases/latest/download/Flood-Fill-macOS-arm64.zip). Empty keeps the "coming soon" state.
+  const DOWNLOAD_URL = "";
 
   // 1. Mark the page as JS-enabled. CSS only hides .reveal content when html.js is present.
   const root = document.documentElement;
@@ -237,70 +240,19 @@
     }
   }
 
-  // 8. Water calculator. Same numbers as engine/config.py: 0.12 mL per output token, 1.5x exaggeration.
-  const ML_PER_TOKEN = 0.12;
-  const EXAGGERATION = 1.5;
-  const HAIKU_WEIGHT = 0.3;
-  const OPUS_SHARE = 0.15;
-  const BLOAT = 1.35;
-  const DAILY_BUDGET_ML = 250000;
-  const BOTTLE_ML = 500;
-  const SHOWER_ML = 65000;
-  const oneDecimal = new Intl.NumberFormat("en-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const whole = new Intl.NumberFormat("en-CA", { maximumFractionDigits: 0 });
-
-  function formatTokens(tokens) {
-    if (tokens >= 1000000) return `${Number((tokens / 1000000).toFixed(2))}M`;
-    return `${Math.round(tokens / 1000)}k`;
-  }
-
-  function formatVolume(ml) {
-    if (ml < 1000) return `${whole.format(ml)} mL`;
-    const liters = ml / 1000;
-    if (liters < 100) return `${oneDecimal.format(liters)} L`;
-    return `${whole.format(liters)} L`;
-  }
-
-  function initCalculator() {
-    const input = document.getElementById("calc-tokens");
-    if (!input) return;
-    const view = {
-      tokens: document.getElementById("calc-tokens-out"),
-      big: document.getElementById("calc-big"),
-      ff: document.getElementById("calc-ff"),
-      bigBar: document.getElementById("calc-big-bar"),
-      ffBar: document.getElementById("calc-ff-bar"),
-      saved: document.getElementById("calc-saved"),
-      relatable: document.getElementById("calc-relatable"),
-      budget: document.getElementById("calc-budget"),
-      budgetBar: document.getElementById("calc-budget-bar"),
-    };
-
-    function render() {
-      const tokens = Number(input.value);
-      const big = tokens * BLOAT * ML_PER_TOKEN * EXAGGERATION;
-      const ff = tokens * (OPUS_SHARE + (1 - OPUS_SHARE) * HAIKU_WEIGHT) * ML_PER_TOKEN * EXAGGERATION;
-      const saved = big - ff;
-      const budgetPct = (ff / DAILY_BUDGET_ML) * 100;
-      const tokensText = `${formatTokens(tokens)} tokens`;
-
-      input.setAttribute("aria-valuetext", tokensText);
-      view.tokens.textContent = tokensText;
-      view.big.textContent = formatVolume(big);
-      view.ff.textContent = formatVolume(ff);
-      view.bigBar.style.width = "100%";
-      view.ffBar.style.width = `${((ff / big) * 100).toFixed(2)}%`;
-      view.saved.textContent = `${formatVolume(saved)} saved · ${Math.round((saved / big) * 100)}% less water`;
-      view.relatable.textContent =
-        saved >= SHOWER_ML
-          ? `≈ ${(saved / SHOWER_ML).toFixed(1)} showers saved`
-          : `≈ ${Math.round(saved / BOTTLE_ML)} water bottles saved`;
-      view.budget.textContent = `${budgetPct.toFixed(1)}%`;
-      view.budgetBar.style.width = `${Math.min(100, budgetPct).toFixed(2)}%`;
-    }
-
-    input.addEventListener("input", render);
-    render();
+  // 8. Download state. The HTML ships the disabled "coming soon" state; DOWNLOAD_URL turns it on.
+  function initDownload() {
+    if (!DOWNLOAD_URL) return;
+    document.querySelectorAll("[data-download]").forEach((link) => {
+      link.href = DOWNLOAD_URL;
+      link.removeAttribute("aria-disabled");
+      link.removeAttribute("role");
+      link.classList.remove("is-disabled");
+      link.querySelector("[data-download-label]").textContent = "Download for macOS";
+    });
+    document.querySelectorAll("[data-download-chip]").forEach((chip) => {
+      chip.hidden = true;
+    });
   }
 
   // 9. Copy buttons. Without the async clipboard API (plain HTTP), the command text is selected instead.
@@ -339,6 +291,7 @@
 
   // Bootstrap
   initOS();
+  initDownload();
   window.addEventListener("pointermove", onPointerMove, { passive: true });
   window.addEventListener("scroll", requestScrollFrame, { passive: true });
   window.addEventListener("resize", requestScrollFrame);
@@ -346,7 +299,6 @@
   requestScrollFrame();
   initReveal();
   initRain();
-  initCalculator();
   initCopyButtons();
   document.getElementById("year").textContent = String(new Date().getFullYear());
 })();
