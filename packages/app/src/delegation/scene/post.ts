@@ -19,8 +19,10 @@ import type { Camera, Texture, WebGLRenderer } from "three"
 
 export type Post = {
   setSize(width: number, height: number): void
-  /** start and tilt are 0..1 */
-  render(scene: Scene, camera: Camera, start: number, tilt: number): void
+  /** MSAA samples of the scene target (0 turns it off); a quality tier setting. */
+  setSamples(samples: number): void
+  /** start and tilt are 0..1. `grade` is the miniature colour grade, which low quality keeps without the blur. */
+  render(scene: Scene, camera: Camera, start: number, tilt: number, grade?: number): void
   dispose(): void
 }
 
@@ -67,10 +69,10 @@ void main() {
     gl_FragColor = sum;
     return;
   }
-  // 17 taps across +-2.7 sigma
+  // 11 taps across +-2.5 sigma: the source is quarter resolution and bilinear, so more taps buy nothing visible
   float total = 1.0;
-  for (int i = 1; i <= 8; i++) {
-    float x = float(i) / 3.0;
+  for (int i = 1; i <= 5; i++) {
+    float x = float(i) / 2.0;
     float w = exp(-0.5 * x * x);
     vec2 o = uStep * (x * s);
     sum += (texture2D(tSource, vUv + o) + texture2D(tSource, vUv - o)) * w;
@@ -162,7 +164,13 @@ export function createPost(renderer: WebGLRenderer): Post {
       css.width = w / renderer.getPixelRatio()
       css.quarter = quarterA.width
     },
-    render(scene, camera, start, tilt) {
+    setSamples(samples) {
+      if (sceneTarget.samples === samples) return
+      sceneTarget.samples = samples
+      // the multisample buffers are allocated with the target, so it has to be rebuilt; the texture object survives
+      sceneTarget.dispose()
+    },
+    render(scene, camera, start, tilt, grade = tilt) {
       renderer.setRenderTarget(sceneTarget)
       renderer.render(scene, camera)
 
@@ -170,7 +178,7 @@ export function createPost(renderer: WebGLRenderer): Post {
       const tiltSigma = TILT_SIGMA * tilt
       output.uniforms.uStart.value = startSigma
       output.uniforms.uTilt.value = tiltSigma
-      output.uniforms.uGrade.value = tilt
+      output.uniforms.uGrade.value = grade
       if (startSigma + tiltSigma > 0.02) {
         copy.uniforms.tSource.value = sceneTarget.texture
         pass(copy, half)

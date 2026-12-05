@@ -7,12 +7,14 @@ export type Prefs = {
   defaultHarness: string
   /** start the composer in demo replay (true) or live (false) */
   defaultDemo: boolean
+  /** storm mode starts when more than this many agents work at once */
+  stormThreshold: number
 }
 
 const KEY = "ff.prefs.v2"
 
 function read(): Prefs {
-  const fallback: Prefs = { askBeforeRun: true, defaultHarness: localStorage.getItem("ds.harness") ?? "claude-code", defaultDemo: false }
+  const fallback: Prefs = { askBeforeRun: true, defaultHarness: localStorage.getItem("ds.harness") ?? "claude-code", defaultDemo: false, stormThreshold: 6 }
   const raw = localStorage.getItem(KEY)
 
   if (!raw) return fallback

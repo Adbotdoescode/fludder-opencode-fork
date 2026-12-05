@@ -146,6 +146,26 @@ export function SettingsModal() {
                   </For>
                 </select>
               </div>
+              <div class="cr-spread">
+                <div class="cr-field">
+                  <span class="cr-field-label">Storm threshold</span>
+                  <span class="cr-field-hint">Clouds turn into thunderclouds when more than this many agents are working at once.</span>
+                </div>
+                <input
+                  class="cr-input set-select"
+                  type="number"
+                  min="1"
+                  max="64"
+                  step="1"
+                  aria-label="Storm threshold"
+                  style={{ width: "88px" }}
+                  value={prefs.stormThreshold}
+                  onChange={(e) => {
+                    const n = Number(e.currentTarget.value)
+                    if (Number.isFinite(n)) setPref("stormThreshold", Math.min(64, Math.max(1, Math.round(n))))
+                  }}
+                />
+              </div>
             </div>
           </div>
         </section>

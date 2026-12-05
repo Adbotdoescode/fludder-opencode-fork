@@ -58,6 +58,10 @@ export function buildGlbCity(): City & { ready: Promise<void> } {
   // recentre so the school sits at the world origin, under the delegator cloud
   object3D.scale.setScalar(CITY_SCALE)
   object3D.position.set(-SCHOOL_X * CITY_SCALE, 0, -SCHOOL_Z * CITY_SCALE)
+  // The campus never moves: its matrices are computed once (again when the model lands) and then left alone,
+  // so a frame does not recompose the transforms of ~170 nodes that cannot change.
+  object3D.updateMatrix()
+  object3D.matrixAutoUpdate = false
 
   const ready = new GLTFLoader().loadAsync(glbUrl).then((gltf) => {
     gltf.scene.updateMatrixWorld(true)
@@ -87,6 +91,10 @@ export function buildGlbCity(): City & { ready: Promise<void> } {
       mesh.geometry.dispose()
     })
     object3D.add(gltf.scene)
+    object3D.updateMatrixWorld(true)
+    gltf.scene.traverse((node) => {
+      node.matrixAutoUpdate = false
+    })
   })
 
   return {

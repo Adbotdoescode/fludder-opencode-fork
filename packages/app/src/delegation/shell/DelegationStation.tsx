@@ -10,6 +10,7 @@ import { NerdMode } from "./NerdMode"
 import { SettingsModal } from "./SettingsModal"
 import { StatsTab } from "./StatsTab"
 import { WasteToasts } from "./WasteToasts"
+import { BudgetWarning } from "./BudgetWarning"
 import { ViewHint } from "./ViewHint"
 import { cancelRun, resetRun, runActive, startRun, stopAll, useDelegation } from "./store"
 import { closeChat, closePanel, openSettings, showHome, toggleChat, togglePanel, ui } from "./ui"
@@ -121,6 +122,7 @@ export function DelegationStation() {
       <NerdMode open={ui.panel === "nerd"} onToggle={() => togglePanel("nerd")} />
       <ViewHint />
       <WasteToasts />
+      <BudgetWarning />
       <ChatWindow onNewRun={onNewRun} />
       <EstimateModal onCancel={() => void cancelRun().then(onNewRun)} />
       <SettingsModal />

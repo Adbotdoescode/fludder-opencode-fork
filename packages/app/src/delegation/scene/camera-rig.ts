@@ -6,6 +6,8 @@ export type CameraRig = {
   setMode(mode: "top" | "street"): void
   update(dt: number): void
   isDragging(): boolean
+  /** True while a mode tween runs or a button is held, i.e. the view may change next frame without new input. */
+  isAnimating(): boolean
   dispose(): void
 }
 
@@ -165,6 +167,7 @@ export function createCameraRig(camera: PerspectiveCamera, dom: HTMLElement): Ca
       place()
     },
     isDragging: () => dragging,
+    isAnimating: () => tween !== undefined || pressed,
     dispose() {
       dom.removeEventListener("pointerdown", onPointerDown)
       dom.removeEventListener("pointermove", onPointerMove)

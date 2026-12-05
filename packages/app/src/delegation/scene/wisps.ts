@@ -91,6 +91,11 @@ export function createWisps(maxLinks = 64): Wisps {
         }
       }
       geometry.setDrawRange(0, count * PER_LINK)
+      object3D.visible = count > 0
+
+      if (count === 0) return
+      positions.clearUpdateRanges()
+      positions.addUpdateRange(0, count * PER_LINK * 3)
       positions.needsUpdate = true
     },
     setGloom(ratio) {

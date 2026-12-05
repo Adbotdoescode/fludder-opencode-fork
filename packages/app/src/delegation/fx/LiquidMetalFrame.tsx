@@ -168,6 +168,14 @@ export function LiquidMetalFrame(props: LiquidMetalFrameProps) {
     window.addEventListener("pointermove", move, { passive: true })
 
     const tick = (now: number) => {
+      // Every tick restyles and repaints the whole rim (and re-blurs the scene behind the glass), which was the
+      // largest idle cost of the app on a 120 Hz display. The reflections drift slowly, so 30 fps is plenty.
+      if (now - frame.last < 1000 / 30 - 2) {
+        frame.id = requestAnimationFrame(tick)
+
+        return
+      }
+
       const dt = Math.min(0.05, (now - frame.last) / 1000)
       frame.last = now
       const intensity = Math.min(1.5, Math.max(0, props.intensity ?? 0.5))

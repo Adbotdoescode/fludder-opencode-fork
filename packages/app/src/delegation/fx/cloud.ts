@@ -27,7 +27,20 @@ import {
 import type { Camera, Intersection, Raycaster } from "three"
 import type { CloudHandle, CloudOptions, Role } from "../contracts"
 
+/** The frozen CloudHandle plus the storm controls the scene drives. */
+export type StormCloudHandle = CloudHandle & {
+  /** 0 = calm white cumulus, 1 = dark towering thundercloud with an anvil crown. The caller ramps it. */
+  setStorm(ratio: number): void
+  /** Light the cloud from inside, as a lightning flash does. Fades by itself. */
+  flash(strength: number): void
+  /** Fraction (0..1] of the particles drawn; lower it when the sky is crowded or frames run long. */
+  setDetail(fraction: number): void
+}
+
 const EVENTS = 12
+
+// people who asked for less motion get no flashes inside the clouds
+const lessMotion = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : undefined
 
 /** Direction towards the sun used for the baked self-shadowing. Point the scene's key light the same way. */
 export const CLOUD_SUN_DIRECTION = new Vector3(0.45, 0.8, 0.35).normalize()
@@ -153,6 +166,9 @@ uniform float uLoad;
 uniform float uRain;
 uniform float uActive;
 uniform float uFlash;
+uniform float uStorm;
+uniform float uChurn;
+uniform float uDetail;
 uniform float uDensity;
 uniform float uPushRadius;
 uniform vec3 uScale;
@@ -182,18 +198,29 @@ void main() {
 
   float seed = aParams.y;
   float appear = smoothstep(aParams.w - 0.08, aParams.w + 0.08, uDensity);
-  if (appear < 0.004) {
+  // a stable random subset is dropped when the sky is crowded; the survivors grow a little to cover for it
+  if (appear < 0.004 || fract(seed * 91.37) > uDetail) {
     gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
     return;
   }
 
   float R = uScale.x;
-  vec3 pos = aRest * uScale;
+  float hgt = clamp((aRest.y - uYRange.x) / (uYRange.y - uYRange.x), 0.0, 1.0);
+
+  // thundercloud: the body towers up from its flat base, pinches a little at the waist and its crown
+  // spreads sideways into an anvil
+  vec3 rest = aRest;
+  float crown = smoothstep(0.5, 0.95, hgt);
+  rest.y = uYRange.x + (aRest.y - uYRange.x) * (1.0 + uStorm * (1.5 - 0.6 * crown));
+  rest.xz *= 1.0 + uStorm * (0.55 * crown - 0.12 * sin(3.14159 * min(hgt * 1.6, 1.0)) * (1.0 - crown));
+  vec3 pos = rest * uScale;
 
   // slow breathing, stronger while the agent is active or raining
   vec3 q = aRest * 2.3 + seed * 6.2831;
-  vec3 churn = flow(q + uTime * (0.12 + 0.3 * uActive)) + 0.5 * flow(q.zxy * 2.1 - uTime * (0.17 + 0.2 * uActive));
-  pos += churn * R * (0.012 + 0.045 * uActive + 0.02 * uRain);
+  vec3 churn = flow(q + uTime * (0.12 + 0.3 * uActive) + uChurn) + 0.5 * flow(q.zxy * 2.1 - uTime * (0.17 + 0.2 * uActive) - uChurn * 1.3);
+  pos += churn * R * (0.012 + 0.045 * uActive + 0.02 * uRain + 0.05 * uStorm);
+  // storm: whole billows roll over each other (low spatial frequency, so neighbours move together)
+  pos += flow(aRest.yzx * 1.15 + uChurn * 0.8 + 1.7) * R * 0.085 * uStorm * (0.45 + 0.55 * hgt);
 
   // dispersal: sum the spring response to every recent pointer segment
   vec3 disp = vec3(0.0);
@@ -233,7 +260,8 @@ void main() {
   pos.y -= virga * R * (0.22 + 0.1 * sin(uTime * 0.6 + seed * 40.0));
 
   vec4 mv = modelViewMatrix * vec4(pos, 1.0);
-  float size = aParams.x * R * length(modelMatrix[0].xyz) * mix(0.55, 1.0, appear) * (1.0 - 0.3 * s);
+  float thin = 1.0 - uDetail;
+  float size = aParams.x * R * length(modelMatrix[0].xyz) * mix(0.55, 1.0, appear) * (1.0 - 0.3 * s) * (1.0 + 0.28 * thin + 0.22 * uStorm);
   float nearFade = smoothstep(size * 0.25, size * 1.4, -mv.z);
   float ang = seed * 6.2831 + uTime * (0.02 + 0.06 * uActive) * (seed - 0.5) * 2.0;
   float ca = cos(ang);
@@ -247,25 +275,28 @@ void main() {
 
   // cheap lighting: baked occlusion towards the sun, brighter tops, darker bellies
   float edge = aParams2.x;
-  float hgt = clamp((aRest.y - uYRange.x) / (uYRange.y - uYRange.x), 0.0, 1.0);
   float shade = aParams.z;
-  float lit = exp(-shade * mix(1.3, 3.0, uLoad));
-  float belly = (1.0 - hgt) * (1.0 - hgt) * mix(0.12, 0.5, uLoad);
+  // a storm darkens every cloud as if it were fully loaded, then a good deal further
+  float ld = max(uLoad, uStorm);
+  float lit = exp(-shade * mix(1.3, 3.0, ld));
+  float belly = (1.0 - hgt) * (1.0 - hgt) * mix(0.12, 0.5, ld);
   // thin outer mist lets skylight through, which keeps storm bellies from reading as one flat blob
   float L = clamp(lit * 0.72 + hgt * 0.36 - belly + edge * edge * 0.24, 0.0, 1.0);
-  vec3 lightCol = mix(vec3(1.0, 0.995, 0.975), vec3(0.56, 0.58, 0.63), uLoad * uLoad * 0.9 + uLoad * 0.1);
-  vec3 shadeCol = mix(vec3(0.56, 0.65, 0.82), vec3(0.15, 0.16, 0.2), smoothstep(0.0, 1.0, uLoad));
+  vec3 lightCol = mix(vec3(1.0, 0.995, 0.975), vec3(0.56, 0.58, 0.63), ld * ld * 0.9 + ld * 0.1);
+  vec3 shadeCol = mix(vec3(0.56, 0.65, 0.82), vec3(0.15, 0.16, 0.2), smoothstep(0.0, 1.0, ld));
+  lightCol = mix(lightCol, vec3(0.2, 0.21, 0.26), uStorm * (0.92 - 0.14 * crown));
+  shadeCol = mix(shadeCol, vec3(0.045, 0.05, 0.075), uStorm * 0.85);
   shadeCol *= 1.0 - 0.3 * uRain;
   vec3 col = mix(shadeCol, lightCol, L) * uTint * (0.88 + 0.24 * fract(seed * 13.7));
 
   // silver lining when looking towards the sun through the cloud's edge
   float back = max(dot(normalize(pos - uCamLocal), uSunDir), 0.0);
   float rim = pow(back, 3.0) * smoothstep(0.45, 1.0, edge);
-  col += vec3(1.0, 0.94, 0.82) * rim * 0.55 * (1.0 - 0.5 * uLoad);
+  col += vec3(1.0, 0.94, 0.82) * rim * 0.55 * (1.0 - 0.5 * uLoad) * (1.0 - 0.8 * uStorm);
   col += vec3(0.7, 0.82, 1.0) * uFlash * (1.0 - 0.6 * edge) * (0.6 + 0.4 * sin(seed * 31.0 + uTime * 40.0));
-  vRim = rim * 0.8 + 0.12 * (1.0 - shade) * (1.0 - uLoad);
+  vRim = (rim * 0.8 + 0.12 * (1.0 - shade) * (1.0 - uLoad)) * (1.0 - 0.8 * uStorm);
 
-  float alpha = mix(0.15, 0.2, uLoad) * (0.7 + 0.6 * fract(seed * 7.31));
+  float alpha = (mix(0.15, 0.2, ld) + 0.05 * uStorm) * (0.7 + 0.6 * fract(seed * 7.31)) * (1.0 + 0.6 * thin);
   alpha *= appear * nearFade * (1.0 - 0.6 * s) * (1.0 - 0.45 * virga);
   vColor = vec4(col, alpha);
 }
@@ -411,7 +442,7 @@ function buildGeometry(particles: Particle[]) {
   return geometry
 }
 
-export function createCloud(opts: CloudOptions): CloudHandle {
+export function createCloud(opts: CloudOptions): StormCloudHandle {
   const role = ROLES[opts.role] ?? ROLES.worker
   const rand = mulberry32(Math.floor(Math.abs(opts.seed) * 9973 + 1))
   const particles = buildParticles(role.count, rand)
@@ -425,6 +456,9 @@ export function createCloud(opts: CloudOptions): CloudHandle {
     uRain: { value: 0 },
     uActive: { value: 0 },
     uFlash: { value: 0 },
+    uStorm: { value: 0 },
+    uChurn: { value: 0 },
+    uDetail: { value: 1 },
     uDensity: { value: 0.56 },
     uPushRadius: { value: 12 },
     uScale: { value: new Vector3(RADIUS_MIN, RADIUS_MIN * 0.62, RADIUS_MIN) },
@@ -467,6 +501,8 @@ export function createCloud(opts: CloudOptions): CloudHandle {
     active: 0,
     targetActive: 0,
     flash: 0,
+    storm: 0,
+    churn: 0,
     slot: 0,
     lastDisturb: -100,
     hasCamera: false,
@@ -481,7 +517,7 @@ export function createCloud(opts: CloudOptions): CloudHandle {
   const quat = new Quaternion()
   const sphere = new Sphere()
 
-  const handle: CloudHandle = {
+  const handle: StormCloudHandle = {
     object3D: group,
     baseHeight: (FLAT_BASE - 0.05) * RADIUS_MIN * 0.62 * role.scale,
     radius: RADIUS_MIN * role.scale,
@@ -493,6 +529,15 @@ export function createCloud(opts: CloudOptions): CloudHandle {
     },
     setActive(active) {
       state.targetActive = active ? 1 : 0
+    },
+    setStorm(ratio) {
+      state.storm = Math.min(1, Math.max(0, ratio))
+    },
+    flash(strength) {
+      state.flash = Math.max(state.flash, strength)
+    },
+    setDetail(fraction) {
+      uniforms.uDetail.value = Math.min(1, Math.max(0.2, fraction))
     },
     disturb(worldPoint, velocity) {
       group.updateWorldMatrix(true, false)
@@ -546,16 +591,23 @@ export function createCloud(opts: CloudOptions): CloudHandle {
       handle.radius = radius
       handle.baseHeight = (FLAT_BASE - 0.05) * tall
 
-      // rare sheet lightning once the cloud is saturated and raining hard
-      if (state.load > 0.8 && state.rain > 0.5 && rand() < step * 0.3) state.flash = 1
+      // rare sheet lightning once the cloud is saturated and raining hard, and faint flickers inside any thundercloud
+      if (!lessMotion?.matches) {
+        if (state.load > 0.8 && state.rain > 0.5 && rand() < step * 0.3) state.flash = Math.max(state.flash, 1)
+        if (state.storm > 0.7 && rand() < step * 0.16) state.flash = Math.max(state.flash, 0.35 + 0.35 * rand())
+      }
       state.flash *= Math.exp(-step * 9)
+      // the churn phase is integrated here, so changing the storm strength never makes the flow field jump
+      state.churn += step * 0.6 * state.storm
 
       uniforms.uTime.value = state.time
       uniforms.uLoad.value = state.load
       uniforms.uRain.value = state.rain
       uniforms.uActive.value = state.active
       uniforms.uFlash.value = state.flash
-      uniforms.uDensity.value = 0.56 + 0.49 * state.load
+      uniforms.uStorm.value = state.storm
+      uniforms.uChurn.value = state.churn
+      uniforms.uDensity.value = 0.56 + 0.49 * Math.max(state.load, 0.8 * state.storm)
       uniforms.uPushRadius.value = radius * 0.42
       uniforms.uScale.value.set(radius, tall, radius)
 

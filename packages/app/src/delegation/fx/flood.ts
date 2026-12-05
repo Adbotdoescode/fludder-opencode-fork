@@ -18,8 +18,12 @@ import {
 import type { Texture } from "three"
 import type { FloodHandle, FloodOptions } from "../contracts"
 
-const RIPPLES = 24
-const RIPPLE_LIFE = 2.6
+// the ripple loop runs for every water pixel, so the ring buffer is kept short; storms add procedural rings instead
+const RIPPLES = 16
+const RIPPLE_LIFE = 2.4
+
+// the wind that drives the storm swell and the foam streaks (xz, unit length); the rain slants the same way
+const WIND = [0.894, 0.447]
 
 /** World metres per water "pixel". */
 export const FLOOD_PIXEL_SIZE = 1.6
@@ -31,6 +35,10 @@ export type FloodWaterHandle = FloodHandle & {
    * terrain break the surface plus true depth shading. Pass null to go back to the procedural fallback.
    */
   setSceneDepth(depth: Texture | null): void
+  /** 0 = calm, 1 = storm sea: bigger and faster chop, whitecaps, foam streaks, more rings, darker water. Eased here. */
+  setTurbulence(ratio: number): void
+  /** 0..1 lightning flash reflected off the surface. */
+  setFlash(strength: number): void
 }
 
 const vertexShader = /* glsl */ `
@@ -53,6 +61,10 @@ const fragmentShader = /* glsl */ `
 uniform float uTime;
 uniform float uLevel;
 uniform float uGloom;
+uniform float uTurb;
+uniform float uWaveTime;
+uniform float uFlash;
+uniform vec2 uWind;
 uniform float uPixel;
 uniform float uFoamWidth;
 uniform vec2 uBoundsMin;
@@ -111,8 +123,27 @@ float sceneViewZ(vec2 uv) {
   return uOrtho > 0.5 ? orthographicDepthToViewZ(d, uNear, uFar) : perspectiveDepthToViewZ(d, uNear, uFar);
 }
 
-vec2 waveSlope(vec2 p, vec2 dir, float freq, float speed, float amp) {
-  return dir * (cos(dot(dir, p) * freq + uTime * speed) * amp * freq);
+// one sine swell: slope in xy, height in z. uWaveTime runs faster in a storm (integrated on the CPU, so no jumps).
+vec3 wave(vec2 p, vec2 dir, float freq, float speed, float amp) {
+  float ph = dot(dir, p) * freq + uWaveTime * speed;
+  return vec3(dir * (cos(ph) * amp * freq), sin(ph) * amp);
+}
+
+// Procedural raindrop rings for heavy rain: every grid cell fires one expanding ring on its own clock, at a new
+// spot each cycle. Constant cost per pixel, unlike the ring buffer of real drops.
+float rainRings(vec2 p, float cellSize, float t, float density) {
+  vec2 g = p / cellSize;
+  vec2 id = floor(g);
+  float h = hash21(id);
+  if (h > density) return 0.0;
+  float clock = t * (0.5 + 0.45 * h) + h * 9.0;
+  float cycle = floor(clock);
+  float ph = clock - cycle;
+  vec2 o = vec2(hash21(id + cycle * 1.31), hash21(id.yx + 17.0 + cycle * 0.73)) * 0.5 + 0.25;
+  float d = distance(fract(g), o) * cellSize;
+  float rad = 0.6 + ph * cellSize * 0.24;
+  float ring = 1.0 - smoothstep(0.0, uPixel * 0.7, abs(d - rad));
+  return ring * (1.0 - ph) * (1.0 - ph);
 }
 
 void main() {
@@ -167,12 +198,22 @@ void main() {
     wallFoam = max(rayFoam, tapFoam);
   }
 
-  // gentle swell, used for glints and fresnel
-  vec2 wp = pc + 3.0 * (vnoise(pc * 0.05 + uTime * 0.05) - 0.5);
-  vec2 slope = waveSlope(wp, vec2(0.8, 0.6), 0.35, 1.1, 0.5)
-    + waveSlope(wp, vec2(-0.5, 0.866), 0.52, 1.45, 0.3)
-    + waveSlope(wp, vec2(0.25, -0.968), 0.83, 1.9, 0.17)
-    + waveSlope(wp, vec2(-0.93, -0.37), 1.31, 2.4, 0.09);
+  // swell: gentle when calm (glints and fresnel only), tall and choppy as the turbulence rises
+  float chop = uTurb;
+  bool rough = chop > 0.004;
+  float grow = 1.0 + 2.2 * chop;
+  vec2 wp = pc + (3.0 + 6.0 * chop) * (vnoise(pc * 0.05 + uWaveTime * 0.05) - 0.5);
+  vec3 swell = wave(wp, vec2(0.8, 0.6), 0.35, 1.1, 0.5 * grow)
+    + wave(wp, vec2(-0.5, 0.866), 0.52, 1.45, 0.3 * grow)
+    + wave(wp, vec2(0.25, -0.968), 0.83, 1.9, 0.17 * grow)
+    + wave(wp, vec2(-0.93, -0.37), 1.31, 2.4, 0.09 * (1.0 + 4.5 * chop));
+  // long rollers running with the wind, there only when it is rough
+  if (rough) {
+    swell += wave(wp, uWind, 0.11, 0.95, 2.6 * chop) + wave(wp, vec2(0.61, -0.79), 0.19, 1.35, 1.1 * chop);
+  }
+  vec2 slope = swell.xy;
+  // wave height in roughly -1..1
+  float crest = swell.z / (1.06 + 6.4 * chop);
 
   // raindrop rings
   float ring = 0.0;
@@ -191,6 +232,11 @@ void main() {
     slope += normalize(pc - rp.xy + 0.0001) * r1 * life * 0.35;
   }
 
+  // heavy rain peppers the surface with far more rings than the drop buffer can hold
+  if (rough) {
+    ring += (rainRings(pc, uPixel * 15.0, uWaveTime * 0.8, chop * 0.85) + rainRings(pc + 37.0, uPixel * 22.0, uWaveTime * 0.8 + 3.1, chop * 0.7)) * smoothstep(0.0, 0.25, chop);
+  }
+
   // depth bands, dithered between steps
   float d01 = 1.0 - exp(-depth * 0.55);
   float q = clamp(floor(d01 * 5.0 + (dith - 0.5) * 0.9 + 0.5) / 5.0, 0.0, 1.0);
@@ -199,11 +245,16 @@ void main() {
   vec3 deep = mix(vec3(0.03, 0.17, 0.36), vec3(0.06, 0.09, 0.08), uGloom);
   vec3 col = q < 0.5 ? mix(shallow, middle, q * 2.0) : mix(middle, deep, q * 2.0 - 1.0);
 
-  // thin caustic network drifting across the surface
+  // storm water goes dark slate, and the swell shows as dithered light and dark bands marching across it
+  col *= mix(vec3(1.0), vec3(0.3, 0.38, 0.5), chop);
+  float band = floor((crest * 0.5 + 0.5) * 4.0 + (dith - 0.5) * 0.9 + 0.5) / 4.0;
+  col *= 1.0 + (band - 0.5) * (0.05 + 0.62 * chop);
+
+  // thin caustic network drifting across the surface; it breaks up as the water gets rough
   float n1 = vnoise(pc * 0.16 + vec2(uTime * 0.11, uTime * 0.07));
   float n2 = vnoise(pc * 0.272 - vec2(uTime * 0.09, -uTime * 0.05) + 31.0);
   float net = step(0.25 + dith * 0.55, 1.0 - smoothstep(0.0, 0.07, abs(n1 - n2)));
-  col += mix(vec3(0.16, 0.24, 0.22), vec3(0.05, 0.06, 0.05), uGloom) * net;
+  col += mix(vec3(0.16, 0.24, 0.22), vec3(0.05, 0.06, 0.05), uGloom) * net * (1.0 - 0.85 * chop);
 
   vec3 N = normalize(vec3(-slope.x, 1.0, -slope.y));
   float fres = pow(1.0 - max(dot(N, V), 0.0), 4.0);
@@ -229,10 +280,23 @@ void main() {
   float shore = 1.0 - smoothstep(0.0, 0.045, puddle);
   float edgeBand = (1.0 - smoothstep(0.0, uFoamWidth, edgeDist)) * (1.0 - uUseDepth);
   float foam = max(max(wallFoam, shore), edgeBand) * (0.65 + 0.7 * fn);
+  if (rough) {
+    // whitecaps where the tallest crests break, torn by noise
+    float capNoise = vnoise(pc * 0.21 + vec2(uWaveTime * 0.33, -uWaveTime * 0.21));
+    float caps = smoothstep(0.46, 0.88, crest + (capNoise - 0.5) * 0.75) * smoothstep(0.12, 0.6, chop);
+    // foam streaks: long thin lines stretched down the wind
+    vec2 across = vec2(-uWind.y, uWind.x);
+    float lane = vnoise(vec2(dot(pc, across) * 0.3, dot(pc, uWind) * 0.03 - uWaveTime * 0.22));
+    float streaks = smoothstep(0.74, 0.9, lane) * smoothstep(0.3, 0.85, chop) * (0.55 + 0.45 * fn);
+    foam = max(foam, max(caps * 0.95, streaks * 0.8));
+  }
   float foamMask = step(0.42 + dith * 0.35, foam);
-  col = mix(col, mix(vec3(0.95, 0.98, 1.0), vec3(0.6, 0.63, 0.57), uGloom), foamMask);
+  // foam stays pale in a storm even though the water under it is dark
+  col = mix(col, mix(vec3(0.95, 0.98, 1.0), vec3(0.6, 0.63, 0.57), uGloom * (1.0 - 0.45 * chop)), foamMask);
+  // lightning lights the surface, the foam and the grazing reflections most of all
+  col += vec3(0.5, 0.6, 0.8) * uFlash * (0.16 + 0.55 * fres + 0.3 * foamMask);
 
-  float alpha = mix(mix(0.62, 0.94, q), 0.97, uGloom * 0.6);
+  float alpha = mix(mix(0.62, 0.94, q), 0.97, max(uGloom * 0.6, chop * 0.55));
   alpha = max(alpha, max(foamMask, ringMask * 0.9));
   gl_FragColor = vec4(col, alpha);
   #include <tonemapping_fragment>
@@ -247,6 +311,10 @@ export function createFloodWater(opts: FloodOptions): FloodWaterHandle {
     uTime: { value: 0 },
     uLevel: { value: 0 },
     uGloom: { value: 0 },
+    uTurb: { value: 0 },
+    uWaveTime: { value: 0 },
+    uFlash: { value: 0 },
+    uWind: { value: new Vector2(WIND[0], WIND[1]) },
     uPixel: { value: FLOOD_PIXEL_SIZE },
     uFoamWidth: { value: 3.2 },
     uBoundsMin: { value: new Vector2(min.x, min.z) },
@@ -276,7 +344,7 @@ export function createFloodWater(opts: FloodOptions): FloodWaterHandle {
   const group = new Group()
   group.add(mesh)
 
-  const state = { time: 0, level: 0, target: 0, gloom: 0, targetGloom: 0, slot: 0, lastRipple: -100 }
+  const state = { time: 0, waveTime: 0, level: 0, target: 0, gloom: 0, targetGloom: 0, turb: 0, targetTurb: 0, slot: 0, lastRipple: -100 }
   const depth = { texture: null as Texture | null }
 
   mesh.onBeforeRender = (renderer, _scene, camera) => {
@@ -312,12 +380,25 @@ export function createFloodWater(opts: FloodOptions): FloodWaterHandle {
       depth.texture = texture
       uniforms.uDepthTex.value = texture
     },
+    setTurbulence(ratio) {
+      state.targetTurb = Math.min(1, Math.max(0, ratio))
+    },
+    setFlash(strength) {
+      uniforms.uFlash.value = Math.min(1, Math.max(0, strength))
+    },
     update(dt) {
       const step = Math.min(Math.max(dt, 0), 0.1)
       state.time += step
       state.level += (state.target - state.level) * (1 - Math.exp(-step * 1.4))
       state.gloom += (state.targetGloom - state.gloom) * (1 - Math.exp(-step * 2))
+      state.turb += (state.targetTurb - state.turb) * (1 - Math.exp(-step * 1.3))
+
+      if (state.turb < 0.002 && state.targetTurb === 0) state.turb = 0
+      // waves speed up with the turbulence; integrating the phase keeps them continuous while it changes
+      state.waveTime += step * (1 + 1.5 * state.turb)
       uniforms.uTime.value = state.time
+      uniforms.uTurb.value = state.turb
+      uniforms.uWaveTime.value = state.waveTime
       uniforms.uLevel.value = state.level
       uniforms.uGloom.value = state.gloom
       mesh.position.y = min.y + state.level + 0.03

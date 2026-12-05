@@ -1,7 +1,9 @@
 // Always-visible name tags for the clouds: chrome-kit chips (classes from fx/chrome/chrome.css) with a still rim,
 // since a dozen tags moving every frame should not each run a rim animation.
-// Plain DOM in its own overlay layer, moved with transforms each frame; the layer has no framework-managed
+// Plain DOM in its own overlay layer, moved with transforms; the layer has no framework-managed
 // children, so nothing else ever adds to or clears it.
+// Every write is cached: a tag's style only changes when it moved more than half a pixel or its opacity or
+// stacking changed, so a still scene writes nothing to the DOM at all. Nothing here reads layout.
 import type { NodeStatus, Role } from "../contracts"
 
 export type Labels = {
@@ -33,7 +35,22 @@ function styled(el: HTMLElement, style: Partial<CSSStyleDeclaration>) {
 }
 
 export function createLabels(layer: HTMLElement): Labels {
-  const items = new Map<string, { el: HTMLElement; dot: HTMLElement; title: HTMLElement; tag: HTMLElement; key: string; shown: boolean }>()
+  type Item = {
+    el: HTMLElement
+    dot: HTMLElement
+    title: HTMLElement
+    tag: HTMLElement
+    shown: boolean
+    name: string
+    role: Role | ""
+    model: string
+    status: NodeStatus | ""
+    x: number
+    y: number
+    opacity: number
+    z: number
+  }
+  const items = new Map<string, Item>()
 
   function create() {
     const el = styled(document.createElement("div"), {
@@ -53,19 +70,29 @@ export function createLabels(layer: HTMLElement): Labels {
     el.append(dot, title, tag)
     layer.append(el)
 
-    return { el, dot, title, tag, key: "", shown: false }
+    const item: Item = { el, dot, title, tag, shown: false, name: "", role: "", model: "", status: "", x: -1e6, y: -1e6, opacity: -1, z: -1 }
+
+    return item
   }
 
   return {
     set(id, node) {
       const item = items.get(id) ?? create()
       items.set(id, item)
-      const key = `${node.title}|${node.role}|${node.model}|${node.status}`
 
-      if (item.key === key) return
-      item.key = key
-      item.title.textContent = node.title
-      item.tag.textContent = `· ${tagOf(node.role, node.model)}`
+      if (item.name !== node.title) {
+        item.name = node.title
+        item.title.textContent = node.title
+      }
+
+      if (item.role !== node.role || item.model !== node.model) {
+        item.role = node.role
+        item.model = node.model
+        item.tag.textContent = `· ${tagOf(node.role, node.model)}`
+      }
+
+      if (item.status === node.status) return
+      item.status = node.status
       item.dot.dataset.tone = TONE[node.status]
     },
     place(id, x, y, opacity, depth) {
@@ -78,10 +105,25 @@ export function createLabels(layer: HTMLElement): Labels {
         item.el.style.display = "inline-flex"
       }
 
-      item.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, 0)`
-      item.el.style.opacity = opacity.toFixed(2)
+      if (Math.abs(x - item.x) > 0.5 || Math.abs(y - item.y) > 0.5) {
+        item.x = x
+        item.y = y
+        item.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, 0)`
+      }
+
+      const alpha = Math.round(opacity * 50) / 50
+
+      if (alpha !== item.opacity) {
+        item.opacity = alpha
+        item.el.style.opacity = String(alpha)
+      }
+
       // nearer clouds stack on top
-      item.el.style.zIndex = String(Math.max(1, Math.round(100000 / Math.max(1, depth))))
+      const z = Math.max(1, Math.round(100000 / Math.max(1, depth)))
+
+      if (z === item.z) return
+      item.z = z
+      item.el.style.zIndex = String(z)
     },
     hide(id) {
       const item = items.get(id)
