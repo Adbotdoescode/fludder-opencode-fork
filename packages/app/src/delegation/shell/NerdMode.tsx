@@ -112,7 +112,7 @@ export function NerdMode(props: { open: boolean; onToggle: () => void }) {
               {row("Saved vs one big model", () =>
                 state.water ? `${formatMl(state.water.savedMl)} · ${formatUsd(state.water.counterfactualCostUsd - state.water.costUsd)}` : "—",
               )}
-              {row("Weekly budget", () => `${totals().pct.toFixed(1)}% of ${formatMl(totals().budget)}`)}
+              {row("Daily budget", () => `${totals().pct.toFixed(1)}% of ${formatMl(totals().budget)}`)}
               <div class="nerd-bar">
                 <div
                   class="nerd-bar-fill"
@@ -175,7 +175,7 @@ export function NerdMode(props: { open: boolean; onToggle: () => void }) {
               {row("mL per cached token", () => state.constants.BASE_ML_PER_CACHED_TOKEN)}
               {row("Exaggeration", () => `× ${state.constants.EXAGGERATION}`)}
               {row("Single-agent bloat", () => `× ${state.constants.COUNTERFACTUAL_BLOAT}`)}
-              {row("Weekly budget", () => formatMl(state.constants.WEEKLY_BUDGET_ML))}
+              {row("Daily budget", () => formatMl(state.constants.WEEKLY_BUDGET_ML))}
               <For each={Object.entries(state.constants.MODEL_WATER_WEIGHT)}>
                 {([model, weight]) => row(`${model.charAt(0).toUpperCase() + model.slice(1)} weight`, () => `× ${weight}`)}
               </For>

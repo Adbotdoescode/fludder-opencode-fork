@@ -9,10 +9,10 @@ export type Prefs = {
   defaultDemo: boolean
 }
 
-const KEY = "ff.prefs"
+const KEY = "ff.prefs.v2"
 
 function read(): Prefs {
-  const fallback: Prefs = { askBeforeRun: true, defaultHarness: localStorage.getItem("ds.harness") ?? "claude-code", defaultDemo: true }
+  const fallback: Prefs = { askBeforeRun: true, defaultHarness: localStorage.getItem("ds.harness") ?? "claude-code", defaultDemo: false }
   const raw = localStorage.getItem(KEY)
 
   if (!raw) return fallback

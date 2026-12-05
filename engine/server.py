@@ -276,7 +276,8 @@ async def delete_project(project_id: str) -> dict:
 @app.get("/stats")
 async def stats() -> dict:
     runs = all_runs()
-    week_ago_ms = (time.time() - 7 * 24 * 3600) * 1000
+    # field name kept as weekMl for the API; it now holds TODAY's usage (local day), matching the daily flood budget
+    week_ago_ms = time.mktime(time.localtime()[:3] + (0, 0, 0, 0, 0, -1)) * 1000
     return {
         "allTime": run_totals(runs),
         "weekMl": round(sum(r["totalMl"] for r in runs if r["startedAt"] >= week_ago_ms), 1),

@@ -228,7 +228,7 @@ export function StatsTab() {
                     </div>
                     <div class="stats-bar">
                       <div class="cr-spread cr-caption">
-                        <span>This week</span>
+                        <span>Today</span>
                         <span>{`${formatMl(stats().weekMl)} of ${formatMl(stats().weeklyBudgetMl)}`}</span>
                       </div>
                       <div class="stats-track">

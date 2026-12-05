@@ -193,8 +193,8 @@ function waterFields(c: WaterConstants) {
     { key: "exaggeration", label: "Exaggeration (×)", hint: "EXAGGERATION: keeps estimates on the high side", value: c.EXAGGERATION },
     {
       key: "budget",
-      label: "Weekly budget (litres)",
-      hint: "WEEKLY_BUDGET_ML: the school is fully flooded at this amount",
+      label: "Daily budget (litres)",
+      hint: "The school is fully flooded when today's total water use reaches this",
       value: c.WEEKLY_BUDGET_ML / 1000,
     },
     { key: "bloat", label: "Single-agent bloat (×)", hint: "COUNTERFACTUAL_BLOAT: extra re-reading by one big model", value: c.COUNTERFACTUAL_BLOAT },

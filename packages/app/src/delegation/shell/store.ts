@@ -64,7 +64,7 @@ export const DEFAULT_CONSTANTS: WaterConstants = {
   BASE_ML_PER_CACHED_TOKEN: 0.002,
   MODEL_WATER_WEIGHT: { haiku: 0.3, opus: 1.0, fable: 2.0 },
   EXAGGERATION: 1.5,
-  WEEKLY_BUDGET_ML: 400000,
+  WEEKLY_BUDGET_ML: 250000,
   COUNTERFACTUAL_BLOAT: 1.35,
   PRICES_PER_MTOK: {
     "claude-opus-5-5": { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 },

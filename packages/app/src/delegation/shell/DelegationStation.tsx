@@ -23,6 +23,17 @@ export function DelegationStation() {
     void startRun(prompt, mode, { projectId: ui.project?.id ?? null })
   }
 
+  // Demo mode: the premade showcase run (no tokens). Typed prompts always run live.
+  const onDemo = () => {
+    closePanel()
+    closeChat()
+    void startRun(
+      "Build a solar-powered school energy dashboard: Rust sensor ingest, Python forecasting API, SolidJS web UI, and a deploy pipeline for the board's servers.",
+      "replay",
+      { projectId: null },
+    )
+  }
+
   const onNewRun = () => {
     resetRun()
     closePanel()
@@ -80,6 +91,11 @@ export function DelegationStation() {
         <Show when={docked() && !runActive()}>
           <ChromeButton variant="primary" icon="plus" onClick={onNewRun}>
             New run
+          </ChromeButton>
+        </Show>
+        <Show when={!runActive()}>
+          <ChromeButton icon="replay" onClick={onDemo} title="Play a premade run. Uses no tokens.">
+            Demo mode
           </ChromeButton>
         </Show>
         <ChromeIconButton icon="gear" label="Settings" onClick={openSettings} />

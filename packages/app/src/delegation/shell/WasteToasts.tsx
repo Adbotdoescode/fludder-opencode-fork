@@ -2,7 +2,7 @@ import { createEffect, createSignal, For, onCleanup } from "solid-js"
 import { formatMl, useDelegation } from "./store"
 import { ChromeIcon } from "../fx/chrome"
 
-const THRESHOLDS = [500, 1000, 2000, 4000, 8000, 15000, 30000, 65000, 100000, 150000, 250000, 400000]
+const THRESHOLDS = [500, 1000, 2000, 4000, 8000, 15000, 30000, 65000, 100000, 150000, 250000]
 
 const WASTE_INTERVAL_MS = 20000
 
@@ -22,7 +22,7 @@ function wasteToast(ml: number): { text: string; tone: "waste" } {
 
   if (ml === 150000) return { text: `That's a full bathtub (${formatMl(ml)}) of cooling water`, tone: "waste" }
 
-  if (ml === 400000) return { text: `Weekly water budget gone: ${formatMl(ml)}`, tone: "waste" }
+  if (ml === 250000) return { text: `Today's water budget gone: ${formatMl(ml)}`, tone: "waste" }
 
   return {
     text: `Equivalent to ${[8, 11, 18].includes(Math.round(ml / SHOWER_ML_PER_MINUTE)) ? "an" : "a"} ${Math.round(ml / SHOWER_ML_PER_MINUTE)}-minute shower (${formatMl(ml)})`,
