@@ -25,6 +25,10 @@ export function StatsTab() {
   const costUsd = () => state.water?.costUsd ?? 0
   const bigCostUsd = () => state.water?.counterfactualCostUsd ?? 0
   const peakMl = () => Math.max(totalMl(), bigMl())
+  // Sustainable quota: the most water (in token terms) a day of agent use should cost before it stops being sustainable.
+  const quotaMl = () => state.water?.weeklyBudgetMl ?? all.stats?.weeklyBudgetMl ?? 250000
+  const todayMl = () => (state.water ? (state.water.todayMl ?? state.water.totalMl) : (all.stats?.weekMl ?? 0))
+  const quotaPct = () => (100 * todayMl()) / Math.max(1, quotaMl())
 
   const runTokens = createMemo(() =>
     Object.values(state.nodes).reduce((sum, n) => sum + n.inputTokens + n.outputTokens + n.cacheReadTokens + n.cacheWriteTokens, 0),
@@ -60,6 +64,25 @@ export function StatsTab() {
             <ChromeIconButton icon="close" label="Close" plain onClick={() => closePanel()} />
           </div>
           <div class="cr-scroll stats-body">
+            <section class="cr-stack">
+              <div class="cr-spread cr-caption">
+                <span>Sustainable quota · today</span>
+                <span>{`${Math.round(quotaPct())}%`}</span>
+              </div>
+              <div class="quota-tank" classList={{ "quota-tank--warn": quotaPct() >= 80, "quota-tank--over": quotaPct() >= 100 }}>
+                <div class="quota-water" style={{ height: `${Math.min(100, quotaPct())}%` }}>
+                  <div class="quota-wave" />
+                </div>
+                <div class="quota-mark" title="80%: time to reconsider" />
+                <div class="quota-readout">
+                  <div class="cr-display">{formatMl(todayMl())}</div>
+                  <div class="cr-caption">{`of ${formatMl(quotaMl())} today`}</div>
+                </div>
+              </div>
+              <div class="cr-caption cr-muted">
+                The most water a day of agent work should use before it becomes unsustainable. It resets at midnight.
+              </div>
+            </section>
             <section class="cr-stack">
               <div class="cr-caption">This run</div>
               <Show
