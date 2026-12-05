@@ -26,4 +26,6 @@ export type SceneState = {
   order: string[]
   water: SceneWater | null
   escalations: SceneEscalation[]
+  /** "idle" until a run is requested. Optional so the dev feed, which has no phase, stays assignable. */
+  phase?: string
 }

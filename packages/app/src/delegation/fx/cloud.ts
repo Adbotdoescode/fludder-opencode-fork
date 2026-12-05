@@ -40,7 +40,8 @@ const ROLES: Record<Role, { count: number; scale: number; tint: [number, number,
   escalation: { count: 700, scale: 0.95, tint: [1, 0.87, 0.8] },
 }
 
-const RADIUS_MIN = 25
+// an idle cloud still has to read clearly against the city from the top view
+const RADIUS_MIN = 31
 const RADIUS_MAX = 60
 const FLAT_BASE = -0.14
 
@@ -253,7 +254,7 @@ void main() {
   // thin outer mist lets skylight through, which keeps storm bellies from reading as one flat blob
   float L = clamp(lit * 0.72 + hgt * 0.36 - belly + edge * edge * 0.24, 0.0, 1.0);
   vec3 lightCol = mix(vec3(1.0, 0.995, 0.975), vec3(0.56, 0.58, 0.63), uLoad * uLoad * 0.9 + uLoad * 0.1);
-  vec3 shadeCol = mix(vec3(0.74, 0.81, 0.92), vec3(0.15, 0.16, 0.2), smoothstep(0.0, 1.0, uLoad));
+  vec3 shadeCol = mix(vec3(0.56, 0.65, 0.82), vec3(0.15, 0.16, 0.2), smoothstep(0.0, 1.0, uLoad));
   shadeCol *= 1.0 - 0.3 * uRain;
   vec3 col = mix(shadeCol, lightCol, L) * uTint * (0.88 + 0.24 * fract(seed * 13.7));
 
@@ -264,7 +265,7 @@ void main() {
   col += vec3(0.7, 0.82, 1.0) * uFlash * (1.0 - 0.6 * edge) * (0.6 + 0.4 * sin(seed * 31.0 + uTime * 40.0));
   vRim = rim * 0.8 + 0.12 * (1.0 - shade) * (1.0 - uLoad);
 
-  float alpha = mix(0.1, 0.18, uLoad) * (0.7 + 0.6 * fract(seed * 7.31));
+  float alpha = mix(0.15, 0.2, uLoad) * (0.7 + 0.6 * fract(seed * 7.31));
   alpha *= appear * nearFade * (1.0 - 0.6 * s) * (1.0 - 0.45 * virga);
   vColor = vec4(col, alpha);
 }
@@ -424,7 +425,7 @@ export function createCloud(opts: CloudOptions): CloudHandle {
     uRain: { value: 0 },
     uActive: { value: 0 },
     uFlash: { value: 0 },
-    uDensity: { value: 0.42 },
+    uDensity: { value: 0.56 },
     uPushRadius: { value: 12 },
     uScale: { value: new Vector3(RADIUS_MIN, RADIUS_MIN * 0.62, RADIUS_MIN) },
     uYRange: { value: [yMin, yMax] },
@@ -498,6 +499,8 @@ export function createCloud(opts: CloudOptions): CloudHandle {
       group.worldToLocal(local.copy(worldPoint))
       vel.copy(velocity).applyQuaternion(group.getWorldQuaternion(quat).invert())
       const speed = vel.length()
+      // a non-finite pointer sample would write NaN into the event uniforms and blank every particle
+      if (!Number.isFinite(speed) || !Number.isFinite(local.lengthSq())) return
       const push = uniforms.uPushRadius.value
       if (state.hasCamera) view.copy(local).sub(camLocal).normalize()
       else view.set(0, 0, 0)
@@ -552,7 +555,7 @@ export function createCloud(opts: CloudOptions): CloudHandle {
       uniforms.uRain.value = state.rain
       uniforms.uActive.value = state.active
       uniforms.uFlash.value = state.flash
-      uniforms.uDensity.value = 0.42 + 0.63 * state.load
+      uniforms.uDensity.value = 0.56 + 0.49 * state.load
       uniforms.uPushRadius.value = radius * 0.42
       uniforms.uScale.value.set(radius, tall, radius)
 

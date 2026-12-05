@@ -5,6 +5,7 @@ import {
   DirectionalLight,
   Fog,
   HemisphereLight,
+  PCFSoftShadowMap,
   PerspectiveCamera,
   Raycaster,
   Scene,
@@ -19,7 +20,12 @@ import { createCloud, createFloodWater } from "./fx-source"
 import { buildCity } from "./city"
 import { createRain } from "./rain"
 import { createWisps } from "./wisps"
-import type { WispLink } from "./wisps"
+import { createBranches } from "./branches"
+import type { Branch } from "./branches"
+import { createCloudShadows } from "./cloud-shadows"
+import { createLabels } from "./labels"
+import { createPost } from "./post"
+import { createSky } from "./sky"
 import { createCameraRig } from "./camera-rig"
 import { layoutTree } from "./layout"
 import { HoverCard } from "./HoverCard"
@@ -35,7 +41,7 @@ type Vis = {
   appear: number
   wisp: number
   startAt: number
-  link: WispLink | null
+  link: Branch | null
   rain: number
 }
 
@@ -64,48 +70,63 @@ const FULL_RATE: Record<Role, number> = {
   escalation: 3000,
 }
 
+// Same azimuth as the clouds' baked lighting, a little lower so buildings and trees throw readable shadows.
+const SUN = new Vector3(0.604, 0.643, 0.47).normalize()
+const SUN_FLAT = new Vector2(SUN.x, SUN.z).normalize()
+// Cloud shadows land a little under half the cloud's height down-sun: far enough to show from above, close enough to pair up.
+const SHADOW_DROP = 0.45
+
 export function DelegationScene() {
   const state: SceneState = useDelegation()
   const [card, setCard] = createSignal<{ id: string; x: number; y: number; pinned: boolean } | null>(null)
   let container!: HTMLDivElement
+  let canvas!: HTMLCanvasElement
+  let labelLayer!: HTMLDivElement
 
   onMount(() => {
-    const renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance" })
+    // MSAA happens in the post pipeline's render target, so the default framebuffer needs none
+    const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" })
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.outputColorSpace = SRGBColorSpace
     renderer.toneMapping = ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.05
-    const canvas = renderer.domElement
-    canvas.style.display = "block"
-    canvas.style.width = "100%"
-    canvas.style.height = "100%"
-    container.prepend(canvas)
-
-    function resize() {
-      const w = container.clientWidth
-      const h = container.clientHeight
-      renderer.setSize(w, h, false)
-      camera.aspect = w / h
-      camera.updateProjectionMatrix()
-    }
-    const resizeObserver = new ResizeObserver(resize)
-    resizeObserver.observe(container)
+    // the city never moves, so its shadow map is rendered once
+    renderer.shadowMap.enabled = true
+    renderer.shadowMap.type = PCFSoftShadowMap
+    renderer.shadowMap.autoUpdate = false
+    renderer.shadowMap.needsUpdate = true
+    const post = createPost(renderer)
 
     const scene = new Scene()
-    const DAY_SKY = new Color("#bcdcf2")
-    const STORM_SKY = new Color("#3f454d")
+    const DAY_SKY = new Color("#9dc1e4")
+    const STORM_SKY = new Color("#474d55")
+    const DAY_ZENITH = new Color("#3a76bd")
+    const STORM_ZENITH = new Color("#2b3037")
     const skyColor = DAY_SKY.clone()
     scene.background = skyColor
     const fog = new Fog(DAY_SKY.clone(), 1500, 4200)
     scene.fog = fog
+    const sky = createSky()
+    scene.add(sky.object3D)
 
-    const camera = new PerspectiveCamera(45, 1, 5, 8000)
-    resize()
+    const camera = new PerspectiveCamera(45, 1, 10, 8000)
+    const view = { width: 1, height: 1 }
 
-    const hemi = new HemisphereLight("#e6f2ff", "#b5c29a", 1.3)
-    const sun = new DirectionalLight("#fff3df", 2.2)
-    sun.position.set(400, 700, 250)
-    scene.add(hemi, sun)
+    const hemi = new HemisphereLight("#d9e8ff", "#6c7758", 1.05)
+    const sun = new DirectionalLight("#fff4e6", 2.8)
+    sun.position.copy(SUN).multiplyScalar(1300)
+    sun.castShadow = true
+    sun.shadow.mapSize.set(4096, 4096)
+    sun.shadow.camera.left = -660
+    sun.shadow.camera.right = 660
+    sun.shadow.camera.top = 480
+    sun.shadow.camera.bottom = -480
+    sun.shadow.camera.near = 100
+    sun.shadow.camera.far = 2600
+    sun.shadow.camera.updateProjectionMatrix()
+    sun.shadow.bias = -0.0003
+    sun.shadow.normalBias = 0.35
+    scene.add(hemi, sun, sun.target)
 
     const city = buildCity()
     scene.add(city.object3D)
@@ -115,12 +136,30 @@ export function DelegationScene() {
 
     const rain = createRain(4000)
     const wisps = createWisps(64)
-    scene.add(rain.object3D, wisps.object3D)
+    const branches = createBranches(64)
+    const shadows = createCloudShadows(64)
+    scene.add(rain.object3D, wisps.object3D, branches.object3D, shadows.object3D)
+    const labels = createLabels(labelLayer)
+
+    function resize() {
+      view.width = Math.max(1, container.clientWidth)
+      view.height = Math.max(1, container.clientHeight)
+      renderer.setSize(view.width, view.height, false)
+      const ratio = renderer.getPixelRatio()
+      post.setSize(view.width * ratio, view.height * ratio)
+      branches.setSize(view.width * ratio, view.height * ratio, ratio)
+      camera.aspect = view.width / view.height
+      camera.updateProjectionMatrix()
+    }
+    resize()
+    const resizeObserver = new ResizeObserver(resize)
+    resizeObserver.observe(container)
 
     const rig = createCameraRig(camera, canvas)
     createEffect(() => rig.setMode(cameraMode()))
 
     const vis = new Map<string, Vis>()
+    const links: Branch[] = []
     const emitters: { x: number; y: number; z: number; radius: number; intensity: number }[] = []
     const tmpVec = new Vector3()
     const tmpDir = new Vector3()
@@ -141,6 +180,8 @@ export function DelegationScene() {
     let lastStartAt = 0
     let shownLevel = 0
     let gloom = 0
+    let startBlur = 1
+    let tilt = 1
     let lastRipple = -1
     let raf = 0
     let lastTime = performance.now()
@@ -150,7 +191,7 @@ export function DelegationScene() {
     let prevMoveAt = 0
 
     function pushLinks() {
-      const links: WispLink[] = []
+      links.length = 0
       vis.forEach((v) => {
         if (v.link) links.push(v.link)
       })
@@ -162,6 +203,7 @@ export function DelegationScene() {
         if (state.nodes[id]) return
         scene.remove(v.handle.object3D)
         v.handle.dispose()
+        labels.remove(id)
         vis.delete(id)
         lastStartAt = 0
       })
@@ -208,7 +250,7 @@ export function DelegationScene() {
         if (!n || n.role === "escalation" || !n.parentId) return
         const parent = vis.get(n.parentId)
         if (!parent) return
-        v.link = { from: parent.pos, to: v.pos, progress: 0 }
+        v.link = { from: parent.pos, to: v.pos, progress: v.wisp, alert: false }
       })
       pushLinks()
     }
@@ -230,8 +272,16 @@ export function DelegationScene() {
       lastTime = t
       now += dt
 
+      // camera first, so clouds, labels and the hover card all project with this frame's view
+      rig.update(dt)
+      camera.updateMatrixWorld()
       sync()
 
+      const surface = Math.max(0.6, shownLevel + 0.15)
+      const pxPerUnit = (view.height / 2) * camera.projectionMatrix.elements[5]
+      // clouds are wide and flat: from above the tag clears the full radius, side-on only the shallow base
+      const tagDrop = 0.2 + 0.42 * Math.abs(camera.getWorldDirection(tmpDir).y)
+      shadows.begin()
       vis.forEach((v, id) => {
         const n = state.nodes[id]
         if (!n) return
@@ -248,7 +298,7 @@ export function DelegationScene() {
             tmpDir.normalize()
             v.target.set(other.target.x + tmpDir.x * 90, other.target.y + 25, other.target.z + tmpDir.z * 90)
             if (!v.link) {
-              v.link = { from: v.pos, to: other.pos, progress: 0 }
+              v.link = { from: v.pos, to: other.pos, progress: 0, alert: true }
               pushLinks()
             }
             v.appear = Math.min(1, v.appear + dt / 0.9)
@@ -273,13 +323,38 @@ export function DelegationScene() {
         obj.visible = v.appear > 0.001
 
         const tokens = n.inputTokens + n.outputTokens + n.cacheWriteTokens + 0.25 * n.cacheReadTokens
-        v.handle.setLoad(Math.min(1, tokens / FULL_TOKENS[n.role]))
+        const load = Math.min(1, tokens / FULL_TOKENS[n.role])
+        v.handle.setLoad(load)
         const active = n.status === "thinking" || n.status === "coding"
         v.rain = active && n.tokensPerSec > 0 ? Math.min(1, 0.2 + (0.8 * n.tokensPerSec) / FULL_RATE[n.role]) : 0
         v.handle.setRain(v.rain)
         v.handle.setActive(active)
         v.handle.update(dt, camera)
+
+        const radius = v.handle.radius * obj.scale.x
+        if (obj.visible) {
+          const drop = Math.max(0, v.pos.y - surface) * SHADOW_DROP
+          shadows.add(v.pos.x - SUN_FLAT.x * drop, surface, v.pos.z - SUN_FLAT.y * drop, radius * 1.2, v.appear * (0.4 + 0.3 * load))
+        }
+
+        // name tag just under the cloud on screen
+        labels.set(id, n)
+        tmpProject.copy(v.pos).applyMatrix4(camera.matrixWorldInverse)
+        const depth = -tmpProject.z
+        if (v.appear < 0.5 || depth < camera.near) {
+          labels.hide(id)
+          return
+        }
+        tmpProject.applyMatrix4(camera.projectionMatrix)
+        labels.place(
+          id,
+          ((tmpProject.x + 1) / 2) * view.width,
+          ((1 - tmpProject.y) / 2) * view.height + Math.min(96, (radius * tagDrop * pxPerUnit) / depth) + 8,
+          Math.min(1, (v.appear - 0.5) * 4),
+          depth,
+        )
       })
+      shadows.end()
 
       emitters.length = 0
       vis.forEach((v) => {
@@ -309,12 +384,13 @@ export function DelegationScene() {
       fog.color.copy(skyColor)
       fog.near = 1500 - 800 * gloom
       fog.far = 4200 - 2000 * gloom
-      hemi.intensity = 1.3 - 0.85 * gloom
-      sun.intensity = 2.2 - 1.8 * gloom
+      sky.horizon.copy(skyColor)
+      sky.zenith.copy(DAY_ZENITH).lerp(STORM_ZENITH, gloom)
+      hemi.intensity = 1.05 - 0.62 * gloom
+      sun.intensity = 2.8 - 2.3 * gloom
       flood.update(dt)
       wisps.update(dt)
-
-      rig.update(dt)
+      branches.update(dt, links, gloom)
 
       const current = card()
       if (!current?.pinned) {
@@ -330,8 +406,8 @@ export function DelegationScene() {
         tmpProject.copy(cv.pos)
         tmpProject.y += cv.handle.radius * cv.handle.object3D.scale.x * 0.6
         tmpProject.project(camera)
-        const x = ((tmpProject.x + 1) / 2) * container.clientWidth
-        const y = ((1 - tmpProject.y) / 2) * container.clientHeight
+        const x = ((tmpProject.x + 1) / 2) * view.width
+        const y = ((1 - tmpProject.y) / 2) * view.height
         if (tmpProject.z > 1 && !c.pinned) {
           setCard(null)
         } else if (Math.abs(x - c.x) > 0.5 || Math.abs(y - c.y) > 0.5) {
@@ -339,7 +415,13 @@ export function DelegationScene() {
         }
       }
 
-      renderer.render(scene, camera)
+      // soft blur behind the composer until a run exists, then a tilt-shift band while looking down
+      const idle = state.phase === undefined ? state.order.length === 0 : state.phase === "idle"
+      startBlur += ((idle ? 1 : 0) - startBlur) * (1 - Math.exp(-dt * 2.4))
+      if (!idle && startBlur < 0.004) startBlur = 0
+      tilt += ((cameraMode() === "top" ? 1 : 0) - tilt) * (1 - Math.exp(-dt * 2.6))
+      if (tilt < 0.004) tilt = 0
+      post.render(scene, camera, startBlur, tilt)
     }
 
     function pickCloud(clientX: number, clientY: number) {
@@ -442,29 +524,42 @@ export function DelegationScene() {
       document.removeEventListener("visibilitychange", onVisibility)
       resizeObserver.disconnect()
       vis.forEach((v) => v.handle.dispose())
+      labels.dispose()
       flood.dispose()
       rain.dispose()
       wisps.dispose()
+      branches.dispose()
+      shadows.dispose()
+      sky.dispose()
       city.dispose()
       rig.dispose()
+      post.dispose()
       renderer.dispose()
-      canvas.remove()
+      // hot reloads remount the scene; without this the old GL contexts pile up until the browser evicts one
+      renderer.forceContextLoss()
     })
   })
 
+  // The canvas and both overlay layers are declared here, each in its own element. The hover card's <Show> must
+  // never be the only framework-managed child of a node that also holds hand-inserted elements: when the card
+  // hides, Solid clears that whole parent, which used to delete the canvas and leave the page blank.
   return (
     <div ref={container} style={{ position: "fixed", inset: "0", overflow: "hidden", "z-index": 0, transform: "translateZ(0)", "will-change": "transform", isolation: "isolate" }}>
-      <Show when={card() && state.nodes[card()!.id] ? card() : null}>
-        {(c) => (
-          <HoverCard
-            node={state.nodes[c().id]}
-            x={c().x}
-            y={c().y}
-            pinned={c().pinned}
-            onClose={() => setCard(null)}
-          />
-        )}
-      </Show>
+      <canvas ref={canvas} style={{ display: "block", width: "100%", height: "100%" }} />
+      <div ref={labelLayer} style={{ position: "absolute", inset: "0", overflow: "hidden", "pointer-events": "none", "z-index": 1 }} />
+      <div style={{ position: "absolute", inset: "0", "pointer-events": "none", "z-index": 2 }}>
+        <Show when={card() && state.nodes[card()!.id] ? card() : null}>
+          {(c) => (
+            <HoverCard
+              node={state.nodes[c().id]}
+              x={c().x}
+              y={c().y}
+              pinned={c().pinned}
+              onClose={() => setCard(null)}
+            />
+          )}
+        </Show>
+      </div>
     </div>
   )
 }

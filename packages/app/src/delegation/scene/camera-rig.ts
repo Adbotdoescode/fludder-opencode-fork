@@ -19,12 +19,13 @@ const PHI_MAX = 1.52
 const DEG = Math.PI / 180
 
 const BASE: Record<CameraMode, Pose> = {
-  top: { target: new Vector3(0, 60, 0), d: 1150, phi: 0.02, theta: 0 },
+  // a few degrees off vertical so walls and shadows show and the tilt-shift reads as a miniature
+  top: { target: new Vector3(0, 60, 0), d: 1150, phi: 0.16, theta: 0 },
   street: { target: new Vector3(0, 70, 0), d: 820, phi: 83 * DEG, theta: 18 * DEG },
 }
 
 const DRAG_LIMIT: Record<CameraMode, { theta: [number, number]; phi: [number, number] }> = {
-  top: { theta: [-0.8, 0.8], phi: [0, 0.5] },
+  top: { theta: [-0.8, 0.8], phi: [-0.14, 0.5] },
   street: { theta: [-0.6, 0.6], phi: [-0.35, 0.05] },
 }
 
@@ -44,6 +45,8 @@ export function createCameraRig(camera: PerspectiveCamera, dom: HTMLElement): Ca
   let dragging = false
   let startX = 0
   let startY = 0
+  let lastX = 0
+  let lastY = 0
 
   // Writes the pose the camera should use now (base or tween, plus drag and zoom) into out.
   function effective(out: Pose) {
@@ -96,7 +99,11 @@ export function createCameraRig(camera: PerspectiveCamera, dom: HTMLElement): Ca
     if (event.button !== 0) return
     startX = event.clientX
     startY = event.clientY
+    lastX = event.clientX
+    lastY = event.clientY
     pressed = true
+    // keeps the release on this element even when the pointer ends up over a label or card
+    dom.setPointerCapture(event.pointerId)
   }
 
   function onPointerMove(event: PointerEvent) {
@@ -104,10 +111,19 @@ export function createCameraRig(camera: PerspectiveCamera, dom: HTMLElement): Ca
     if (!dragging) {
       if (Math.hypot(event.clientX - startX, event.clientY - startY) <= DRAG_THRESHOLD) return
       dragging = true
+      lastX = event.clientX
+      lastY = event.clientY
     }
+    // deltas come from tracked positions: movementX/Y is missing on some synthetic and WebView events,
+    // and a NaN here would poison the camera matrix
+    const dx = event.clientX - lastX
+    const dy = event.clientY - lastY
+    lastX = event.clientX
+    lastY = event.clientY
+    if (!Number.isFinite(dx) || !Number.isFinite(dy)) return
     const limit = DRAG_LIMIT[mode]
-    thetaOff = clamp(thetaOff - event.movementX * 0.004, limit.theta[0], limit.theta[1])
-    phiOff = clamp(phiOff - event.movementY * 0.003, limit.phi[0], limit.phi[1])
+    thetaOff = clamp(thetaOff - dx * 0.004, limit.theta[0], limit.theta[1])
+    phiOff = clamp(phiOff - dy * 0.003, limit.phi[0], limit.phi[1])
   }
 
   // Dragging clears after a timeout so other pointerup listeners in this dispatch still see isDragging().
@@ -120,7 +136,8 @@ export function createCameraRig(camera: PerspectiveCamera, dom: HTMLElement): Ca
 
   function onWheel(event: WheelEvent) {
     event.preventDefault()
-    zoom = clamp(zoom * (1 + event.deltaY * 0.001), 0.6, 1.4)
+    if (!Number.isFinite(event.deltaY)) return
+    zoom = clamp(zoom * (1 + clamp(event.deltaY, -400, 400) * 0.001), 0.6, 1.4)
   }
 
   dom.addEventListener("pointerdown", onPointerDown)
