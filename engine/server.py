@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
-from engine import config, store
+from engine import config, locations, store
 from engine.runs import RUNS, Run, approve_run, cancel_run, create_run, replay, send_message, stop_all, stop_run
 from engine.water import constants_payload
 
@@ -28,6 +28,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+app.include_router(locations.router)
 
 # Strong references to background run tasks so they are not garbage collected.
 TASKS: set[asyncio.Task] = set()

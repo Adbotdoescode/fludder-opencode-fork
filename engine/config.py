@@ -78,3 +78,26 @@ EST_TOKENS = {
 EST_EFFORT_SCALE = {"low": 0.8, "medium": 1.0, "high": 1.4}  # scales output tokens
 # The first agent of a model family writes the harness prompt into the cache instead of reading it (measured ~27k tokens).
 EST_COLD_CACHE_WRITE = 27000
+
+# Any location (engine/locations.py): one Nominatim lookup, one Overpass request, one agent session per build.
+LOCATION_USER_AGENT = "Fludder/0.1 (hackathon demo)"
+NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
+# Public Overpass servers, asked in order until one answers (they are often down or busy one at a time).
+OVERPASS_URLS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+]
+# Fallback when every Overpass server is down: a plain box from the main API (50,000 nodes at most).
+OSM_MAP_URL = "https://api.openstreetmap.org/api/0.6/map.json"
+# Buildings and trees are mapped this far (metres) from the place; roads and land cover go on to the flood edge so fog hides the rim.
+LOCATION_BUILD_RADIUS = 600
+LOCATION_CONTEXT_RADIUS = 880
+LOCATION_CANDIDATES = 16
+# the planner model, on low effort: it only picks the hero, typical heights and a palette
+LOCATION_MODEL = "opus"
+LOCATION_EFFORT = "low"
+LOCATION_AGENT_TIMEOUT = 180
+# Expected tokens of one build before any real build exists to average. Measured on the first live build
+# (CN Tower, Toronto) with the harness prompt already cached; a cold cache writes about 27k tokens instead of reading them.
+LOCATION_EST_TOKENS = {"input": 5, "output": 800, "cacheRead": 26000, "cacheWrite": 3600}
