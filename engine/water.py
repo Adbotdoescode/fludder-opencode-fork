@@ -1,4 +1,4 @@
-from engine import config
+from engine import config, store
 
 
 def model_key(model: str) -> str:
@@ -95,4 +95,5 @@ def constants_payload() -> dict:
         "relatableUnitsMl": config.RELATABLE_UNITS_ML,
         "sources": config.SOURCES,
         "note": config.SOURCES_NOTE,
+        "defaults": store.WATER_DEFAULTS,
     }

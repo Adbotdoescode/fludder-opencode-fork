@@ -15,12 +15,14 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
 import glbUrl from "./data/iroquois-ridge.glb?url"
 import type { City } from "./city"
 
+export const CITY_SCALE = 1.6
 // Centre of the main school building in model coordinates (brick/stone bounding box).
 const SCHOOL_X = -39
 const SCHOOL_Z = 32
-// keep the whole 2.8 km model so the map fills the screen; the camera never sees its edge
-const RADIUS = 1400
 const FLOOD_HALF = 1400
+// Crop radius in model units. The crop runs on gltf model coordinates before the group scales them,
+// so dividing by CITY_SCALE keeps the same world extent (FLOOD_HALF) on screen.
+const RADIUS = FLOOD_HALF / CITY_SCALE
 
 // Nothing is removed; kept as a hook for trimming the model later.
 const DROP_MATERIALS = new Set<string>()
@@ -50,7 +52,8 @@ const TUNE: Record<string, [number, number]> = {
 export function buildGlbCity(): City & { ready: Promise<void> } {
   const object3D = new Group()
   // recentre so the school sits at the world origin, under the delegator cloud
-  object3D.position.set(-SCHOOL_X, 0, -SCHOOL_Z)
+  object3D.scale.setScalar(CITY_SCALE)
+  object3D.position.set(-SCHOOL_X * CITY_SCALE, 0, -SCHOOL_Z * CITY_SCALE)
 
   const ready = new GLTFLoader().loadAsync(glbUrl).then((gltf) => {
     gltf.scene.updateMatrixWorld(true)
@@ -79,7 +82,7 @@ export function buildGlbCity(): City & { ready: Promise<void> } {
 
   return {
     object3D,
-    bounds: new Box3(new Vector3(-FLOOD_HALF, -0.2, -FLOOD_HALF), new Vector3(FLOOD_HALF, 30, FLOOD_HALF)),
+    bounds: new Box3(new Vector3(-FLOOD_HALF, -0.2, -FLOOD_HALF), new Vector3(FLOOD_HALF, 30 * CITY_SCALE, FLOOD_HALF)),
     schoolCenter: new Vector3(0, 0, 0),
     ready,
     dispose() {

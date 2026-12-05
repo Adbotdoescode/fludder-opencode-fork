@@ -3,17 +3,17 @@ import type { Role } from "../contracts"
 export type LayoutNode = { id: string; parentId: string | null; role: Role }
 export type LayoutPos = { x: number; y: number; z: number }
 
-const ROOT_ALTITUDE = 170
+const ROOT_ALTITUDE = 185
 const ROOT_ANGLE = -Math.PI / 2 + 0.3
 const FULL_CIRCLE = Math.PI * 2
-const ALTITUDE: Partial<Record<Role, number>> = { delegator: 170, domain: 155, subdomain: 145, worker: 135 }
+const ALTITUDE: Partial<Record<Role, number>> = { delegator: 185, domain: 170, subdomain: 160, worker: 150 }
 
 export function layoutTree(nodes: LayoutNode[]): Record<string, LayoutPos> {
   const positions: Record<string, LayoutPos> = {}
   nodes
     .filter((node) => node.role === "escalation")
     .forEach((node, index) => {
-      positions[node.id] = { x: 640, y: 175, z: -120 * (index + 1) }
+      positions[node.id] = { x: 520, y: 190, z: -100 * (index + 1) }
     })
 
   const tree = nodes.filter((node) => node.role !== "escalation")
@@ -43,10 +43,10 @@ export function layoutTree(nodes: LayoutNode[]): Record<string, LayoutPos> {
 
   const place = (node: LayoutNode, depth: number, angle: number, span: number): void => {
     const jitter = hashJitter(node.id)
-    const radius = ringRadius(depth) + jitter.radial * 12
+    const radius = ringRadius(depth) + jitter.radial * 9
     positions[node.id] = {
       x: radius * Math.cos(angle),
-      y: (ALTITUDE[node.role] ?? 140) + jitter.vertical * 6,
+      y: (ALTITUDE[node.role] ?? 155) + jitter.vertical * 6,
       z: radius * Math.sin(angle),
     }
     spread(node.id, depth + 1, angle - span / 2, span)
@@ -58,9 +58,9 @@ export function layoutTree(nodes: LayoutNode[]): Record<string, LayoutPos> {
 }
 
 function ringRadius(depth: number): number {
-  if (depth <= 1) return 190
-  if (depth === 2) return 320
-  return 320 + 110 * (depth - 2)
+  if (depth <= 1) return 150
+  if (depth === 2) return 255
+  return 255 + 90 * (depth - 2)
 }
 
 // FNV-1a over the id; a second mix gives an independent value for altitude.

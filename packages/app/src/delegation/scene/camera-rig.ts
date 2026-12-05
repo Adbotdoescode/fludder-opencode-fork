@@ -20,8 +20,8 @@ const DEG = Math.PI / 180
 
 const BASE: Record<CameraMode, Pose> = {
   // a few degrees off vertical so walls and shadows show and the tilt-shift reads as a miniature
-  top: { target: new Vector3(0, 50, 0), d: 820, phi: 0.16, theta: 0 },
-  street: { target: new Vector3(0, 55, 0), d: 600, phi: 83 * DEG, theta: 18 * DEG },
+  top: { target: new Vector3(0, 60, 0), d: 700, phi: 0.2, theta: 0 },
+  street: { target: new Vector3(0, 62, 0), d: 500, phi: 81 * DEG, theta: 18 * DEG },
 }
 
 const DRAG_LIMIT: Record<CameraMode, { theta: [number, number]; phi: [number, number] }> = {

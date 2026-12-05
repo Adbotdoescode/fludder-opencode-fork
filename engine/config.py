@@ -57,3 +57,17 @@ SOURCES = [
     },
 ]
 SOURCES_NOTE = "estimates, deliberately high"
+
+# Planner: size -> (max domains, max workers per domain)
+SIZE_SHAPE = {"trivial": (0, 1), "small": (1, 2), "medium": (3, 2), "large": (4, 3)}
+LEAD_EFFORT = {"trivial": "low", "small": "low", "medium": "medium", "large": "high"}
+DELEGATOR_EFFORT = "medium"
+SCAN_MAX_ENTRIES = 200
+SCAN_SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", ".next", "dist", "build", "target", ".turbo", ".cache", ".idea", ".vscode"}
+SCAN_MANIFESTS = ["package.json", "pyproject.toml", "requirements.txt", "Cargo.toml", "go.mod", "pom.xml", "build.gradle", "Gemfile", "composer.json", "Makefile"]
+# Per-agent token expectations, averaged from recorded live runs (engine/fixtures/run_3c4fa2155f.jsonl).
+EST_TOKENS = {
+    "lead": {"input": 5, "output": 500, "cacheRead": 26000, "cacheWrite": 1600},
+    "worker": {"input": 5, "output": 600, "cacheRead": 68000, "cacheWrite": 900},
+}
+EST_EFFORT_SCALE = {"low": 0.8, "medium": 1.0, "high": 1.4}  # scales output tokens

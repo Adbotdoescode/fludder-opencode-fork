@@ -194,7 +194,7 @@ export function startRun(prompt: string, mode: RunMode, opts: { harness?: string
   return fetch(`${ENGINE_URL}/runs`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ prompt, projectPath, mode, harness }),
+    body: JSON.stringify({ prompt, projectPath, mode, harness, autoApprove: true }),
   })
     .then((r) => {
       if (!r.ok) throw new Error(`POST /runs failed with ${r.status}`)

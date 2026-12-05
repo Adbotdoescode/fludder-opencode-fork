@@ -17,7 +17,7 @@ import {
 } from "three"
 import type { CloudHandle, Role } from "../contracts"
 import { createCloud, createFloodWater } from "./fx-source"
-import { buildGlbCity } from "./glb-city"
+import { buildGlbCity, CITY_SCALE } from "./glb-city"
 import { PMREMGenerator } from "three"
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js"
 import { createRain } from "./rain"
@@ -382,7 +382,7 @@ export function DelegationScene() {
       rain.update(dt, Math.max(0, shownLevel), onHit)
 
       const ratio = state.water ? state.water.totalMl / Math.max(1, state.water.weeklyBudgetMl) : 0
-      const level = Math.min(ratio, 1.5) * 7 * 1.15
+      const level = Math.min(ratio, 1.5) * 7 * 1.15 * CITY_SCALE
       const k = 1 - Math.exp(-dt * 1.1)
       shownLevel += (level - shownLevel) * k
       gloom += (Math.min(1, ratio) - gloom) * k

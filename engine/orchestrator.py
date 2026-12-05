@@ -4,7 +4,7 @@ import time
 from collections import deque
 from pathlib import Path
 
-from engine import config
+from engine import config, planner
 from engine.opencode_client import OpencodeClient
 from engine.runs import Run
 
@@ -124,6 +124,7 @@ async def run_node(
     summary: str,
     text: str,
     on_added=None,
+    before_start=None,
 ) -> str:
     run.emit(
         {
@@ -140,6 +141,8 @@ async def run_node(
     if on_added:
         on_added()
     tracker.set_status(node_id, "queued")
+    if before_start:
+        await before_start()
     sid = await client.create_session(directory, title, refs[key], effort)
     run.sessions[node_id] = sid
     fut = tracker.register(sid, node_id)
@@ -188,6 +191,17 @@ async def run_live(run: Run, project_path: str) -> None:
                 "text": f"Models: opus={refs['opus']['id']} haiku={refs['haiku']['id']} fable={refs['fable']['id']}",
             }
         )
+        scan = await asyncio.to_thread(planner.scan_project, directory)
+        scan_text = planner.format_scan(scan)
+        run.emit(
+            {
+                "type": "log",
+                "id": "delegator",
+                "text": "Scanned project: empty folder, starting fresh"
+                if scan["empty"]
+                else f"Scanned project: {scan['fileCount']} files",
+            }
+        )
         plan_text = await run_node(
             run,
             client,
@@ -198,33 +212,49 @@ async def run_live(run: Run, project_path: str) -> None:
             parent_id=None,
             role="delegator",
             key="opus",
-            effort="high",
+            effort=config.DELEGATOR_EFFORT,
             title="Delegator",
-            summary="Plans the run and splits it into domains",
-            text=(
-                "You are the delegator of a multi-agent coding run. Do not write code and do not use tools. "
-                f"Split the project below into 3 to {config.MAX_DOMAINS} domains.\n"
-                f"Project: {run.prompt}\n"
-                'Reply with ONLY a JSON object: {"domains":[{"title":"short name","summary":"one line",'
-                '"size":"large or small","tasks":["short task"]}]}'
-            ),
+            summary="Sizes the task and plans the smallest tree that fits",
+            text=planner.plan_prompt(run.prompt, scan_text),
         )
-        plan = parse_json(plan_text)
-        domains = (plan or {}).get("domains") or []
-        domains = [d for d in domains if isinstance(d, dict)] if isinstance(domains, list) else []
-        if not domains:
-            domains = [
-                {"title": t, "summary": f"{t} for: {run.prompt[:80]}", "size": "small", "tasks": [run.prompt]}
-                for t in ("Core logic", "Interface", "Docs and packaging")
-            ]
-        domains = domains[: config.MAX_DOMAINS]
-        titles = [str(d.get("title") or f"Domain {i}") for i, d in enumerate(domains, 1)]
-        run.emit({"type": "log", "id": "delegator", "text": f"Plan: {len(domains)} domains: " + ", ".join(titles)})
+        plan = planner.normalize_plan(parse_json(plan_text), run.prompt)
+        spent = tracker.last_usage.get("delegator")
+        est = planner.estimate(plan, spent)
+        saving = planner.big_tree_saving_ml(plan, spent)
+        run.emit({"type": "log", "id": "delegator", "text": planner.decision_line(plan, est, saving)})
 
+        if plan["answer"] and plan["direct"] is None:
+            run.emit({"type": "log", "id": "delegator", "text": plan["answer"][:1500]})
+            tracker.set_status("delegator", "done", note="answered directly")
+            return
+
+        tracker.set_status("delegator", "thinking", note="waiting for your go-ahead")
+        await run.gate(est)
+
+        if plan["size"] == "trivial":
+            run.emit({"type": "log", "id": "delegator", "text": "Delegating to one worker"})
+            await run_worker(
+                run,
+                client,
+                tracker,
+                refs,
+                directory,
+                node_id="w1",
+                parent_id="delegator",
+                domain_title="the request",
+                task=plan["direct"],
+                context_line=" ".join(run.prompt.split())[:200],
+                note="",
+            )
+            tracker.set_status("delegator", "done", note="run complete")
+            return
+
+        titles = [d["title"] for d in plan["domains"]]
+        run.emit({"type": "log", "id": "delegator", "text": "Delegating: " + ", ".join(titles)})
         results = await asyncio.gather(
             *(
-                run_domain(run, client, tracker, refs, directory, i + 1, d)
-                for i, d in enumerate(domains)
+                run_domain(run, client, tracker, refs, directory, i + 1, d, plan["size"], scan_text)
+                for i, d in enumerate(plan["domains"])
             ),
             return_exceptions=True,
         )
@@ -244,11 +274,21 @@ async def run_live(run: Run, project_path: str) -> None:
             await client.aclose()
 
 
-async def run_domain(run: Run, client: OpencodeClient, tracker: Tracker, refs: dict, directory: str, index: int, d: dict) -> None:
+async def run_domain(
+    run: Run,
+    client: OpencodeClient,
+    tracker: Tracker,
+    refs: dict,
+    directory: str,
+    index: int,
+    d: dict,
+    size: str,
+    scan_text: str,
+) -> None:
     did = f"d{index}"
-    title = str(d.get("title") or f"Domain {index}")
-    summary = f"Domain {index}: {title}, " + str(d.get("summary") or "")
-    effort = "high" if d.get("size") == "large" else "medium"
+    title = d["title"]
+    summary = f"Domain {index}: {title}, " + d["summary"]
+    max_tasks = config.SIZE_SHAPE[size][1]
     reply = await run_node(
         run,
         client,
@@ -259,23 +299,13 @@ async def run_domain(run: Run, client: OpencodeClient, tracker: Tracker, refs: d
         parent_id="delegator",
         role="domain",
         key="opus",
-        effort=effort,
+        effort=config.LEAD_EFFORT[size],
         title=title,
         summary=summary,
-        text=(
-            f'You lead the domain "{title}" ({d.get("summary", "")}) of this project: {run.prompt}\n'
-            f"Planned tasks: {json.dumps(d.get('tasks') or [])}\n"
-            "Do not write code and do not use tools. Turn this into at most "
-            f"{config.MAX_WORKERS_PER_DOMAIN} small, concrete, self-contained coding tasks for junior worker models: "
-            "give exact relative file paths and exactly what to write. If something truly blocks this domain, "
-            'describe it in "blocker", otherwise null.\n'
-            'Reply with ONLY JSON: {"tasks":[{"title":"...","instructions":"..."}],"blocker":null}'
-        ),
+        text=planner.lead_prompt(d, run.prompt, scan_text, max_tasks),
     )
     parsed = parse_json(reply) or {}
-    tasks = [t for t in (parsed.get("tasks") or []) if isinstance(t, dict)][: config.MAX_WORKERS_PER_DOMAIN]
-    if not tasks:
-        tasks = [{"title": title, "instructions": f"Implement: {summary}. Project: {run.prompt}"}]
+    tasks = planner.normalize_tasks(parsed.get("tasks"), max_tasks) or d["tasks"]
 
     blocker = parsed.get("blocker")
     note = ""
@@ -307,11 +337,12 @@ async def run_domain(run: Run, client: OpencodeClient, tracker: Tracker, refs: d
         run.emit({"type": "escalation", "fromId": eid, "toId": "delegator", "reason": "resolution ready"})
         run.emit({"type": "log", "id": "delegator", "text": f"Relaying fix to {title}: {resolution[:200]}"})
         run.emit({"type": "escalation", "fromId": "delegator", "toId": did, "reason": "fix relayed"})
-        note = f"\n\nNote from the delegator (resolved blocker): {resolution[:600]}"
+        note = f"Note from the delegator (resolved blocker): {resolution[:600]}"
 
+    context_line = " ".join(run.prompt.split())[:200]
     await asyncio.gather(
         *(
-            run_node(
+            run_worker(
                 run,
                 client,
                 tracker,
@@ -319,18 +350,59 @@ async def run_domain(run: Run, client: OpencodeClient, tracker: Tracker, refs: d
                 directory,
                 node_id=f"{did}w{j + 1}",
                 parent_id=did,
-                role="worker",
-                key="haiku",
-                effort="low",
-                title=str(t.get("title") or f"Task {j + 1}")[:60],
-                summary=f"Worker on {title}: " + str(t.get("title") or ""),
-                text=(
-                    str(t.get("instructions") or t.get("title"))
-                    + note
-                    + "\n\nWork only inside the current directory. Keep it minimal. Finish with one line summarizing what you wrote."
-                ),
+                domain_title=title,
+                task=t,
+                context_line=context_line,
+                note=note,
             )
             for j, t in enumerate(tasks)
         ),
         return_exceptions=True,
     )
+
+
+async def run_worker(
+    run: Run,
+    client: OpencodeClient,
+    tracker: Tracker,
+    refs: dict,
+    directory: str,
+    *,
+    node_id: str,
+    parent_id: str | None,
+    domain_title: str,
+    task: dict,
+    context_line: str,
+    note: str,
+) -> str:
+    held: list[asyncio.Lock] = []
+
+    async def acquire() -> None:
+        # Sorted order keeps concurrent workers deadlock-free.
+        for path in sorted(set(task["files"])):
+            lock = run.file_locks.setdefault(path, asyncio.Lock())
+            if lock.locked():
+                tracker.set_status(node_id, "queued", note=f"waiting for {path}")
+            await lock.acquire()
+            held.append(lock)
+
+    try:
+        return await run_node(
+            run,
+            client,
+            tracker,
+            refs,
+            directory,
+            node_id=node_id,
+            parent_id=parent_id,
+            role="worker",
+            key="haiku",
+            effort="low",
+            title=task["title"],
+            summary=f"Worker on {domain_title}: {task['title']}",
+            text=planner.worker_prompt(task, context_line, note),
+            before_start=acquire,
+        )
+    finally:
+        for lock in held:
+            lock.release()
