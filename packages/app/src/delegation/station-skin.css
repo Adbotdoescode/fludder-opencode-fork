@@ -1,0 +1,91 @@
+/* Delegation Station skin for the session UI. Light scheme only, except the composer rim, which applies in both. */
+
+@property --station-rim-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 210deg;
+}
+
+:root[data-color-scheme="light"] body,
+:root[data-color-scheme="light"] #root {
+  background-color: #d3d8c8;
+  background-image:
+    linear-gradient(rgba(22, 24, 27, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 24, 27, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(22, 24, 27, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 24, 27, 0.035) 1px, transparent 1px);
+  background-size: 92px 92px, 92px 92px, 23px 23px, 23px 23px;
+}
+
+:root[data-color-scheme="light"] [data-component="new-session"],
+:root[data-color-scheme="light"] [data-slot="session-chat-panel"] {
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--v2-background-bg-base) 88%, transparent);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 0 0 0.5px rgba(22, 24, 27, 0.14),
+    0 18px 50px rgba(22, 24, 27, 0.12);
+}
+
+:root [data-component="composer"] {
+  border-radius: 26px;
+  border: 2.5px solid transparent;
+  background:
+    var(--station-pane, linear-gradient(180deg, #f8f9fc, #eef0f5 60%, #e6e9ef)) padding-box,
+    conic-gradient(
+        from var(--station-rim-angle),
+        #6f7885,
+        #f9fbff 22deg,
+        #aab4c2 48deg,
+        #39414d 80deg,
+        #cfd6e0 104deg,
+        #ffffff 120deg,
+        #9ee7ff 128deg,
+        #f4c6ff 136deg,
+        #fff3c4 143deg,
+        #8e98a8 160deg,
+        #2f3742 200deg,
+        #dfe5ee 228deg,
+        #ffffff 242deg,
+        #b8f5e6 250deg,
+        #c3ccff 258deg,
+        #7b8594 285deg,
+        #e9edf3 318deg,
+        #555e6b 342deg,
+        #6f7885
+      )
+      border-box;
+  box-shadow:
+    0 0 0 0.5px rgba(24, 32, 48, 0.45),
+    0 8px 22px rgba(20, 30, 50, 0.18),
+    0 26px 60px rgba(20, 30, 50, 0.14);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root [data-component="composer"] {
+    animation: station-rim-spin 14s linear infinite;
+  }
+}
+
+@keyframes station-rim-spin {
+  from {
+    --station-rim-angle: 210deg;
+  }
+  to {
+    --station-rim-angle: 570deg;
+  }
+}
+
+:root[data-color-scheme="light"] .settings-section-title {
+  font-family: "Inter Tight", "Inter", sans-serif;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+:root[data-color-scheme="light"] ::selection {
+  background: rgba(229, 65, 45, 0.22);
+}
+
+:root[data-color-scheme="dark"] [data-component="composer"] {
+  --station-pane: linear-gradient(180deg, #2b2e29, #21241f 60%, #1d201b);
+}

@@ -1,0 +1,29 @@
+.station-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #16181b;
+  pointer-events: none;
+  user-select: none;
+}
+
+.station-wordmark-title {
+  font-family: "Inter Tight", "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.station-wordmark-caption {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+:root[data-color-scheme="dark"] .station-wordmark {
+  color: #e8ebe1;
+}

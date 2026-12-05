@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3e7da"/>
+      <stop offset="1" stop-color="#c9cfbd"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.28" stop-color="#c9d1dc"/>
+      <stop offset="0.45" stop-color="#f7fbff"/>
+      <stop offset="0.52" stop-color="#bfe9ff"/>
+      <stop offset="0.6" stop-color="#f3d6ff"/>
+      <stop offset="0.72" stop-color="#8e98a8"/>
+      <stop offset="1" stop-color="#e9edf3"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#1a1c1f" stroke-opacity="0.07" stroke-width="2"/>
+    </pattern>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#1a2230" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#grid)"/>
+  <rect x="101" y="101" width="822" height="822" rx="184" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/>
+  <ellipse cx="512" cy="790" rx="230" ry="26" fill="#1a2230" fill-opacity="0.10"/>
+  <g transform="translate(512 500) scale(11) translate(-32 -36)">
+    <path d="M20 40H44A9 9 0 0 0 45 22A13 13 0 0 0 20.5 20A10 10 0 0 0 20 40Z" fill="url(#chrome)" stroke="#16181b" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M26 47L23.5 54M42 47L39.5 54" stroke="#16181b" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M34 47L31.5 54" stroke="#e5412d" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+</svg>

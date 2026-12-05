@@ -34,7 +34,7 @@ export function DelegationStation() {
       <header class="ds-brand">
         <span class="ds-brand-mark">DELEGATION STATION</span>
         <A class="ds-brand-link" href="/home">
-          OpenCode sessions →
+          Sessions →
         </A>
       </header>
       <div class="ds-stage" classList={{ "ds-stage--docked": sent() }}>

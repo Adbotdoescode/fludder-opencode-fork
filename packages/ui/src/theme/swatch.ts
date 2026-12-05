@@ -14,7 +14,7 @@ export type ThemeSwatchColors = {
 const MIN_SWATCH_CONTRAST = 3.2
 
 const SIGNATURE_OVERRIDES = new Map<string, Readonly<Record<ResolvedMode, readonly [HexColor, HexColor]>>>([
-  ["oc-2", { dark: ["#e4e5e9", "#3b5cf6"], light: ["#034cff", "#171717"] }],
+  ["oc-2", { dark: ["#eceee6", "#f17471"], light: ["#e5412d", "#16181b"] }],
   ["gruvbox", { dark: ["#fabd2f", "#fb4934"], light: ["#b57614", "#9d0006"] }],
   ["monokai", { dark: ["#a6e22e", "#f92672"], light: ["#5e8b00", "#d91c5c"] }],
   ["zenburn", { dark: ["#cc9393", "#7f9f7f"], light: ["#9c4f4f", "#476b47"] }],
@@ -254,8 +254,8 @@ export const BUNDLED_THEME_SWATCHES = {
     light: { sidebar: "#dcdfe5", stage: "#eceff4", surface: "#d4d7de", primary: "#5e81ac", accent: "#bf616a" },
   },
   "oc-2": {
-    dark: { sidebar: "#161616", stage: "#242424", surface: "#2e2e2e", primary: "#e4e5e9", accent: "#3b5cf6" },
-    light: { sidebar: "#f2f2f2", stage: "#ffffff", surface: "#eeeeee", primary: "#034cff", accent: "#171717" },
+    dark: { sidebar: "#171915", stage: "#21241f", surface: "#2b2e29", primary: "#eceee6", accent: "#f17471" },
+    light: { sidebar: "#d3d8c8", stage: "#f4f5ef", surface: "#e8ebe1", primary: "#e5412d", accent: "#16181b" },
   },
   "one-dark": {
     dark: { sidebar: "#282c34", stage: "#32363e", surface: "#393e46", primary: "#61afef", accent: "#56b6c2" },
