@@ -381,7 +381,7 @@ export function DelegationScene() {
       rain.setEmitters(emitters)
       rain.update(dt, Math.max(0, shownLevel), onHit)
 
-      const ratio = state.water ? state.water.totalMl / Math.max(1, state.water.weeklyBudgetMl) : 0
+      const ratio = state.water ? (state.water.todayMl ?? state.water.totalMl) / Math.max(1, state.water.weeklyBudgetMl) : 0
       const level = Math.min(ratio, 1.5) * 7 * 1.15 * CITY_SCALE
       const k = 1 - Math.exp(-dt * 1.1)
       shownLevel += (level - shownLevel) * k

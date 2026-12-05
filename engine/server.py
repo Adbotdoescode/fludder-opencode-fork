@@ -70,12 +70,19 @@ async def post_run(body: CreateRunBody) -> dict:
         RUN_DIRS[run.id] = (directory, run.started)
         coro = run_live(run, raw_path)
     else:
-        coro = replay(run)
+        coro = replay(run, demo_fixture_for(body.prompt))
     task = asyncio.create_task(coro)
     TASKS.add(task)
     task.add_done_callback(TASKS.discard)
     run.add_task(task)
     return {"runId": run.id}
+
+
+def demo_fixture_for(prompt: str):
+    """Demo replay sized to the prompt, without spending tokens: short or vague asks get the small tree."""
+    words = len(prompt.split())
+    parts = sum(prompt.count(sep) for sep in (",", ";", "\n", " and "))
+    return config.DEMO_FIXTURE if words >= 25 or parts >= 3 else config.SMALL_DEMO_FIXTURE
 
 
 # Must be declared before /runs/{run_id}/events so "demo" is not treated as a run id.

@@ -35,7 +35,9 @@ def cost_usd(model: str, input_tokens: int, output_tokens: int, cache_read: int,
 
 
 class WaterMeter:
-    def __init__(self):
+    def __init__(self, baseline_ml: float = 0.0):
+        # water already used earlier today by other runs; drives the daily flood level
+        self.baseline_ml = baseline_ml
         self.models: dict[str, str] = {}
         self.usage: dict[str, dict] = {}
 
@@ -65,6 +67,8 @@ class WaterMeter:
             "costUsd": round(cost, 4),
             "counterfactualCostUsd": round(counterfactual_cost, 4),
             "weeklyBudgetMl": config.WEEKLY_BUDGET_ML,
+            "todayMl": round(self.baseline_ml + total, 1),
+            "budgetPeriod": "day",
         }
 
     def node_water_ml(self, node_id: str) -> float:

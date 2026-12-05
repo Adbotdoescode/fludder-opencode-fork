@@ -1,0 +1,205 @@
+{"t": 0, "event": {"type": "run_started", "runId": "demo", "prompt": "make a project", "startedAt": 0}}
+{"t": 1, "event": {"type": "node_added", "id": "delegator", "parentId": null, "role": "delegator", "model": "claude-opus-5-5", "effort": "high", "title": "Delegator", "summary": "Sizes the project and plans the smallest tree that fits"}}
+{"t": 1.5, "event": {"type": "node_status", "id": "delegator", "status": "thinking"}}
+{"t": 3, "event": {"type": "log", "id": "delegator", "text": "Scanning the project folder"}}
+{"t": 4, "event": {"type": "usage", "id": "delegator", "inputTokens": 1384, "outputTokens": 200, "cacheReadTokens": 692, "cacheWriteTokens": 307, "tokensPerSec": 66.7}}
+{"t": 4, "event": {"type": "water", "totalMl": 88.8, "counterfactualMl": 119.9, "savedMl": 31.1, "costUsd": 0.0112, "counterfactualCostUsd": 0.0151, "weeklyBudgetMl": 250000, "todayMl": 88.8, "budgetPeriod": "day"}}
+{"t": 7, "event": {"type": "usage", "id": "delegator", "inputTokens": 2769, "outputTokens": 400, "cacheReadTokens": 1384, "cacheWriteTokens": 615, "tokensPerSec": 66.7}}
+{"t": 7, "event": {"type": "water", "totalMl": 177.7, "counterfactualMl": 239.9, "savedMl": 62.2, "costUsd": 0.0224, "counterfactualCostUsd": 0.0303, "weeklyBudgetMl": 250000, "todayMl": 177.7, "budgetPeriod": "day"}}
+{"t": 9, "event": {"type": "log", "id": "delegator", "text": "Sized as SMALL: 1 domain, 2 workers \u2014 skipping a big tree saves water"}}
+{"t": 10, "event": {"type": "usage", "id": "delegator", "inputTokens": 4153, "outputTokens": 600, "cacheReadTokens": 2076, "cacheWriteTokens": 923, "tokensPerSec": 66.7}}
+{"t": 10, "event": {"type": "water", "totalMl": 266.5, "counterfactualMl": 359.8, "savedMl": 93.3, "costUsd": 0.0336, "counterfactualCostUsd": 0.0454, "weeklyBudgetMl": 250000, "todayMl": 266.5, "budgetPeriod": "day"}}
+{"t": 13, "event": {"type": "usage", "id": "delegator", "inputTokens": 5538, "outputTokens": 800, "cacheReadTokens": 2769, "cacheWriteTokens": 1230, "tokensPerSec": 66.7}}
+{"t": 13, "event": {"type": "water", "totalMl": 355.3, "counterfactualMl": 479.7, "savedMl": 124.4, "costUsd": 0.0449, "counterfactualCostUsd": 0.0606, "weeklyBudgetMl": 250000, "todayMl": 355.3, "budgetPeriod": "day"}}
+{"t": 14, "event": {"type": "node_added", "id": "d1", "parentId": "delegator", "role": "domain", "model": "claude-opus-5-5", "effort": "medium", "title": "Project scaffold", "summary": "Domain 1: project scaffold, entry point and README"}}
+{"t": 14.5, "event": {"type": "node_status", "id": "d1", "status": "thinking"}}
+{"t": 16, "event": {"type": "usage", "id": "delegator", "inputTokens": 6923, "outputTokens": 1000, "cacheReadTokens": 3461, "cacheWriteTokens": 1538, "tokensPerSec": 66.7}}
+{"t": 16, "event": {"type": "water", "totalMl": 444.2, "counterfactualMl": 599.7, "savedMl": 155.5, "costUsd": 0.0561, "counterfactualCostUsd": 0.0757, "weeklyBudgetMl": 250000, "todayMl": 444.2, "budgetPeriod": "day"}}
+{"t": 17, "event": {"type": "usage", "id": "d1", "inputTokens": 628, "outputTokens": 97, "cacheReadTokens": 342, "cacheWriteTokens": 142, "tokensPerSec": 32.1}}
+{"t": 17, "event": {"type": "water", "totalMl": 485.8, "counterfactualMl": 655.8, "savedMl": 170.0, "costUsd": 0.0613, "counterfactualCostUsd": 0.0828, "weeklyBudgetMl": 250000, "todayMl": 485.8, "budgetPeriod": "day"}}
+{"t": 19, "event": {"type": "usage", "id": "delegator", "inputTokens": 8307, "outputTokens": 1200, "cacheReadTokens": 4153, "cacheWriteTokens": 1846, "tokensPerSec": 66.7}}
+{"t": 19, "event": {"type": "water", "totalMl": 574.6, "counterfactualMl": 775.8, "savedMl": 201.1, "costUsd": 0.0725, "counterfactualCostUsd": 0.0979, "weeklyBudgetMl": 250000, "todayMl": 574.6, "budgetPeriod": "day"}}
+{"t": 20, "event": {"type": "usage", "id": "d1", "inputTokens": 1257, "outputTokens": 194, "cacheReadTokens": 685, "cacheWriteTokens": 285, "tokensPerSec": 32.1}}
+{"t": 20, "event": {"type": "water", "totalMl": 616.3, "counterfactualMl": 832.0, "savedMl": 215.7, "costUsd": 0.0778, "counterfactualCostUsd": 0.105, "weeklyBudgetMl": 250000, "todayMl": 616.3, "budgetPeriod": "day"}}
+{"t": 20, "event": {"type": "log", "id": "d1", "text": "Splitting the scaffold into two worker tasks"}}
+{"t": 22, "event": {"type": "usage", "id": "delegator", "inputTokens": 9692, "outputTokens": 1400, "cacheReadTokens": 4846, "cacheWriteTokens": 2153, "tokensPerSec": 66.7}}
+{"t": 22, "event": {"type": "water", "totalMl": 705.1, "counterfactualMl": 951.9, "savedMl": 246.8, "costUsd": 0.089, "counterfactualCostUsd": 0.1201, "weeklyBudgetMl": 250000, "todayMl": 705.1, "budgetPeriod": "day"}}
+{"t": 23, "event": {"type": "usage", "id": "d1", "inputTokens": 1885, "outputTokens": 291, "cacheReadTokens": 1028, "cacheWriteTokens": 428, "tokensPerSec": 32.1}}
+{"t": 23, "event": {"type": "water", "totalMl": 746.7, "counterfactualMl": 1008.1, "savedMl": 261.4, "costUsd": 0.0942, "counterfactualCostUsd": 0.1272, "weeklyBudgetMl": 250000, "todayMl": 746.7, "budgetPeriod": "day"}}
+{"t": 25, "event": {"type": "usage", "id": "delegator", "inputTokens": 11076, "outputTokens": 1600, "cacheReadTokens": 5538, "cacheWriteTokens": 2461, "tokensPerSec": 66.7}}
+{"t": 25, "event": {"type": "water", "totalMl": 835.6, "counterfactualMl": 1128.0, "savedMl": 292.5, "costUsd": 0.1054, "counterfactualCostUsd": 0.1423, "weeklyBudgetMl": 250000, "todayMl": 835.6, "budgetPeriod": "day"}}
+{"t": 26, "event": {"type": "usage", "id": "d1", "inputTokens": 2514, "outputTokens": 388, "cacheReadTokens": 1371, "cacheWriteTokens": 571, "tokensPerSec": 32.1}}
+{"t": 26, "event": {"type": "water", "totalMl": 877.2, "counterfactualMl": 1184.3, "savedMl": 307.0, "costUsd": 0.1107, "counterfactualCostUsd": 0.1494, "weeklyBudgetMl": 250000, "todayMl": 877.2, "budgetPeriod": "day"}}
+{"t": 28, "event": {"type": "usage", "id": "delegator", "inputTokens": 12461, "outputTokens": 1800, "cacheReadTokens": 6230, "cacheWriteTokens": 2769, "tokensPerSec": 66.7}}
+{"t": 28, "event": {"type": "water", "totalMl": 966.1, "counterfactualMl": 1304.2, "savedMl": 338.1, "costUsd": 0.1219, "counterfactualCostUsd": 0.1645, "weeklyBudgetMl": 250000, "todayMl": 966.1, "budgetPeriod": "day"}}
+{"t": 29, "event": {"type": "usage", "id": "d1", "inputTokens": 3142, "outputTokens": 485, "cacheReadTokens": 1714, "cacheWriteTokens": 714, "tokensPerSec": 32.1}}
+{"t": 29, "event": {"type": "water", "totalMl": 1007.7, "counterfactualMl": 1360.4, "savedMl": 352.7, "costUsd": 0.1271, "counterfactualCostUsd": 0.1716, "weeklyBudgetMl": 250000, "todayMl": 1007.7, "budgetPeriod": "day"}}
+{"t": 30, "event": {"type": "node_added", "id": "d1w1", "parentId": "d1", "role": "worker", "model": "claude-haiku-5-5", "effort": "low", "title": "Create project files", "summary": "Worker: package manifest, entry point and folder layout"}}
+{"t": 30.5, "event": {"type": "node_status", "id": "d1w1", "status": "thinking"}}
+{"t": 31, "event": {"type": "usage", "id": "delegator", "inputTokens": 13846, "outputTokens": 2000, "cacheReadTokens": 6923, "cacheWriteTokens": 3076, "tokensPerSec": 66.7}}
+{"t": 31, "event": {"type": "water", "totalMl": 1096.6, "counterfactualMl": 1480.3, "savedMl": 383.8, "costUsd": 0.1383, "counterfactualCostUsd": 0.1867, "weeklyBudgetMl": 250000, "todayMl": 1096.6, "budgetPeriod": "day"}}
+{"t": 32, "event": {"type": "usage", "id": "d1", "inputTokens": 3771, "outputTokens": 582, "cacheReadTokens": 2057, "cacheWriteTokens": 857, "tokensPerSec": 32.1}}
+{"t": 32, "event": {"type": "water", "totalMl": 1138.2, "counterfactualMl": 1536.6, "savedMl": 398.4, "costUsd": 0.1436, "counterfactualCostUsd": 0.1938, "weeklyBudgetMl": 250000, "todayMl": 1138.2, "budgetPeriod": "day"}}
+{"t": 33, "event": {"type": "usage", "id": "d1w1", "inputTokens": 1238, "outputTokens": 428, "cacheReadTokens": 666, "cacheWriteTokens": 285, "tokensPerSec": 138.5}}
+{"t": 33, "event": {"type": "water", "totalMl": 1175.6, "counterfactualMl": 1705.0, "savedMl": 529.3, "costUsd": 0.1439, "counterfactualCostUsd": 0.2142, "weeklyBudgetMl": 250000, "todayMl": 1175.6, "budgetPeriod": "day"}}
+{"t": 34, "event": {"type": "usage", "id": "delegator", "inputTokens": 15230, "outputTokens": 2200, "cacheReadTokens": 7615, "cacheWriteTokens": 3384, "tokensPerSec": 66.7}}
+{"t": 34, "event": {"type": "water", "totalMl": 1264.5, "counterfactualMl": 1824.9, "savedMl": 560.4, "costUsd": 0.1552, "counterfactualCostUsd": 0.2293, "weeklyBudgetMl": 250000, "todayMl": 1264.5, "budgetPeriod": "day"}}
+{"t": 35, "event": {"type": "usage", "id": "d1", "inputTokens": 4400, "outputTokens": 680, "cacheReadTokens": 2400, "cacheWriteTokens": 1000, "tokensPerSec": 32.1}}
+{"t": 35, "event": {"type": "water", "totalMl": 1306.3, "counterfactualMl": 1881.4, "savedMl": 575.1, "costUsd": 0.1604, "counterfactualCostUsd": 0.2364, "weeklyBudgetMl": 250000, "todayMl": 1306.3, "budgetPeriod": "day"}}
+{"t": 36, "event": {"type": "node_status", "id": "d1w1", "status": "coding"}}
+{"t": 36, "event": {"type": "usage", "id": "d1w1", "inputTokens": 2476, "outputTokens": 857, "cacheReadTokens": 1333, "cacheWriteTokens": 571, "tokensPerSec": 138.5}}
+{"t": 36, "event": {"type": "water", "totalMl": 1343.8, "counterfactualMl": 2050.0, "savedMl": 706.3, "costUsd": 0.1608, "counterfactualCostUsd": 0.2568, "weeklyBudgetMl": 250000, "todayMl": 1343.8, "budgetPeriod": "day"}}
+{"t": 37, "event": {"type": "usage", "id": "delegator", "inputTokens": 16615, "outputTokens": 2400, "cacheReadTokens": 8307, "cacheWriteTokens": 3692, "tokensPerSec": 66.7}}
+{"t": 37, "event": {"type": "water", "totalMl": 1432.6, "counterfactualMl": 2170.0, "savedMl": 737.4, "costUsd": 0.172, "counterfactualCostUsd": 0.2719, "weeklyBudgetMl": 250000, "todayMl": 1432.6, "budgetPeriod": "day"}}
+{"t": 38, "event": {"type": "usage", "id": "d1", "inputTokens": 5028, "outputTokens": 777, "cacheReadTokens": 2742, "cacheWriteTokens": 1142, "tokensPerSec": 32.1}}
+{"t": 38, "event": {"type": "water", "totalMl": 1474.2, "counterfactualMl": 2226.1, "savedMl": 751.9, "costUsd": 0.1773, "counterfactualCostUsd": 0.279, "weeklyBudgetMl": 250000, "todayMl": 1474.2, "budgetPeriod": "day"}}
+{"t": 38, "event": {"type": "node_added", "id": "d1w2", "parentId": "d1", "role": "worker", "model": "claude-haiku-5-5", "effort": "low", "title": "Write README", "summary": "Worker: README with setup and run steps"}}
+{"t": 38.5, "event": {"type": "node_status", "id": "d1w2", "status": "thinking"}}
+{"t": 39, "event": {"type": "usage", "id": "d1w1", "inputTokens": 3714, "outputTokens": 1285, "cacheReadTokens": 2000, "cacheWriteTokens": 857, "tokensPerSec": 138.5}}
+{"t": 39, "event": {"type": "water", "totalMl": 1511.6, "counterfactualMl": 2394.6, "savedMl": 882.9, "costUsd": 0.1776, "counterfactualCostUsd": 0.2993, "weeklyBudgetMl": 250000, "todayMl": 1511.6, "budgetPeriod": "day"}}
+{"t": 40, "event": {"type": "usage", "id": "delegator", "inputTokens": 18000, "outputTokens": 2600, "cacheReadTokens": 9000, "cacheWriteTokens": 4000, "tokensPerSec": 66.7}}
+{"t": 40, "event": {"type": "water", "totalMl": 1600.5, "counterfactualMl": 2514.5, "savedMl": 914.0, "costUsd": 0.1889, "counterfactualCostUsd": 0.3145, "weeklyBudgetMl": 250000, "todayMl": 1600.5, "budgetPeriod": "day"}}
+{"t": 40, "event": {"type": "node_status", "id": "delegator", "status": "done"}}
+{"t": 41, "event": {"type": "usage", "id": "d1", "inputTokens": 5657, "outputTokens": 874, "cacheReadTokens": 3085, "cacheWriteTokens": 1285, "tokensPerSec": 32.1}}
+{"t": 41, "event": {"type": "water", "totalMl": 1642.2, "counterfactualMl": 2570.8, "savedMl": 928.6, "costUsd": 0.1941, "counterfactualCostUsd": 0.3216, "weeklyBudgetMl": 250000, "todayMl": 1642.2, "budgetPeriod": "day"}}
+{"t": 41, "event": {"type": "usage", "id": "d1w2", "inputTokens": 681, "outputTokens": 236, "cacheReadTokens": 363, "cacheWriteTokens": 136, "tokensPerSec": 77.6}}
+{"t": 41, "event": {"type": "water", "totalMl": 1662.6, "counterfactualMl": 2662.7, "savedMl": 1000.1, "costUsd": 0.1943, "counterfactualCostUsd": 0.3326, "weeklyBudgetMl": 250000, "todayMl": 1662.6, "budgetPeriod": "day"}}
+{"t": 42, "event": {"type": "usage", "id": "d1w1", "inputTokens": 4952, "outputTokens": 1714, "cacheReadTokens": 2666, "cacheWriteTokens": 1142, "tokensPerSec": 138.5}}
+{"t": 42, "event": {"type": "water", "totalMl": 1700.1, "counterfactualMl": 2831.3, "savedMl": 1131.2, "costUsd": 0.1947, "counterfactualCostUsd": 0.353, "weeklyBudgetMl": 250000, "todayMl": 1700.1, "budgetPeriod": "day"}}
+{"t": 44, "event": {"type": "usage", "id": "d1", "inputTokens": 6285, "outputTokens": 971, "cacheReadTokens": 3428, "cacheWriteTokens": 1428, "tokensPerSec": 32.1}}
+{"t": 44, "event": {"type": "water", "totalMl": 1741.7, "counterfactualMl": 2887.5, "savedMl": 1145.8, "costUsd": 0.1999, "counterfactualCostUsd": 0.3601, "weeklyBudgetMl": 250000, "todayMl": 1741.7, "budgetPeriod": "day"}}
+{"t": 44, "event": {"type": "node_status", "id": "d1w2", "status": "coding"}}
+{"t": 44, "event": {"type": "usage", "id": "d1w2", "inputTokens": 1363, "outputTokens": 472, "cacheReadTokens": 727, "cacheWriteTokens": 272, "tokensPerSec": 77.6}}
+{"t": 44, "event": {"type": "water", "totalMl": 1762.1, "counterfactualMl": 2979.4, "savedMl": 1217.3, "costUsd": 0.2001, "counterfactualCostUsd": 0.3711, "weeklyBudgetMl": 250000, "todayMl": 1762.1, "budgetPeriod": "day"}}
+{"t": 45, "event": {"type": "usage", "id": "d1w1", "inputTokens": 6190, "outputTokens": 2142, "cacheReadTokens": 3333, "cacheWriteTokens": 1428, "tokensPerSec": 138.5}}
+{"t": 45, "event": {"type": "water", "totalMl": 1799.5, "counterfactualMl": 3147.9, "savedMl": 1348.3, "costUsd": 0.2005, "counterfactualCostUsd": 0.3915, "weeklyBudgetMl": 250000, "todayMl": 1799.5, "budgetPeriod": "day"}}
+{"t": 45, "event": {"type": "log", "id": "d1w1", "text": "Writing package manifest and entry point"}}
+{"t": 47, "event": {"type": "usage", "id": "d1", "inputTokens": 6914, "outputTokens": 1068, "cacheReadTokens": 3771, "cacheWriteTokens": 1571, "tokensPerSec": 32.1}}
+{"t": 47, "event": {"type": "water", "totalMl": 1841.2, "counterfactualMl": 3204.1, "savedMl": 1362.9, "costUsd": 0.2057, "counterfactualCostUsd": 0.3986, "weeklyBudgetMl": 250000, "todayMl": 1841.2, "budgetPeriod": "day"}}
+{"t": 47, "event": {"type": "usage", "id": "d1w2", "inputTokens": 2045, "outputTokens": 709, "cacheReadTokens": 1090, "cacheWriteTokens": 409, "tokensPerSec": 77.6}}
+{"t": 47, "event": {"type": "water", "totalMl": 1861.7, "counterfactualMl": 3296.3, "savedMl": 1434.6, "costUsd": 0.2059, "counterfactualCostUsd": 0.4097, "weeklyBudgetMl": 250000, "todayMl": 1861.7, "budgetPeriod": "day"}}
+{"t": 48, "event": {"type": "usage", "id": "d1w1", "inputTokens": 7428, "outputTokens": 2571, "cacheReadTokens": 4000, "cacheWriteTokens": 1714, "tokensPerSec": 138.5}}
+{"t": 48, "event": {"type": "water", "totalMl": 1899.2, "counterfactualMl": 3465.0, "savedMl": 1565.8, "costUsd": 0.2063, "counterfactualCostUsd": 0.43, "weeklyBudgetMl": 250000, "todayMl": 1899.2, "budgetPeriod": "day"}}
+{"t": 50, "event": {"type": "usage", "id": "d1", "inputTokens": 7542, "outputTokens": 1165, "cacheReadTokens": 4114, "cacheWriteTokens": 1714, "tokensPerSec": 32.1}}
+{"t": 50, "event": {"type": "water", "totalMl": 1940.8, "counterfactualMl": 3521.2, "savedMl": 1580.4, "costUsd": 0.2116, "counterfactualCostUsd": 0.4371, "weeklyBudgetMl": 250000, "todayMl": 1940.8, "budgetPeriod": "day"}}
+{"t": 50, "event": {"type": "usage", "id": "d1w2", "inputTokens": 2727, "outputTokens": 945, "cacheReadTokens": 1454, "cacheWriteTokens": 545, "tokensPerSec": 77.6}}
+{"t": 50, "event": {"type": "water", "totalMl": 1961.2, "counterfactualMl": 3613.1, "savedMl": 1651.9, "costUsd": 0.2118, "counterfactualCostUsd": 0.4482, "weeklyBudgetMl": 250000, "todayMl": 1961.2, "budgetPeriod": "day"}}
+{"t": 51, "event": {"type": "usage", "id": "d1w1", "inputTokens": 8666, "outputTokens": 3000, "cacheReadTokens": 4666, "cacheWriteTokens": 2000, "tokensPerSec": 138.5}}
+{"t": 51, "event": {"type": "water", "totalMl": 1998.7, "counterfactualMl": 3781.8, "savedMl": 1783.1, "costUsd": 0.2122, "counterfactualCostUsd": 0.4686, "weeklyBudgetMl": 250000, "todayMl": 1998.7, "budgetPeriod": "day"}}
+{"t": 53, "event": {"type": "usage", "id": "d1", "inputTokens": 8171, "outputTokens": 1262, "cacheReadTokens": 4457, "cacheWriteTokens": 1857, "tokensPerSec": 32.1}}
+{"t": 53, "event": {"type": "water", "totalMl": 2040.4, "counterfactualMl": 3838.0, "savedMl": 1797.7, "costUsd": 0.2174, "counterfactualCostUsd": 0.4756, "weeklyBudgetMl": 250000, "todayMl": 2040.4, "budgetPeriod": "day"}}
+{"t": 53, "event": {"type": "usage", "id": "d1w2", "inputTokens": 3409, "outputTokens": 1181, "cacheReadTokens": 1818, "cacheWriteTokens": 681, "tokensPerSec": 77.6}}
+{"t": 53, "event": {"type": "water", "totalMl": 2060.8, "counterfactualMl": 3930.0, "savedMl": 1869.2, "costUsd": 0.2176, "counterfactualCostUsd": 0.4867, "weeklyBudgetMl": 250000, "todayMl": 2060.8, "budgetPeriod": "day"}}
+{"t": 54, "event": {"type": "usage", "id": "d1w1", "inputTokens": 9904, "outputTokens": 3428, "cacheReadTokens": 5333, "cacheWriteTokens": 2285, "tokensPerSec": 138.5}}
+{"t": 54, "event": {"type": "water", "totalMl": 2098.2, "counterfactualMl": 4098.3, "savedMl": 2000.1, "costUsd": 0.218, "counterfactualCostUsd": 0.5071, "weeklyBudgetMl": 250000, "todayMl": 2098.2, "budgetPeriod": "day"}}
+{"t": 56, "event": {"type": "usage", "id": "d1", "inputTokens": 8800, "outputTokens": 1360, "cacheReadTokens": 4800, "cacheWriteTokens": 2000, "tokensPerSec": 32.1}}
+{"t": 56, "event": {"type": "water", "totalMl": 2140.0, "counterfactualMl": 4154.8, "savedMl": 2014.8, "costUsd": 0.2232, "counterfactualCostUsd": 0.5142, "weeklyBudgetMl": 250000, "todayMl": 2140.0, "budgetPeriod": "day"}}
+{"t": 56, "event": {"type": "usage", "id": "d1w2", "inputTokens": 4090, "outputTokens": 1418, "cacheReadTokens": 2181, "cacheWriteTokens": 818, "tokensPerSec": 77.6}}
+{"t": 56, "event": {"type": "water", "totalMl": 2160.5, "counterfactualMl": 4247.0, "savedMl": 2086.5, "costUsd": 0.2234, "counterfactualCostUsd": 0.5252, "weeklyBudgetMl": 250000, "todayMl": 2160.5, "budgetPeriod": "day"}}
+{"t": 57, "event": {"type": "usage", "id": "d1w1", "inputTokens": 11142, "outputTokens": 3857, "cacheReadTokens": 6000, "cacheWriteTokens": 2571, "tokensPerSec": 138.5}}
+{"t": 57, "event": {"type": "water", "totalMl": 2198.0, "counterfactualMl": 4415.7, "savedMl": 2217.7, "costUsd": 0.2238, "counterfactualCostUsd": 0.5456, "weeklyBudgetMl": 250000, "todayMl": 2198.0, "budgetPeriod": "day"}}
+{"t": 59, "event": {"type": "usage", "id": "d1", "inputTokens": 9428, "outputTokens": 1457, "cacheReadTokens": 5142, "cacheWriteTokens": 2142, "tokensPerSec": 32.1}}
+{"t": 59, "event": {"type": "water", "totalMl": 2239.6, "counterfactualMl": 4471.8, "savedMl": 2232.2, "costUsd": 0.2291, "counterfactualCostUsd": 0.5527, "weeklyBudgetMl": 250000, "todayMl": 2239.6, "budgetPeriod": "day"}}
+{"t": 59, "event": {"type": "usage", "id": "d1w2", "inputTokens": 4772, "outputTokens": 1654, "cacheReadTokens": 2545, "cacheWriteTokens": 954, "tokensPerSec": 77.6}}
+{"t": 59, "event": {"type": "water", "totalMl": 2260.0, "counterfactualMl": 4563.8, "savedMl": 2303.7, "costUsd": 0.2293, "counterfactualCostUsd": 0.5638, "weeklyBudgetMl": 250000, "todayMl": 2260.0, "budgetPeriod": "day"}}
+{"t": 60, "event": {"type": "usage", "id": "d1w1", "inputTokens": 12380, "outputTokens": 4285, "cacheReadTokens": 6666, "cacheWriteTokens": 2857, "tokensPerSec": 138.5}}
+{"t": 60, "event": {"type": "water", "totalMl": 2297.4, "counterfactualMl": 4732.2, "savedMl": 2434.7, "costUsd": 0.2296, "counterfactualCostUsd": 0.5841, "weeklyBudgetMl": 250000, "todayMl": 2297.4, "budgetPeriod": "day"}}
+{"t": 60, "event": {"type": "log", "id": "d1w2", "text": "Drafting README"}}
+{"t": 62, "event": {"type": "usage", "id": "d1", "inputTokens": 10057, "outputTokens": 1554, "cacheReadTokens": 5485, "cacheWriteTokens": 2285, "tokensPerSec": 32.1}}
+{"t": 62, "event": {"type": "water", "totalMl": 2339.1, "counterfactualMl": 4788.4, "savedMl": 2449.3, "costUsd": 0.2349, "counterfactualCostUsd": 0.5912, "weeklyBudgetMl": 250000, "todayMl": 2339.1, "budgetPeriod": "day"}}
+{"t": 62, "event": {"type": "usage", "id": "d1w2", "inputTokens": 5454, "outputTokens": 1890, "cacheReadTokens": 2909, "cacheWriteTokens": 1090, "tokensPerSec": 77.6}}
+{"t": 62, "event": {"type": "water", "totalMl": 2359.5, "counterfactualMl": 4880.4, "savedMl": 2520.8, "costUsd": 0.2351, "counterfactualCostUsd": 0.6023, "weeklyBudgetMl": 250000, "todayMl": 2359.5, "budgetPeriod": "day"}}
+{"t": 63, "event": {"type": "usage", "id": "d1w1", "inputTokens": 13619, "outputTokens": 4714, "cacheReadTokens": 7333, "cacheWriteTokens": 3142, "tokensPerSec": 138.5}}
+{"t": 63, "event": {"type": "water", "totalMl": 2397.0, "counterfactualMl": 5049.0, "savedMl": 2652.0, "costUsd": 0.2355, "counterfactualCostUsd": 0.6226, "weeklyBudgetMl": 250000, "todayMl": 2397.0, "budgetPeriod": "day"}}
+{"t": 65, "event": {"type": "usage", "id": "d1", "inputTokens": 10685, "outputTokens": 1651, "cacheReadTokens": 5828, "cacheWriteTokens": 2428, "tokensPerSec": 32.1}}
+{"t": 65, "event": {"type": "water", "totalMl": 2438.6, "counterfactualMl": 5105.2, "savedMl": 2666.6, "costUsd": 0.2407, "counterfactualCostUsd": 0.6297, "weeklyBudgetMl": 250000, "todayMl": 2438.6, "budgetPeriod": "day"}}
+{"t": 65, "event": {"type": "usage", "id": "d1w2", "inputTokens": 6136, "outputTokens": 2127, "cacheReadTokens": 3272, "cacheWriteTokens": 1227, "tokensPerSec": 77.6}}
+{"t": 65, "event": {"type": "water", "totalMl": 2459.1, "counterfactualMl": 5197.5, "savedMl": 2738.3, "costUsd": 0.2409, "counterfactualCostUsd": 0.6408, "weeklyBudgetMl": 250000, "todayMl": 2459.1, "budgetPeriod": "day"}}
+{"t": 66, "event": {"type": "usage", "id": "d1w1", "inputTokens": 14857, "outputTokens": 5142, "cacheReadTokens": 8000, "cacheWriteTokens": 3428, "tokensPerSec": 138.5}}
+{"t": 66, "event": {"type": "water", "totalMl": 2496.6, "counterfactualMl": 5365.9, "savedMl": 2869.3, "costUsd": 0.2413, "counterfactualCostUsd": 0.6612, "weeklyBudgetMl": 250000, "todayMl": 2496.6, "budgetPeriod": "day"}}
+{"t": 68, "event": {"type": "usage", "id": "d1", "inputTokens": 11314, "outputTokens": 1748, "cacheReadTokens": 6171, "cacheWriteTokens": 2571, "tokensPerSec": 32.1}}
+{"t": 68, "event": {"type": "water", "totalMl": 2538.2, "counterfactualMl": 5422.1, "savedMl": 2883.9, "costUsd": 0.2465, "counterfactualCostUsd": 0.6682, "weeklyBudgetMl": 250000, "todayMl": 2538.2, "budgetPeriod": "day"}}
+{"t": 68, "event": {"type": "usage", "id": "d1w2", "inputTokens": 6818, "outputTokens": 2363, "cacheReadTokens": 3636, "cacheWriteTokens": 1363, "tokensPerSec": 77.6}}
+{"t": 68, "event": {"type": "water", "totalMl": 2558.6, "counterfactualMl": 5514.1, "savedMl": 2955.4, "costUsd": 0.2467, "counterfactualCostUsd": 0.6793, "weeklyBudgetMl": 250000, "todayMl": 2558.6, "budgetPeriod": "day"}}
+{"t": 69, "event": {"type": "usage", "id": "d1w1", "inputTokens": 16095, "outputTokens": 5571, "cacheReadTokens": 8666, "cacheWriteTokens": 3714, "tokensPerSec": 138.5}}
+{"t": 69, "event": {"type": "water", "totalMl": 2596.1, "counterfactualMl": 5682.7, "savedMl": 3086.6, "costUsd": 0.2471, "counterfactualCostUsd": 0.6997, "weeklyBudgetMl": 250000, "todayMl": 2596.1, "budgetPeriod": "day"}}
+{"t": 71, "event": {"type": "usage", "id": "d1", "inputTokens": 11942, "outputTokens": 1845, "cacheReadTokens": 6514, "cacheWriteTokens": 2714, "tokensPerSec": 32.1}}
+{"t": 71, "event": {"type": "water", "totalMl": 2637.7, "counterfactualMl": 5738.9, "savedMl": 3101.2, "costUsd": 0.2524, "counterfactualCostUsd": 0.7067, "weeklyBudgetMl": 250000, "todayMl": 2637.7, "budgetPeriod": "day"}}
+{"t": 71, "event": {"type": "usage", "id": "d1w2", "inputTokens": 7500, "outputTokens": 2600, "cacheReadTokens": 4000, "cacheWriteTokens": 1500, "tokensPerSec": 77.6}}
+{"t": 71, "event": {"type": "water", "totalMl": 2658.2, "counterfactualMl": 5831.1, "savedMl": 3172.9, "costUsd": 0.2526, "counterfactualCostUsd": 0.7179, "weeklyBudgetMl": 250000, "todayMl": 2658.2, "budgetPeriod": "day"}}
+{"t": 72, "event": {"type": "usage", "id": "d1w1", "inputTokens": 17333, "outputTokens": 6000, "cacheReadTokens": 9333, "cacheWriteTokens": 4000, "tokensPerSec": 138.5}}
+{"t": 72, "event": {"type": "water", "totalMl": 2695.7, "counterfactualMl": 5999.8, "savedMl": 3304.1, "costUsd": 0.2529, "counterfactualCostUsd": 0.7382, "weeklyBudgetMl": 250000, "todayMl": 2695.7, "budgetPeriod": "day"}}
+{"t": 74, "event": {"type": "usage", "id": "d1", "inputTokens": 12571, "outputTokens": 1942, "cacheReadTokens": 6857, "cacheWriteTokens": 2857, "tokensPerSec": 32.1}}
+{"t": 74, "event": {"type": "water", "totalMl": 2737.4, "counterfactualMl": 6056.0, "savedMl": 3318.7, "costUsd": 0.2582, "counterfactualCostUsd": 0.7453, "weeklyBudgetMl": 250000, "todayMl": 2737.4, "budgetPeriod": "day"}}
+{"t": 74, "event": {"type": "usage", "id": "d1w2", "inputTokens": 8181, "outputTokens": 2836, "cacheReadTokens": 4363, "cacheWriteTokens": 1636, "tokensPerSec": 77.6}}
+{"t": 74, "event": {"type": "water", "totalMl": 2757.8, "counterfactualMl": 6148.0, "savedMl": 3390.2, "costUsd": 0.2584, "counterfactualCostUsd": 0.7564, "weeklyBudgetMl": 250000, "todayMl": 2757.8, "budgetPeriod": "day"}}
+{"t": 75, "event": {"type": "usage", "id": "d1w1", "inputTokens": 18571, "outputTokens": 6428, "cacheReadTokens": 10000, "cacheWriteTokens": 4285, "tokensPerSec": 138.5}}
+{"t": 75, "event": {"type": "water", "totalMl": 2795.2, "counterfactualMl": 6316.3, "savedMl": 3521.1, "costUsd": 0.2588, "counterfactualCostUsd": 0.7767, "weeklyBudgetMl": 250000, "todayMl": 2795.2, "budgetPeriod": "day"}}
+{"t": 77, "event": {"type": "usage", "id": "d1", "inputTokens": 13200, "outputTokens": 2040, "cacheReadTokens": 7200, "cacheWriteTokens": 3000, "tokensPerSec": 32.1}}
+{"t": 77, "event": {"type": "water", "totalMl": 2837.0, "counterfactualMl": 6372.8, "savedMl": 3535.8, "costUsd": 0.264, "counterfactualCostUsd": 0.7838, "weeklyBudgetMl": 250000, "todayMl": 2837.0, "budgetPeriod": "day"}}
+{"t": 77, "event": {"type": "usage", "id": "d1w2", "inputTokens": 8863, "outputTokens": 3072, "cacheReadTokens": 4727, "cacheWriteTokens": 1772, "tokensPerSec": 77.6}}
+{"t": 77, "event": {"type": "water", "totalMl": 2857.5, "counterfactualMl": 6464.8, "savedMl": 3607.3, "costUsd": 0.2642, "counterfactualCostUsd": 0.7949, "weeklyBudgetMl": 250000, "todayMl": 2857.5, "budgetPeriod": "day"}}
+{"t": 78, "event": {"type": "usage", "id": "d1w1", "inputTokens": 19809, "outputTokens": 6857, "cacheReadTokens": 10666, "cacheWriteTokens": 4571, "tokensPerSec": 138.5}}
+{"t": 78, "event": {"type": "water", "totalMl": 2895.0, "counterfactualMl": 6633.4, "savedMl": 3738.5, "costUsd": 0.2646, "counterfactualCostUsd": 0.8153, "weeklyBudgetMl": 250000, "todayMl": 2895.0, "budgetPeriod": "day"}}
+{"t": 80, "event": {"type": "usage", "id": "d1", "inputTokens": 13828, "outputTokens": 2137, "cacheReadTokens": 7542, "cacheWriteTokens": 3142, "tokensPerSec": 32.1}}
+{"t": 80, "event": {"type": "water", "totalMl": 2936.5, "counterfactualMl": 6689.6, "savedMl": 3753.0, "costUsd": 0.2698, "counterfactualCostUsd": 0.8223, "weeklyBudgetMl": 250000, "todayMl": 2936.5, "budgetPeriod": "day"}}
+{"t": 80, "event": {"type": "usage", "id": "d1w2", "inputTokens": 9545, "outputTokens": 3309, "cacheReadTokens": 5090, "cacheWriteTokens": 1909, "tokensPerSec": 77.6}}
+{"t": 80, "event": {"type": "water", "totalMl": 2957.0, "counterfactualMl": 6781.8, "savedMl": 3824.8, "costUsd": 0.2701, "counterfactualCostUsd": 0.8334, "weeklyBudgetMl": 250000, "todayMl": 2957.0, "budgetPeriod": "day"}}
+{"t": 81, "event": {"type": "usage", "id": "d1w1", "inputTokens": 21047, "outputTokens": 7285, "cacheReadTokens": 11333, "cacheWriteTokens": 4857, "tokensPerSec": 138.5}}
+{"t": 81, "event": {"type": "water", "totalMl": 2994.5, "counterfactualMl": 6950.2, "savedMl": 3955.8, "costUsd": 0.2704, "counterfactualCostUsd": 0.8538, "weeklyBudgetMl": 250000, "todayMl": 2994.5, "budgetPeriod": "day"}}
+{"t": 83, "event": {"type": "usage", "id": "d1", "inputTokens": 14457, "outputTokens": 2234, "cacheReadTokens": 7885, "cacheWriteTokens": 3285, "tokensPerSec": 32.1}}
+{"t": 83, "event": {"type": "water", "totalMl": 3036.1, "counterfactualMl": 7006.5, "savedMl": 3970.3, "costUsd": 0.2757, "counterfactualCostUsd": 0.8609, "weeklyBudgetMl": 250000, "todayMl": 3036.1, "budgetPeriod": "day"}}
+{"t": 83, "event": {"type": "usage", "id": "d1w2", "inputTokens": 10227, "outputTokens": 3545, "cacheReadTokens": 5454, "cacheWriteTokens": 2045, "tokensPerSec": 77.6}}
+{"t": 83, "event": {"type": "water", "totalMl": 3056.5, "counterfactualMl": 7098.4, "savedMl": 4041.9, "costUsd": 0.2759, "counterfactualCostUsd": 0.8719, "weeklyBudgetMl": 250000, "todayMl": 3056.5, "budgetPeriod": "day"}}
+{"t": 84, "event": {"type": "usage", "id": "d1w1", "inputTokens": 22285, "outputTokens": 7714, "cacheReadTokens": 12000, "cacheWriteTokens": 5142, "tokensPerSec": 138.5}}
+{"t": 84, "event": {"type": "water", "totalMl": 3094.0, "counterfactualMl": 7267.0, "savedMl": 4173.0, "costUsd": 0.2763, "counterfactualCostUsd": 0.8923, "weeklyBudgetMl": 250000, "todayMl": 3094.0, "budgetPeriod": "day"}}
+{"t": 86, "event": {"type": "usage", "id": "d1", "inputTokens": 15085, "outputTokens": 2331, "cacheReadTokens": 8228, "cacheWriteTokens": 3428, "tokensPerSec": 32.1}}
+{"t": 86, "event": {"type": "water", "totalMl": 3135.6, "counterfactualMl": 7323.2, "savedMl": 4187.6, "costUsd": 0.2815, "counterfactualCostUsd": 0.8994, "weeklyBudgetMl": 250000, "todayMl": 3135.6, "budgetPeriod": "day"}}
+{"t": 86, "event": {"type": "usage", "id": "d1w2", "inputTokens": 10909, "outputTokens": 3781, "cacheReadTokens": 5818, "cacheWriteTokens": 2181, "tokensPerSec": 77.6}}
+{"t": 86, "event": {"type": "water", "totalMl": 3156.1, "counterfactualMl": 7415.2, "savedMl": 4259.1, "costUsd": 0.2817, "counterfactualCostUsd": 0.9104, "weeklyBudgetMl": 250000, "todayMl": 3156.1, "budgetPeriod": "day"}}
+{"t": 87, "event": {"type": "usage", "id": "d1w1", "inputTokens": 23523, "outputTokens": 8142, "cacheReadTokens": 12666, "cacheWriteTokens": 5428, "tokensPerSec": 138.5}}
+{"t": 87, "event": {"type": "water", "totalMl": 3193.5, "counterfactualMl": 7583.6, "savedMl": 4390.1, "costUsd": 0.2821, "counterfactualCostUsd": 0.9308, "weeklyBudgetMl": 250000, "todayMl": 3193.5, "budgetPeriod": "day"}}
+{"t": 89, "event": {"type": "usage", "id": "d1", "inputTokens": 15714, "outputTokens": 2428, "cacheReadTokens": 8571, "cacheWriteTokens": 3571, "tokensPerSec": 32.1}}
+{"t": 89, "event": {"type": "water", "totalMl": 3235.1, "counterfactualMl": 7639.8, "savedMl": 4404.7, "costUsd": 0.2873, "counterfactualCostUsd": 0.9379, "weeklyBudgetMl": 250000, "todayMl": 3235.1, "budgetPeriod": "day"}}
+{"t": 89, "event": {"type": "usage", "id": "d1w2", "inputTokens": 11590, "outputTokens": 4018, "cacheReadTokens": 6181, "cacheWriteTokens": 2318, "tokensPerSec": 77.6}}
+{"t": 89, "event": {"type": "water", "totalMl": 3255.6, "counterfactualMl": 7732.0, "savedMl": 4476.4, "costUsd": 0.2875, "counterfactualCostUsd": 0.949, "weeklyBudgetMl": 250000, "todayMl": 3255.6, "budgetPeriod": "day"}}
+{"t": 90, "event": {"type": "usage", "id": "d1w1", "inputTokens": 24761, "outputTokens": 8571, "cacheReadTokens": 13333, "cacheWriteTokens": 5714, "tokensPerSec": 138.5}}
+{"t": 90, "event": {"type": "water", "totalMl": 3293.1, "counterfactualMl": 7900.7, "savedMl": 4607.6, "costUsd": 0.2879, "counterfactualCostUsd": 0.9693, "weeklyBudgetMl": 250000, "todayMl": 3293.1, "budgetPeriod": "day"}}
+{"t": 92, "event": {"type": "usage", "id": "d1", "inputTokens": 16342, "outputTokens": 2525, "cacheReadTokens": 8914, "cacheWriteTokens": 3714, "tokensPerSec": 32.1}}
+{"t": 92, "event": {"type": "water", "totalMl": 3334.7, "counterfactualMl": 7956.9, "savedMl": 4622.1, "costUsd": 0.2931, "counterfactualCostUsd": 0.9764, "weeklyBudgetMl": 250000, "todayMl": 3334.7, "budgetPeriod": "day"}}
+{"t": 92, "event": {"type": "usage", "id": "d1w2", "inputTokens": 12272, "outputTokens": 4254, "cacheReadTokens": 6545, "cacheWriteTokens": 2454, "tokensPerSec": 77.6}}
+{"t": 92, "event": {"type": "water", "totalMl": 3355.2, "counterfactualMl": 8048.8, "savedMl": 4693.6, "costUsd": 0.2934, "counterfactualCostUsd": 0.9875, "weeklyBudgetMl": 250000, "todayMl": 3355.2, "budgetPeriod": "day"}}
+{"t": 93, "event": {"type": "usage", "id": "d1w1", "inputTokens": 26000, "outputTokens": 9000, "cacheReadTokens": 14000, "cacheWriteTokens": 6000, "tokensPerSec": 138.5}}
+{"t": 93, "event": {"type": "water", "totalMl": 3392.7, "counterfactualMl": 8217.5, "savedMl": 4824.9, "costUsd": 0.2937, "counterfactualCostUsd": 1.0079, "weeklyBudgetMl": 250000, "todayMl": 3392.7, "budgetPeriod": "day"}}
+{"t": 95, "event": {"type": "usage", "id": "d1", "inputTokens": 16971, "outputTokens": 2622, "cacheReadTokens": 9257, "cacheWriteTokens": 3857, "tokensPerSec": 32.1}}
+{"t": 95, "event": {"type": "water", "totalMl": 3434.3, "counterfactualMl": 8273.8, "savedMl": 4839.4, "costUsd": 0.299, "counterfactualCostUsd": 1.0149, "weeklyBudgetMl": 250000, "todayMl": 3434.3, "budgetPeriod": "day"}}
+{"t": 95, "event": {"type": "node_status", "id": "d1w1", "status": "done"}}
+{"t": 95, "event": {"type": "usage", "id": "d1w2", "inputTokens": 12954, "outputTokens": 4490, "cacheReadTokens": 6909, "cacheWriteTokens": 2590, "tokensPerSec": 77.6}}
+{"t": 95, "event": {"type": "water", "totalMl": 3454.7, "counterfactualMl": 8365.7, "savedMl": 4911.0, "costUsd": 0.2992, "counterfactualCostUsd": 1.026, "weeklyBudgetMl": 250000, "todayMl": 3454.7, "budgetPeriod": "day"}}
+{"t": 98, "event": {"type": "usage", "id": "d1", "inputTokens": 17600, "outputTokens": 2720, "cacheReadTokens": 9600, "cacheWriteTokens": 4000, "tokensPerSec": 32.1}}
+{"t": 98, "event": {"type": "water", "totalMl": 3496.6, "counterfactualMl": 8422.2, "savedMl": 4925.6, "costUsd": 0.3044, "counterfactualCostUsd": 1.0331, "weeklyBudgetMl": 250000, "todayMl": 3496.6, "budgetPeriod": "day"}}
+{"t": 98, "event": {"type": "usage", "id": "d1w2", "inputTokens": 13636, "outputTokens": 4727, "cacheReadTokens": 7272, "cacheWriteTokens": 2727, "tokensPerSec": 77.6}}
+{"t": 98, "event": {"type": "water", "totalMl": 3517.1, "counterfactualMl": 8514.4, "savedMl": 4997.3, "costUsd": 0.3047, "counterfactualCostUsd": 1.0442, "weeklyBudgetMl": 250000, "todayMl": 3517.1, "budgetPeriod": "day"}}
+{"t": 100, "event": {"type": "log", "id": "d1", "text": "Both workers reported back; checking the result"}}
+{"t": 101, "event": {"type": "usage", "id": "d1", "inputTokens": 18228, "outputTokens": 2817, "cacheReadTokens": 9942, "cacheWriteTokens": 4142, "tokensPerSec": 32.1}}
+{"t": 101, "event": {"type": "water", "totalMl": 3558.7, "counterfactualMl": 8570.5, "savedMl": 5011.9, "costUsd": 0.3099, "counterfactualCostUsd": 1.0513, "weeklyBudgetMl": 250000, "todayMl": 3558.7, "budgetPeriod": "day"}}
+{"t": 101, "event": {"type": "usage", "id": "d1w2", "inputTokens": 14318, "outputTokens": 4963, "cacheReadTokens": 7636, "cacheWriteTokens": 2863, "tokensPerSec": 77.6}}
+{"t": 101, "event": {"type": "water", "totalMl": 3579.1, "counterfactualMl": 8662.5, "savedMl": 5083.4, "costUsd": 0.3101, "counterfactualCostUsd": 1.0623, "weeklyBudgetMl": 250000, "todayMl": 3579.1, "budgetPeriod": "day"}}
+{"t": 104, "event": {"type": "usage", "id": "d1", "inputTokens": 18857, "outputTokens": 2914, "cacheReadTokens": 10285, "cacheWriteTokens": 4285, "tokensPerSec": 32.1}}
+{"t": 104, "event": {"type": "water", "totalMl": 3620.7, "counterfactualMl": 8718.7, "savedMl": 5098.0, "costUsd": 0.3153, "counterfactualCostUsd": 1.0694, "weeklyBudgetMl": 250000, "todayMl": 3620.7, "budgetPeriod": "day"}}
+{"t": 104, "event": {"type": "usage", "id": "d1w2", "inputTokens": 15000, "outputTokens": 5200, "cacheReadTokens": 8000, "cacheWriteTokens": 3000, "tokensPerSec": 77.6}}
+{"t": 104, "event": {"type": "water", "totalMl": 3641.2, "counterfactualMl": 8811.0, "savedMl": 5169.7, "costUsd": 0.3155, "counterfactualCostUsd": 1.0805, "weeklyBudgetMl": 250000, "todayMl": 3641.2, "budgetPeriod": "day"}}
+{"t": 105, "event": {"type": "node_status", "id": "d1w2", "status": "done"}}
+{"t": 107, "event": {"type": "usage", "id": "d1", "inputTokens": 19485, "outputTokens": 3011, "cacheReadTokens": 10628, "cacheWriteTokens": 4428, "tokensPerSec": 32.1}}
+{"t": 107, "event": {"type": "water", "totalMl": 3682.9, "counterfactualMl": 8867.1, "savedMl": 5184.3, "costUsd": 0.3208, "counterfactualCostUsd": 1.0876, "weeklyBudgetMl": 250000, "todayMl": 3682.9, "budgetPeriod": "day"}}
+{"t": 110, "event": {"type": "usage", "id": "d1", "inputTokens": 20114, "outputTokens": 3108, "cacheReadTokens": 10971, "cacheWriteTokens": 4571, "tokensPerSec": 32.1}}
+{"t": 110, "event": {"type": "water", "totalMl": 3724.5, "counterfactualMl": 8923.4, "savedMl": 5198.9, "costUsd": 0.326, "counterfactualCostUsd": 1.0947, "weeklyBudgetMl": 250000, "todayMl": 3724.5, "budgetPeriod": "day"}}
+{"t": 113, "event": {"type": "usage", "id": "d1", "inputTokens": 20742, "outputTokens": 3205, "cacheReadTokens": 11314, "cacheWriteTokens": 4714, "tokensPerSec": 32.1}}
+{"t": 113, "event": {"type": "water", "totalMl": 3766.1, "counterfactualMl": 8979.6, "savedMl": 5213.4, "costUsd": 0.3312, "counterfactualCostUsd": 1.1017, "weeklyBudgetMl": 250000, "todayMl": 3766.1, "budgetPeriod": "day"}}
+{"t": 116, "event": {"type": "usage", "id": "d1", "inputTokens": 21371, "outputTokens": 3302, "cacheReadTokens": 11657, "cacheWriteTokens": 4857, "tokensPerSec": 32.1}}
+{"t": 116, "event": {"type": "water", "totalMl": 3807.8, "counterfactualMl": 9035.8, "savedMl": 5228.0, "costUsd": 0.3365, "counterfactualCostUsd": 1.1088, "weeklyBudgetMl": 250000, "todayMl": 3807.8, "budgetPeriod": "day"}}
+{"t": 119, "event": {"type": "usage", "id": "d1", "inputTokens": 22000, "outputTokens": 3400, "cacheReadTokens": 12000, "cacheWriteTokens": 5000, "tokensPerSec": 32.1}}
+{"t": 119, "event": {"type": "water", "totalMl": 3849.6, "counterfactualMl": 9092.2, "savedMl": 5242.6, "costUsd": 0.3417, "counterfactualCostUsd": 1.1159, "weeklyBudgetMl": 250000, "todayMl": 3849.6, "budgetPeriod": "day"}}
+{"t": 120, "event": {"type": "node_status", "id": "d1", "status": "done"}}
+{"t": 125, "event": {"type": "log", "id": "delegator", "text": "Done: project scaffold ready"}}
+{"t": 150, "event": {"type": "run_done", "runId": "demo", "durationMs": 150000}}
