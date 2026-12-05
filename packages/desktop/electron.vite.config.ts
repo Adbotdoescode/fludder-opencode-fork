@@ -1,5 +1,7 @@
 import { defineConfig } from "electron-vite"
 import type { Plugin } from "vite"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
 import { pickerPlugin } from "./script/picker"
 import { nodePtyPackage } from "./script/utils"
 
@@ -45,6 +47,9 @@ export default defineConfig(({ command }) => {
       define: {
         // Local renderer/server mode still uses the dev application identity and updater policy.
         "import.meta.env.OPENCODE_CHANNEL": JSON.stringify(channel === "local" ? "dev" : channel),
+        "import.meta.env.DELEGATION_STATION_REPO": JSON.stringify(
+          process.env.DELEGATION_STATION_REPO ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."),
+        ),
       },
       build: {
         minify: command === "build",

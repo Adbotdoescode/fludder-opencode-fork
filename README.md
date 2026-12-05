@@ -10,6 +10,14 @@ A big model plans and small models type. Each agent is a cloud over Iroquois Rid
 7. NERD MODE (right edge) shows tokens, cost, water and the saving versus one big agent, with sources. All constants are in `engine/config.py`.
 8. Visual lab: http://localhost:3000/fx-lab. Logs are in `logs/`.
 
+### Run
+
+- `./station.sh`: web app at http://localhost:3000, with opencode (:4096) and the engine (:8787) started alongside it.
+- `./station.sh desktop`: Electron dev app. It starts opencode :4096 and the engine :8787 itself.
+- `./station.sh app`: builds an unsigned arm64 `.app` and installs it to `~/Applications/Delegation Station.app`. The app starts its own servers.
+
+Desktop logs land in `logs/desktop-*.log`. The composer "+" opens the harness switcher. The FOLDER chip picks the project folder that workers write into.
+
 <p align="center">
   <a href="https://opencode.ai">
     <picture>

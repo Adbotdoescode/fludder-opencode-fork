@@ -1,6 +1,10 @@
 import asyncio
 import json
+import os
+import shutil
+import subprocess
 from collections.abc import AsyncIterator
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
@@ -8,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
+from engine import config
 from engine.runs import RUNS, Run, create_run, replay
 from engine.water import constants_payload
 
@@ -17,11 +22,18 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 # Strong references to background run tasks so they are not garbage collected.
 TASKS: set[asyncio.Task] = set()
 
+# Working directory and start time per live run, used by the run files endpoint.
+RUN_DIRS: dict[str, tuple[str, float]] = {}
+
+SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", ".next", "dist", "target", ".turbo", ".cache"}
+MAX_FILES = 200
+
 
 class CreateRunBody(BaseModel):
     prompt: str
     projectPath: str = ""
     mode: Literal["live", "replay"] = "replay"
+    harness: str = "claude-code"
 
 
 @app.post("/runs")
@@ -30,6 +42,8 @@ async def post_run(body: CreateRunBody) -> dict:
     if body.mode == "live":
         from engine.orchestrator import run_live
 
+        directory = str(Path(body.projectPath).expanduser().resolve()) if body.projectPath.strip() else str(config.SANDBOX_DIR / run.id)
+        RUN_DIRS[run.id] = (directory, run.started)
         coro = run_live(run, body.projectPath)
     else:
         coro = replay(run)
@@ -54,6 +68,52 @@ async def run_events(run_id: str) -> StreamingResponse:
     if run_id not in RUNS:
         raise HTTPException(status_code=404, detail="run not found")
     return sse(RUNS[run_id])
+
+
+@app.get("/runs/{run_id}/files")
+async def run_files(run_id: str) -> dict:
+    if run_id not in RUN_DIRS:
+        raise HTTPException(status_code=404, detail="run not found")
+    directory, started = RUN_DIRS[run_id]
+    files = await asyncio.to_thread(scan, directory, started)
+    return {"projectPath": directory, "files": files}
+
+
+@app.get("/harness/claude")
+async def harness_claude() -> dict:
+    disconnected = {"connected": False, "account": None, "authMethod": None}
+    try:
+        exe = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
+        if not os.path.exists(exe):
+            return disconnected
+        proc = await asyncio.to_thread(subprocess.run, [exe, "auth", "status"], capture_output=True, text=True, timeout=8)
+        if proc.returncode != 0:
+            return disconnected
+        data = json.loads(proc.stdout)
+        return {"connected": bool(data.get("loggedIn")), "account": data.get("email"), "authMethod": data.get("authMethod")}
+    except Exception:
+        return disconnected
+
+
+def scan(directory: str, started: float) -> list[dict]:
+    found: list[dict] = []
+    if not os.path.isdir(directory):
+        return found
+    for root, dirnames, filenames in os.walk(directory):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        for name in filenames:
+            abs_path = os.path.join(root, name)
+            try:
+                mtime = os.stat(abs_path).st_mtime
+            except OSError:
+                continue
+            if mtime >= started - 1.0:
+                found.append({"path": Path(abs_path).relative_to(directory).as_posix(), "absPath": abs_path, "mtime": mtime})
+                if len(found) >= MAX_FILES:
+                    break
+        if len(found) >= MAX_FILES:
+            break
+    return sorted(found, key=lambda f: f["mtime"], reverse=True)
 
 
 @app.get("/water/constants")

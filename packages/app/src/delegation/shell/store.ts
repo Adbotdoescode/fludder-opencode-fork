@@ -28,6 +28,10 @@ export type DelegationState = {
   constants: WaterConstants
   phase: RunPhase
   error: string | null
+  projectPath: string
+  harness: string
+  files: { path: string; absPath: string; mtime: number }[]
+  filesRoot: string
 }
 
 export const DEFAULT_CONSTANTS: WaterConstants = {
@@ -74,11 +78,21 @@ function initial(): DelegationState {
     constants: DEFAULT_CONSTANTS,
     phase: "idle",
     error: null,
+    projectPath: "",
+    harness: "claude-code",
+    files: [],
+    filesRoot: "",
   }
 }
 
 const [state, setState] = createStore<DelegationState>(initial())
 let source: EventSource | undefined
+let currentMode: RunMode = "replay"
+let pendingOptions: { harness: string; projectPath: string } = { harness: "claude-code", projectPath: "" }
+
+export function setRunOptions(o: { harness: string; projectPath: string }) {
+  pendingOptions = o
+}
 
 // The engine serves camelCase keys (baseMlPerOutputToken, prices, ...); the frozen contract uses UPPER_CASE.
 // Accept either so Nerd Mode shows the engine's live constants.
@@ -129,13 +143,16 @@ export function resetRun() {
   setState({ ...initial(), constants: unwrap(state).constants })
 }
 
-export function startRun(prompt: string, mode: RunMode): Promise<void> {
+export function startRun(prompt: string, mode: RunMode, opts: { harness?: string; projectPath?: string } = {}): Promise<void> {
   resetRun()
-  setState({ phase: "connecting", run: { runId: "", prompt, startedAt: Date.now(), done: false } })
+  const harness = opts.harness ?? pendingOptions.harness
+  const projectPath = opts.projectPath ?? pendingOptions.projectPath
+  currentMode = mode
+  setState({ phase: "connecting", projectPath, harness, run: { runId: "", prompt, startedAt: Date.now(), done: false } })
   return fetch(`${ENGINE_URL}/runs`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ prompt, projectPath: "", mode }),
+    body: JSON.stringify({ prompt, projectPath, mode, harness }),
   })
     .then((r) => {
       if (!r.ok) throw new Error(`POST /runs failed with ${r.status}`)
@@ -247,8 +264,22 @@ function apply(e: TreeEvent) {
           s.phase = "done"
         }),
       )
+      if (currentMode === "live" && e.runId) void loadFiles(e.runId)
       return
   }
+}
+
+export function loadFiles(runId: string) {
+  return fetch(`${ENGINE_URL}/runs/${runId}/files`)
+    .then((r) => (r.ok ? (r.json() as Promise<{ projectPath: string; files: DelegationState["files"] }>) : null))
+    .then((json) => {
+      if (json) setState({ files: json.files, filesRoot: json.projectPath })
+    })
+    .catch(() => undefined)
+}
+
+export function folderName(p: string) {
+  return p.split(/[\\/]/).filter(Boolean).pop() ?? p
 }
 
 export function modelFamily(model: string): "haiku" | "opus" | "fable" | "other" {
