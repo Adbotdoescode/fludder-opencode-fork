@@ -1,7 +1,7 @@
 import "./delegation.css"
 import { createSignal, Show } from "solid-js"
 import { A } from "@solidjs/router"
-import { DelegationScene } from "./scene-fallback"
+import { DelegationScene } from "../scene/DelegationScene"
 import { Composer } from "./Composer"
 import { ChatDrawer } from "./ChatDrawer"
 import { NerdMode } from "./NerdMode"

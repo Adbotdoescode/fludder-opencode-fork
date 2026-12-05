@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js"
-import { LiquidMetalFrame } from "./frame-fallback"
+import { LiquidMetalFrame } from "../fx"
 
 const DEFAULT_PROMPT =
   "Build a carpool-matching web app for Iroquois Ridge High School: Rust backend, React front end, Python data pipeline."

@@ -28,6 +28,7 @@ const AutomationsScreen = lazy(() =>
   import("@/automations/route").then((module) => ({ default: module.AutomationsScreen })),
 )
 
+const FxLab = lazy(() => import("@/delegation/fx/FxLab").then((module) => ({ default: module.FxLab })))
 const DelegationStation = lazy(() =>
   import("@/delegation/shell/DelegationStation").then((module) => ({ default: module.DelegationStation })),
 )
@@ -68,6 +69,7 @@ export function AppRoutes() {
   return (
     <>
       <Route path="/" component={DelegationStation} />
+      <Route path="/fx-lab" component={FxLab} />
       <Route component={AppLayout}>
       <Route path="/home" component={Home} />
       <Route path="/automations" component={AutomationsScreen} />

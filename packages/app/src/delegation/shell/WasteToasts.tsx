@@ -18,7 +18,7 @@ function wasteToast(ml: number): { icon: string; text: string; tone: "waste" } {
   if (ml === 400000) return { icon: "🌊", text: `Weekly water budget gone: ${formatMl(ml)}`, tone: "waste" }
   return {
     icon: "🚿",
-    text: `Equivalent to a ${Math.round(ml / SHOWER_ML_PER_MINUTE)}-minute shower (${formatMl(ml)})`,
+    text: `Equivalent to ${[8, 11, 18].includes(Math.round(ml / SHOWER_ML_PER_MINUTE)) ? "an" : "a"} ${Math.round(ml / SHOWER_ML_PER_MINUTE)}-minute shower (${formatMl(ml)})`,
     tone: "waste",
   }
 }
