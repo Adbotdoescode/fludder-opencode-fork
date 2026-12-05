@@ -43,6 +43,7 @@
     "@tailwindcss/vite": "4.3.3",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
+    "@types/three": "0.170.0",
     "@typescript/native": "catalog:",
     "diff": "catalog:",
     "ghostty-web": "github:anomalyco/ghostty-web#e91e38a9ceb13c566ddfa15185a9393849f712a9",
@@ -61,9 +62,9 @@
     "@dnd-kit/solid": "0.5.0",
     "@kobalte/core": "catalog:",
     "@opencode/client": "workspace:*",
-    "@opencode/schema": "workspace:*",
     "@opencode/gui-plugins": "workspace:*",
     "@opencode/plugin": "workspace:*",
+    "@opencode/schema": "workspace:*",
     "@opencode/session-ui": "workspace:*",
     "@opencode/ui": "workspace:*",
     "@opencode/util": "workspace:*",
@@ -84,6 +85,7 @@
     "effect": "catalog:",
     "fuzzysort": "catalog:",
     "qr-scanner": "1.4.2",
-    "solid-js": "catalog:"
+    "solid-js": "catalog:",
+    "three": "0.170.0"
   }
 }
