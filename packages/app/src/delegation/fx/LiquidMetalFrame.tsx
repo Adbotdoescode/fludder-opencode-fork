@@ -106,7 +106,7 @@ const css = `
 .dsfx-lm-dockrow { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .dsfx-lm-tray {
   position: relative; display: flex; align-items: center; gap: 4px; min-width: 0;
-  height: 48px; box-sizing: border-box; padding: 2px 14px 0 10px; border-radius: 0 22px 0 0;
+  height: 48px; box-sizing: border-box; padding: 2px 14px 0 10px; border-radius: 0 18px 0 0;
   background: linear-gradient(180deg, #dde2ea 0%, #d2d8e2 100%);
   box-shadow: inset 0 3px 5px rgba(60,75,100,.2), inset -2px 0 3px rgba(60,75,100,.08);
 }
@@ -122,12 +122,20 @@ const css = `
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
+/* Fillets: concave quarter-circles where the tray's bead runs back into the frame rim. Radii match the tray corner and
+   every colour stop is spread over ~1px so the curve anti-aliases instead of stair-stepping. */
 .dsfx-lm-fillet {
-  position: absolute; width: 14px; height: 14px; pointer-events: none;
-  background: radial-gradient(circle at 100% 0, transparent 12.4px, rgba(255,255,255,.95) 12.6px, #9aa5b5 13.6px, #d2d8e2 14.2px);
+  --r: 18px;
+  position: absolute; width: var(--r); height: var(--r); pointer-events: none;
+  background: radial-gradient(circle at 100% 0,
+    transparent calc(var(--r) - 2.4px),
+    rgba(255,255,255,.55) calc(var(--r) - 1.8px),
+    #8e98a7 calc(var(--r) - 1px),
+    #8e98a7 calc(var(--r) - 0.4px),
+    var(--fill) calc(var(--r) + 0.5px));
 }
-.dsfx-lm-fillet--foot { left: 100%; bottom: 0; }
-.dsfx-lm-fillet--head { left: 0; bottom: 100%; background: radial-gradient(circle at 100% 0, transparent 12.4px, rgba(255,255,255,.95) 12.6px, #9aa5b5 13.6px, #dde2ea 14.2px); }
+.dsfx-lm-fillet--foot { --fill: #d2d8e2; left: 100%; bottom: 0; }
+.dsfx-lm-fillet--head { --fill: #dde2ea; left: 0; bottom: 100%; }
 .dsfx-lm-action { flex: none; padding: 0 12px 9px 0; }
 `
 
