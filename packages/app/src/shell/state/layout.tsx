@@ -110,7 +110,8 @@ export const currentRoute = (pathname: string, search: string): LayoutRoute => {
     }
   }
 
-  throw new Error("Unrecognised route!")
+  // Delegation Station owns "/", "/home", "/fx-lab"; treat anything else as home instead of crashing.
+  return { type: "home" }
 }
 
 export const useCurrentRoute = () => {

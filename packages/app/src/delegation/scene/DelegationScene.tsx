@@ -453,7 +453,7 @@ export function DelegationScene() {
   })
 
   return (
-    <div ref={container} style={{ position: "fixed", inset: "0", overflow: "hidden", "z-index": 0 }}>
+    <div ref={container} style={{ position: "fixed", inset: "0", overflow: "hidden", "z-index": 0, transform: "translateZ(0)", "will-change": "transform", isolation: "isolate" }}>
       <Show when={card() && state.nodes[card()!.id] ? card() : null}>
         {(c) => (
           <HoverCard
