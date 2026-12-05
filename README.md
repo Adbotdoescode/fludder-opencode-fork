@@ -8,9 +8,9 @@ Fludder's framework. A planner model scans your project and sizes the job (trivi
 A big model plans and small models type. Each agent is a cloud over Iroquois Ridge High School, and the clouds rain and flood the school as tokens burn.
 1. Requirements: macOS, Bun, Python 3.11+, and a logged-in Claude Code (`claude auth login`). No API key is needed, because live runs use opencode's native `claude-agent` provider.
 2. Web: `./station.sh` starts opencode serve (:4096), the Python engine (:8787) and the app (:3000), then opens your browser.
-3. Mac app: `./station.sh desktop` starts the same stack inside the Electron desktop app.
-4. Demo: leave DEMO REPLAY on and press Delegate. It replays `engine/fixtures/demo-run.jsonl` (~3 min, no tokens used).
-5. Live: turn DEMO REPLAY off and type a project rundown. Opus plans, Haiku workers code in `engine/sandbox/<runId>`.
+3. Mac app: `./station.sh app` builds and installs Fludder.app; `./station.sh desktop` runs it in dev.
+4. Demo: press Demo mode (top right). It replays a premade run (~3 min, no tokens used).
+5. Live: type what you want built and press Start run. You see a water/cost estimate first; files go to the folder you pick (or `engine/sandbox/<runId>`).
 6. Click the sky to toggle top and street view, move the mouse through a cloud to part it, and hover a cloud for its card.
 7. NERD MODE (right edge) shows tokens, cost, water and the saving versus one big agent, with sources. All constants are in `engine/config.py`.
 8. Visual lab: http://localhost:3000/fx-lab. Logs are in `logs/`.
