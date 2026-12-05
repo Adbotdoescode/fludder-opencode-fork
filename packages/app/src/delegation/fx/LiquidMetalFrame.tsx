@@ -112,6 +112,8 @@ const css = `
 }
 .dsfx-lm-tray::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px 1.5px 0 0; pointer-events: none;
+  /* stop the bead where each fillet takes over, so wall and curve read as one continuous line */
+  clip-path: inset(0 0 18px 18px);
   background:
     conic-gradient(from calc(var(--lm-a) * 1deg) at 0% 100%,
       #6f7885 0deg, #f9fbff 22deg, #aab4c2 48deg, #39414d 80deg, #cfd6e0 104deg,
@@ -134,8 +136,8 @@ const css = `
     #8e98a7 calc(var(--r) - 0.4px),
     var(--fill) calc(var(--r) + 0.5px));
 }
-.dsfx-lm-fillet--foot { --fill: #d2d8e2; left: 100%; bottom: 0; }
-.dsfx-lm-fillet--head { --fill: #dde2ea; left: 0; bottom: 100%; }
+.dsfx-lm-fillet--foot { --fill: #d2d8e2; left: calc(100% - 1.5px); bottom: 0; }
+.dsfx-lm-fillet--head { --fill: #dde2ea; left: 0; bottom: calc(100% - 1.5px); }
 .dsfx-lm-action { flex: none; padding: 0 12px 9px 0; }
 `
 
