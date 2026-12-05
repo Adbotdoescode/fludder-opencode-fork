@@ -53,8 +53,14 @@ const TUNE: Record<string, [number, number]> = {
   concrete: [0.9, 0],
 }
 
+/** The square every city fills, hero at the centre. The flood plane and the camera are set up for this box. */
+export function cityBounds() {
+  return new Box3(new Vector3(-FLOOD_HALF, -0.2, -FLOOD_HALF), new Vector3(FLOOD_HALF, 30 * CITY_SCALE, FLOOD_HALF))
+}
+
 export function buildGlbCity(): City & { ready: Promise<void> } {
   const object3D = new Group()
+  let disposed = false
   // recentre so the school sits at the world origin, under the delegator cloud
   object3D.scale.setScalar(CITY_SCALE)
   object3D.position.set(-SCHOOL_X * CITY_SCALE, 0, -SCHOOL_Z * CITY_SCALE)
@@ -95,22 +101,30 @@ export function buildGlbCity(): City & { ready: Promise<void> } {
     gltf.scene.traverse((node) => {
       node.matrixAutoUpdate = false
     })
+
+    // the location was switched while the model was still loading: nobody will dispose it later
+    if (disposed) release()
   })
+
+  function release() {
+    object3D.traverse((node) => {
+      const mesh = node as Mesh
+
+      if (!mesh.isMesh) return
+      mesh.geometry.dispose()
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
+      materials.forEach((material) => material.dispose())
+    })
+  }
 
   return {
     object3D,
-    bounds: new Box3(new Vector3(-FLOOD_HALF, -0.2, -FLOOD_HALF), new Vector3(FLOOD_HALF, 30 * CITY_SCALE, FLOOD_HALF)),
+    bounds: cityBounds(),
     schoolCenter: new Vector3(0, 0, 0),
     ready,
     dispose() {
-      object3D.traverse((node) => {
-        const mesh = node as Mesh
-
-        if (!mesh.isMesh) return
-        mesh.geometry.dispose()
-        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
-        materials.forEach((material) => material.dispose())
-      })
+      disposed = true
+      release()
     },
   }
 }

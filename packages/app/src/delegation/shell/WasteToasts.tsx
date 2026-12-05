@@ -76,6 +76,10 @@ export function WasteToasts() {
 
     if (top === undefined) return
     passed = top
+
+    // water a run used before the app was showing it (a finished run opened from Home, or the replayed start
+    // of one still going) is old news: remember the mark as passed, but only announce what is used while watching
+    if (THRESHOLDS[top] <= state.seenFromMl) return
     pending = THRESHOLDS[top]
     flush()
   })
@@ -85,6 +89,9 @@ export function WasteToasts() {
     const water = state.water
 
     if (!run?.done || !water || water.savedMl <= 0) return
+
+    // a run that used nothing while it was on screen was already finished when it was opened
+    if (state.seenFromMl > 0 && water.totalMl <= state.seenFromMl) return
 
     if (savedRunID === run.runId) return
     savedRunID = run.runId

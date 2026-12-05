@@ -56,6 +56,8 @@ export type DelegationState = {
   projectId: string | null
   /** the engine's shipped water constants, for "Reset to defaults" and for showing what was changed */
   constantDefaults: WaterConstantsPatch | null
+  /** water the run had already used when it was opened from Home; toasts only speak about what came after. 0 for runs started here. */
+  seenFromMl: number
 }
 
 export const DEFAULT_CONSTANTS: WaterConstants = {
@@ -110,6 +112,7 @@ function initial(): DelegationState {
     estimate: null,
     projectId: null,
     constantDefaults: null,
+    seenFromMl: 0,
   }
 }
 
@@ -296,6 +299,7 @@ export function openRun(run: RunSummary): void {
     projectId: run.projectId,
     stopped: run.status === "stopped",
     run: { runId: run.id, prompt: run.prompt, startedAt: run.startedAt, done: false },
+    seenFromMl: run.totalMl,
   })
   subscribe(`${ENGINE_URL}/runs/${run.id}/events`, () => void loadSnapshot(run))
 }

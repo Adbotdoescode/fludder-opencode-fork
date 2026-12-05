@@ -3,6 +3,7 @@ import { createStore } from "solid-js/store"
 import { ChromeButton, ChromeInput, ChromeModal, ChromeSegmented, ChromeToggle, createFlash } from "../fx/chrome"
 import type { WaterConstants } from "../contracts"
 import { HARNESSES } from "./HarnessSwitcher"
+import { LocationSection } from "./LocationSection"
 import { prefs, setPref } from "./prefs"
 import { resetConstants, saveConstants, useDelegation } from "./store"
 import { closeSettings, ui } from "./ui"
@@ -78,7 +79,7 @@ export function SettingsModal() {
       open={ui.settings}
       onClose={closeSettings}
       title="Settings"
-      subtitle="How runs start and how water is counted"
+      subtitle="Your map, how runs start and how water is counted"
       width={560}
       footer={
         <>
@@ -93,6 +94,8 @@ export function SettingsModal() {
       }
     >
       <div class="cr-stack">
+        <LocationSection />
+
         <section class="cr-stack">
           <div class="cr-caption">Before a run</div>
           <div class="cr-card">

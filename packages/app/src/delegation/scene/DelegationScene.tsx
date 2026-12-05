@@ -1,4 +1,4 @@
-import { createEffect, createSignal, onCleanup, onMount, Show } from "solid-js"
+import { createEffect, createSignal, on, onCleanup, onMount, Show } from "solid-js"
 import { unwrap } from "solid-js/store"
 import {
   ACESFilmicToneMapping,
@@ -19,9 +19,11 @@ import {
 } from "three"
 import type { Role } from "../contracts"
 import type { StormCloudHandle } from "../fx/cloud"
+import { locations, locationScene } from "../shell/locations"
 import { prefs } from "../shell/prefs"
 import { createCloud, createFloodWater } from "./fx-source"
-import { buildGlbCity, CITY_SCALE } from "./glb-city"
+import { buildGlbCity, cityBounds, CITY_SCALE } from "./glb-city"
+import { buildOsmCity } from "./osm-city"
 import { PMREMGenerator } from "three"
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js"
 import { createRain } from "./rain"
@@ -173,9 +175,10 @@ export function DelegationScene() {
     scene.environmentIntensity = 0.45
     pmrem.dispose()
 
-    const city = buildGlbCity()
-    scene.add(city.object3D)
-    const flood = createFloodWater({ bounds: city.bounds })
+    // The city under the clouds is swapped in place when the location changes (see showCity below). Every city
+    // puts its hero at the origin inside the same bounds, so the flood plane and the camera never have to move.
+    let city: ReturnType<typeof buildGlbCity> | undefined
+    const flood = createFloodWater({ bounds: cityBounds() })
     scene.add(flood.object3D)
     flood.setLevel(0)
 
@@ -202,6 +205,7 @@ export function DelegationScene() {
       working: 0,
       storm: 0,
       strikes: 0,
+      location: "",
     }
     const debug = window as unknown as { __ffScene?: typeof stats }
     debug.__ffScene = stats
@@ -870,12 +874,41 @@ export function DelegationScene() {
       void state.water
       poke()
     })
-    // the model loads async; re-render the one-shot shadow map once it lands
-    city.ready.then(() => {
-      renderer.shadowMap.needsUpdate = true
-      governorFrom = performance.now() + 4000
+    function showCity(next: ReturnType<typeof buildGlbCity>, name: string) {
+      if (city) {
+        scene.remove(city.object3D)
+        city.dispose()
+      }
+
+      city = next
+      stats.location = name
+      scene.add(next.object3D)
+      // new materials compile on their first frame; do not let that stall count against the quality tier
+      governorFrom = Infinity
+      // the campus model loads async and a built city is ready at once; either way the one-shot shadow map
+      // is rendered again once the geometry is in
+      void next.ready.then(() => {
+        if (city !== next) return
+        renderer.shadowMap.needsUpdate = true
+        governorFrom = performance.now() + 4000
+        poke()
+      })
       poke()
-    })
+    }
+
+    // Iroquois Ridge unless a built location is active. While a remembered location is still being fetched the
+    // current city stays (at start: none), so the example does not flash up first.
+    createEffect(
+      on(
+        () => (locations.loading ? undefined : (locationScene() ?? "example")),
+        (wanted) => {
+          if (wanted === undefined) return
+
+          if (wanted === "example") return showCity(buildGlbCity(), "iroquois-ridge")
+          showCity(buildOsmCity(wanted), wanted.id)
+        },
+      ),
+    )
 
     canvas.addEventListener("pointerdown", onPointerDown)
     canvas.addEventListener("pointermove", onPointerMove)
@@ -908,7 +941,7 @@ export function DelegationScene() {
       shadows.dispose()
       lightning.dispose()
       sky.dispose()
-      city.dispose()
+      city?.dispose()
       rig.dispose()
       post.dispose()
       renderer.dispose()

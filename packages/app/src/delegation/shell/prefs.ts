@@ -9,12 +9,14 @@ export type Prefs = {
   defaultDemo: boolean
   /** storm mode starts when more than this many agents work at once */
   stormThreshold: number
+  /** the first-run "Put your own place under the clouds" hint was dismissed or its build finished */
+  locationHintSeen: boolean
 }
 
 const KEY = "ff.prefs.v2"
 
 function read(): Prefs {
-  const fallback: Prefs = { askBeforeRun: true, defaultHarness: localStorage.getItem("ds.harness") ?? "claude-code", defaultDemo: false, stormThreshold: 6 }
+  const fallback: Prefs = { askBeforeRun: true, defaultHarness: localStorage.getItem("ds.harness") ?? "claude-code", defaultDemo: false, stormThreshold: 6, locationHintSeen: false }
   const raw = localStorage.getItem(KEY)
 
   if (!raw) return fallback

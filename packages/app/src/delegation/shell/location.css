@@ -1,0 +1,78 @@
+/* "Any location" layout only: colours, type and surfaces come from the chrome kit. */
+
+.loc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-s2);
+  padding: 6px 0;
+}
+
+.loc-list .loc-row + .loc-row {
+  border-top: 1px solid rgba(20, 30, 45, 0.08);
+}
+
+.loc-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.loc-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-s2);
+  flex-shrink: 0;
+}
+
+.loc-build {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-s2);
+}
+
+.loc-build > .cr-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.loc-build > .cr-btn {
+  flex-shrink: 0;
+}
+
+.loc-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-s2);
+}
+
+.loc-progress-text {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-s2);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.loc-progress-text > .cr-truncate {
+  flex: 1 1 auto;
+}
+
+.loc-progress > .cr-btn {
+  flex-shrink: 0;
+}
+
+.loc-hint {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 20;
+  width: 340px;
+  max-width: calc(100vw - 36px);
+  padding: var(--cr-s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cr-s2);
+}
