@@ -28,6 +28,10 @@ const AutomationsScreen = lazy(() =>
   import("@/automations/route").then((module) => ({ default: module.AutomationsScreen })),
 )
 
+const DelegationStation = lazy(() =>
+  import("@/delegation/shell/DelegationStation").then((module) => ({ default: module.DelegationStation })),
+)
+
 const ConnectServerScreen = lazy(() =>
   import("@/servers/connect/screen").then((module) => ({ default: module.ConnectServerScreen })),
 )
@@ -59,9 +63,13 @@ export function preloadRoute(url: string) {
 }
 
 export function AppRoutes() {
+  // Delegation Station is the landing screen. It needs no opencode server, so it sits outside AppLayout;
+  // opencode's own Home moved to /home and stays reachable from the station's header link.
   return (
-    <Route component={AppLayout}>
-      <Route path="/" component={Home} />
+    <>
+      <Route path="/" component={DelegationStation} />
+      <Route component={AppLayout}>
+      <Route path="/home" component={Home} />
       <Route path="/automations" component={AutomationsScreen} />
       <Route path="/settings" component={SettingsScreen} />
       <Route
@@ -84,7 +92,8 @@ export function AppRoutes() {
       />
       <Route path="/new-session" component={DraftRoute} />
       {Lab && <Route path="/components" component={Lab} />}
-    </Route>
+      </Route>
+    </>
   )
 }
 

@@ -1,0 +1,159 @@
+.nerd-tab {
+  top: 50vh;
+}
+
+.nerd-tab--open {
+  background: #e5412d;
+  color: #fff;
+}
+
+.nerd-panel {
+  position: fixed;
+  right: 44px;
+  top: 9vh;
+  height: 82vh;
+  width: min(430px, 88vw);
+  z-index: 40;
+  overflow-y: auto;
+  background: #f3f3f1;
+  color: #1a1c1f;
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  transform: translateX(calc(100% + 60px));
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nerd-panel--open {
+  transform: translateX(0);
+}
+
+.nerd-title {
+  font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin: 0;
+}
+
+.nerd-caption,
+.nerd-k,
+.nerd-v,
+table {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.nerd-caption,
+.nerd-k {
+  color: #6f7378;
+}
+
+.nerd-v {
+  color: #1a1c1f;
+  text-align: right;
+}
+
+.nerd-card {
+  background: #e6e6e3;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.nerd-card-h {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #6f7378;
+  margin-bottom: 8px;
+}
+
+.nerd-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px dotted #c4c5c1;
+}
+
+.nerd-row:last-child {
+  border-bottom: none;
+}
+
+.nerd-bar {
+  height: 4px;
+  background: #cfd0cc;
+  border-radius: 2px;
+  margin-top: 6px;
+}
+
+.nerd-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  color: #6f7378;
+  font-weight: 400;
+  text-align: left;
+}
+
+td {
+  padding: 4px 0;
+}
+
+.nerd-morse {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nerd-dot,
+.nerd-bar-mark,
+.nerd-gap {
+  background: #1a1c1f;
+}
+
+.nerd-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.nerd-bar-mark {
+  width: 18px;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.nerd-gap {
+  width: 6px;
+  height: 6px;
+  background: transparent;
+}
+
+.nerd-link {
+  color: #1a1c1f;
+  text-decoration: underline;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10px;
+}
+
+.nerd-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #1a1c1f;
+}

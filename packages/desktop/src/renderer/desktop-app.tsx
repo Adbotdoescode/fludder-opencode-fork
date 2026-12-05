@@ -45,7 +45,6 @@ import {
   type StartupEvent,
 } from "./startup/machine"
 import { LoadingSplash } from "./startup/splash"
-import { getLastActiveUrl } from "./window/route-storage"
 import { DesktopMemoryRouter } from "./window/router"
 
 const offline = { url: "http://127.0.0.1:0" }
@@ -56,7 +55,8 @@ export function DesktopApp(props: { api: ElectronAPI; version: string }) {
   const bootstrap = props.api.getWindowBootstrap()
   const settingsWindow = bootstrap.kind === "settings"
   const windowState = { id: props.api.getWindowID(), version: props.version, settingsWindow }
-  const initialUrl = settingsWindow ? (bootstrap.initialUrl ?? "/settings") : getLastActiveUrl(windowState.id)
+  // Delegation Station: main windows always open on the station screen instead of the last active route.
+  const initialUrl = settingsWindow ? (bootstrap.initialUrl ?? "/settings") : "/"
   const url = new URL(initialUrl, "http://localhost")
   const platform = createDesktopPlatform(props.api, windowState)
 
