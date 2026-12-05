@@ -17,7 +17,9 @@ import {
 } from "three"
 import type { CloudHandle, Role } from "../contracts"
 import { createCloud, createFloodWater } from "./fx-source"
-import { buildCity } from "./city"
+import { buildGlbCity } from "./glb-city"
+import { PMREMGenerator } from "three"
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js"
 import { createRain } from "./rain"
 import { createWisps } from "./wisps"
 import { createBranches } from "./branches"
@@ -127,9 +129,16 @@ export function DelegationScene() {
     sun.shadow.bias = -0.0003
     sun.shadow.normalBias = 0.35
     scene.add(hemi, sun, sun.target)
+    // soft studio reflections so glass, metal and car paint read as real materials (one-off, cheap)
+    const pmrem = new PMREMGenerator(renderer)
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+    scene.environmentIntensity = 0.45
+    pmrem.dispose()
 
-    const city = buildCity()
+    const city = buildGlbCity()
     scene.add(city.object3D)
+    // the model loads async; re-render the one-shot shadow map once it lands
+    city.ready.then(() => (renderer.shadowMap.needsUpdate = true))
     const flood = createFloodWater({ bounds: city.bounds })
     scene.add(flood.object3D)
     flood.setLevel(0)
@@ -373,8 +382,8 @@ export function DelegationScene() {
       rain.update(dt, Math.max(0, shownLevel), onHit)
 
       const ratio = state.water ? state.water.totalMl / Math.max(1, state.water.weeklyBudgetMl) : 0
-      const level = Math.min(ratio, 1.5) * 7 * 1.3
-      const k = 1 - Math.exp(-dt * 1.5)
+      const level = Math.min(ratio, 1.5) * 7 * 1.15
+      const k = 1 - Math.exp(-dt * 1.1)
       shownLevel += (level - shownLevel) * k
       gloom += (Math.min(1, ratio) - gloom) * k
       flood.setLevel(shownLevel)
