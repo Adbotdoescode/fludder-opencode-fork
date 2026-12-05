@@ -1,4 +1,4 @@
-/* Agentic Fractalling sections of the Fludder site: #delegation, #framework, #why, #sizing, the FAQ and the download
+/* Agentic Fractaling sections of the Fludder site: #delegation, #framework, #why, #sizing, the FAQ and the download
    button states. Loaded after css/site.css. The chrome kit (.cr, .cr-panel, .cr-card, .cr-well, .cr-chip) and its
    --cr-* tokens come from css/chrome.css; the .calc calculator styles come from css/site.css. */
 
@@ -1142,7 +1142,7 @@
   }
 }
 
-/* ---------- #delegation: the Agentic Fractalling example and the measured results ---------- */
+/* ---------- #delegation: the Agentic Fractaling example and the measured results ---------- */
 
 .fx-example {
   margin: 0 0 56px;

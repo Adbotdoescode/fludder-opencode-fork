@@ -1,4 +1,4 @@
-/* Fludder Agentic Fractalling diagram. Plain script, loaded with defer, no dependencies.
+/* Fludder Agentic Fractaling diagram. Plain script, loaded with defer, no dependencies.
    Sections in order: presets, state, SVG helpers, drawing, visibility, size and step wiring, bootstrap. */
 (function () {
   "use strict";
