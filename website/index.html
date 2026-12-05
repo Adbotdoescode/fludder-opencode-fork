@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Fludder · Agentic Fractaling: big model plans, small models type</title>
-    <meta name="description" content="Fludder is a macOS app built on Agentic Fractaling. Opus plans your project and right-sizes a team, Haiku agents write the code with only the context they need, and you see the water and cost before anything runs.">
+    <meta name="description" content="Fludder is a macOS app built on Agentic Fractaling. A big planner model plans your project and right-sizes a team, small worker models write the code with only the context they need, and you see the water and cost before anything runs.">
     <meta name="theme-color" content="#eef3ee" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#161b21" media="(prefers-color-scheme: dark)">
 
@@ -14,7 +14,7 @@
     <meta property="og:image" content="assets/hero-run.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Fludder · Agentic Fractaling: big model plans, small models type">
-    <meta name="twitter:description" content="An architect and a crew: Opus plans, Haiku builds, and you don't pay architect rates for laying bricks.">
+    <meta name="twitter:description" content="An architect and a crew: a big model plans, small models build, and you don't pay architect rates for laying bricks.">
     <meta name="twitter:image" content="assets/hero-run.jpg">
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%232b7bd8' d='M8 1.5c2.6 3.1 4.2 5.5 4.2 7.6a4.2 4.2 0 0 1-8.4 0C3.8 7 5.4 4.6 8 1.5z'/%3E%3C/svg%3E">
@@ -54,7 +54,7 @@
         <div class="wrap hero-inner">
           <h1 class="hero-title">Fludder</h1>
           <p class="hero-tag">Big model plans. Small models type. <span class="hero-tag-em">Less water, same code.</span></p>
-          <p class="hero-lede">Fludder is a macOS app built around Agentic Fractaling. Opus reads your project, decides how big the job really is and plans it. Then a right-sized crew of small Haiku agents writes the code, each with one task and only the context it needs. You get the same project for a fraction of the tokens, money and water. A 3D school floods as your day's water use climbs, so you can watch the difference.</p>
+          <p class="hero-lede">Fludder is a macOS app built around Agentic Fractaling. A big planner model reads your project, decides how big the job really is and plans it. Then a right-sized crew of small worker models writes the code, each with one task and only the context it needs. You get the same project for a fraction of the tokens, money and water. A 3D map floods as your day's water use climbs, so you can watch the difference.</p>
           <div class="hero-actions">
             <a class="cr cr-btn cr-btn--primary btn-lg dl-btn is-disabled" data-download aria-disabled="true" role="link"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.8v7.4M4.6 7 8 10.4 11.4 7M3 13.2h10"/></svg><span data-download-label>Download for macOS — coming soon</span></a>
             <a class="cr cr-btn btn-lg" href="https://github.com/Adbotdoescode/fludder#readme" target="_blank" rel="noopener">Build from source</a>
@@ -71,14 +71,14 @@
             <span class="frame-tick" data-corner="bl" aria-hidden="true"></span>
             <span class="frame-tick" data-corner="br" aria-hidden="true"></span>
             <div class="cr cr--lift frame-rim">
-              <img class="frame-img" src="assets/hero-run.jpg" width="1440" height="900" alt="A live Fludder run: a 3D model of Iroquois Ridge High School with agent clouds hovering over the buildings, some of them raining, and pond-blue water rising across the campus." fetchpriority="high">
+              <img class="frame-img" src="assets/hero-run.jpg" width="1440" height="900" alt="A live Fludder run: a 3D map of a real place, our example Iroquois Ridge High School, with agent clouds hovering over the buildings, some of them raining, and pond-blue water rising across the campus." fetchpriority="high">
             </div>
           </div>
-          <figcaption class="cr-caption">A fractaled run, live. The Delegator (Opus) sits in the middle, its domain leads and Haiku workers form a sky of clouds around it, and every cloud rains as it spends tokens.</figcaption>
+          <figcaption class="cr-caption">A fractaled run, live. The Delegator sits in the middle, its domain leads and worker models form a sky of clouds around it, and every cloud rains as it spends tokens.</figcaption>
         </figure>
 
         <ul class="wrap stats">
-          <li class="cr cr-panel stat reveal"><span class="stat-num">40×</span><span class="stat-label">cheaper per output token: Haiku $0.50 vs Opus $20 per million</span></li>
+          <li class="cr cr-panel stat reveal"><span class="stat-num">40×</span><span class="stat-label">cheaper per output token. Example: Claude Haiku $0.50 vs Opus $20 per million</span></li>
           <li class="cr cr-panel stat reveal"><span class="stat-num">59–70%</span><span class="stat-label">less water than one big model on our measured live runs</span></li>
           <li class="cr cr-panel stat reveal"><span class="stat-num">1 → 17</span><span class="stat-label">agents: one worker for a one-line fix, up to 4 leads and 12 workers for a full project</span></li>
         </ul>
@@ -91,11 +91,13 @@
             <p class="eyebrow">The idea behind Fludder</p>
             <h2 class="section-title">What is Agentic Fractaling?</h2>
             <p class="section-lede">Agentic Fractaling is how Fludder splits a project: one planner breaks the job into domains, each domain into tasks, and the same pattern repeats at every level — only as deep as the job needs. Most AI coding tools give one big model the whole job. It plans, reads every file, writes every line and carries the entire conversation the whole way. Agentic Fractaling splits that work by kind. The big, expensive model does the small amount of thinking that really needs it. Small, cheap models do the large amount of typing that doesn't.</p>
+            <p class="section-lede"><strong>Example models: Claude.</strong> Our example setup runs on Claude: Opus 5.5 plans and leads, Haiku 5.5 writes the code, Fable 5.2 handles escalations. Connect another harness and the same tree works with its models.</p>
           </header>
 
                     <div class="fx-example reveal" id="fx-example">
             <h3 class="examples-title">Example: one prompt, fractaled</h3>
             <p class="examples-lede">One request, split the way the Delegator plans it. Each box shows its model, its effort level and what it does.</p>
+            <p class="cr-caption">Example models: Claude</p>
             <div class="fx-layout">
               <figure class="cr cr-panel fx-tree">
                 <div class="fx-prompt">
@@ -203,17 +205,17 @@
             <article class="cr cr-panel analogy-card reveal">
               <span class="analogy-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.5h11M4 13.5V6.8L8 3.5l4 3.3v6.7M6.6 13.5v-3.2h2.8v3.2"/></svg></span>
               <h3 class="analogy-title">The architect</h3>
-              <p>An architect walks the site, works out what the building needs and draws the plans. Their time is expensive, but there isn't much of it. In Fludder this is <strong>Opus</strong>: the Delegator and its domain leads. They read the project, size the job and write exact instructions. They never write the code.</p>
+              <p>An architect walks the site, works out what the building needs and draws the plans. Their time is expensive, but there isn't much of it. In Fludder this is the planner: the Delegator and its domain leads. In our Claude example, that is <strong>Opus</strong>. They read the project, size the job and write exact instructions. They never write the code.</p>
             </article>
             <article class="cr cr-panel analogy-card reveal">
               <span class="analogy-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="9" width="5" height="4" rx=".6"/><rect x="8.5" y="9" width="5" height="4" rx=".6"/><rect x="5.5" y="4.5" width="5" height="4" rx=".6"/></svg></span>
               <h3 class="analogy-title">The crew</h3>
-              <p>Specialists lay the bricks, run the wiring and plumb the pipes. Each one gets a clear job and the drawings for their part only. In Fludder these are <strong>Haiku workers</strong>. Each gets one task, the exact files it may touch and nothing else, and they work side by side.</p>
+              <p>Specialists lay the bricks, run the wiring and plumb the pipes. Each one gets a clear job and the drawings for their part only. In Fludder these are the worker models, <strong>Haiku</strong> in our Claude example. Each gets one task, the exact files it may touch and nothing else, and they work side by side.</p>
             </article>
             <article class="cr cr-panel analogy-card reveal">
               <span class="analogy-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2c2.3 2.7 3.7 4.7 3.7 6.7a3.7 3.7 0 0 1-7.4 0c0-2 1.4-4 3.7-6.7z"/></svg></span>
               <h3 class="analogy-title">The bill</h3>
-              <p>You don't pay architect rates for laying bricks. Opus costs $20 per million output tokens and Haiku costs $0.50, so every line the crew types instead of the architect is about 40 times cheaper. It also uses less water, because a small model needs far less compute for each token.</p>
+              <p>You don't pay architect rates for laying bricks. On Claude (our example), Opus costs $20 per million output tokens and Haiku costs $0.50, so every line the crew types instead of the architect is about 40 times cheaper. It also uses less water, because a small model needs far less compute for each token.</p>
             </article>
           </div>
 
@@ -221,7 +223,7 @@
             <div class="compare-col">
               <p class="compare-kicker"><span class="cr-dot" data-tone="warn"></span>One big agent</p>
               <ul class="compare-list">
-                <li>Opus writes every token, plan and code alike, at the top price.</li>
+                <li>The big model writes every token, plan and code alike, at the top price.</li>
                 <li>One context window grows with the whole history: every file read, every edit, every tool result.</li>
                 <li>Works through the job one step at a time.</li>
                 <li>Uses the same heavyweight setup for a typo fix as for a new app.</li>
@@ -230,7 +232,7 @@
             <div class="compare-col compare-col--ff">
               <p class="compare-kicker"><span class="cr-dot" data-tone="ok"></span>Fludder with Agentic Fractaling</p>
               <ul class="compare-list">
-                <li>Opus writes a few hundred tokens of plan. Haiku writes the thousands of tokens of code.</li>
+                <li>The planner writes a few hundred tokens of plan. Worker models write the thousands of tokens of code.</li>
                 <li>Each worker starts fresh with a short brief: one task, its files, one line of project context.</li>
                 <li>Workers run in parallel, so the whole job finishes sooner.</li>
                 <li>The team is sized to the job. A typo gets one worker. A new app gets a full tree.</li>
@@ -261,7 +263,7 @@
                 <button type="button" class="cr cr-chip dg-size" role="radio" data-size="medium" aria-checked="false">Medium</button>
                 <button type="button" class="cr cr-chip dg-size" role="radio" data-size="large" aria-checked="true">Large</button>
               </div>
-              <figcaption class="dg-readout cr-caption" id="dg-readout" aria-live="polite">Large: 1 Delegator, 4 domain leads, 12 Haiku workers</figcaption>
+              <figcaption class="dg-readout cr-caption" id="dg-readout" aria-live="polite">Large: 1 Delegator, 4 domain leads, 12 workers</figcaption>
             </figure>
 
             <ol class="fw-steps">
@@ -274,7 +276,7 @@
               <li class="fw-step" data-step="2" tabindex="0">
                 <span class="fw-num">02</span>
                 <h3 class="fw-title">The Delegator sizes the job</h3>
-                <p>The Delegator is Opus, the big model. It gets the scan and your request, writes no code and uses no tools. It sends back one short JSON plan. First it classifies the job, then it plans only as much tree as that size allows:</p>
+                <p>The Delegator is the big planner model. It gets the scan and your request, writes no code and uses no tools. It sends back one short JSON plan. First it classifies the job, then it plans only as much tree as that size allows:</p>
                 <ul class="fw-sizes">
                   <li><strong>Trivial</strong>: a question or a few-line change. It answers the question itself, or hands the change to one Haiku worker. No tree.</li>
                   <li><strong>Small</strong>: one focused change. 1 domain lead, up to 2 workers.</li>
@@ -285,20 +287,20 @@
               </li>
               <li class="fw-step" data-step="3" tabindex="0">
                 <span class="fw-num">03</span>
-                <h3 class="fw-title">Domain leads write the briefs</h3>
-                <p>Each domain gets a lead: Opus again, at low effort for small jobs, medium for medium ones and high for large ones. A lead sees only its own slice of the plan and turns each planned task into a self-contained brief for a worker. The brief names the exact files to create or edit, what goes in each one and any interface it must match. Every task lists its files up front.</p>
+                <h3 class="fw-title">Leads write the briefs</h3>
+                <p>Each domain gets a lead: the planner model again, at low effort for small jobs, medium for medium ones and high for large ones. A lead sees only its own slice of the plan and turns each planned task into a self-contained brief for a worker. The brief names the exact files to create or edit, what goes in each one and any interface it must match. Every task lists its files up front.</p>
                 <p class="fw-why">Why: the expensive thinking happens once, in short structured replies, so the workers don't have to rediscover the plan.</p>
               </li>
               <li class="fw-step" data-step="4" tabindex="0">
                 <span class="fw-num">04</span>
-                <h3 class="fw-title">Haiku workers write the code</h3>
-                <p>Workers are Haiku at low effort, and they write nearly all of the code. Each one sees only its brief: one line of project context, its task, the files it may touch ("touch nothing else") and the instructions. It never sees the other domains or the history of the run. Workers run in parallel. If two of them need the same file, the engine locks it, so the second waits until the first has finished. Nobody overwrites anyone.</p>
+                <h3 class="fw-title">Worker models write the code</h3>
+                <p>Workers are small models (Haiku at low effort in our Claude example), and they write nearly all of the code. Each one sees only its brief: one line of project context, its task, the files it may touch ("touch nothing else") and the instructions. It never sees the other domains or the history of the run. Workers run in parallel. If two of them need the same file, the engine locks it, so the second waits until the first has finished. Nobody overwrites anyone.</p>
                 <p class="fw-why">Why: small contexts are cheap to re-read on every step, and parallel work finishes sooner.</p>
               </li>
               <li class="fw-step" data-step="5" tabindex="0">
                 <span class="fw-num">05</span>
                 <h3 class="fw-title">Escalate only for a real blocker</h3>
-                <p>If a domain lead hits something that truly blocks its slice, it says so in its plan. Only then does the engine bring in <strong>Fable</strong>, the most capable and most expensive model, once and for that blocker only. Fable's fix goes to the Delegator, which relays it to that domain's workers as a note. There are no retry loops and no agents arguing back and forth.</p>
+                <p>If a domain lead hits something that truly blocks its slice, it says so in its plan. Only then does the engine bring in the escalation model, <strong>Fable</strong> in our Claude example: the most capable and most expensive model, once and for that blocker only. Fable's fix goes to the Delegator, which relays it to that domain's workers as a note. There are no retry loops and no agents arguing back and forth.</p>
                 <p class="fw-why">Why: the top model is on call for hard problems instead of on the clock for easy ones.</p>
               </li>
               <li class="fw-step" data-step="6" tabindex="0">
@@ -340,7 +342,7 @@
             <li class="cr cr-panel reason reveal">
               <span class="reason-num">1</span>
               <h3 class="reason-title">Tokens split by job</h3>
-              <p>Planning is short: a few hundred to a few thousand output tokens from Opus. Code is long: tens of thousands of output tokens. Agentic Fractaling puts the long part on Haiku, which costs 1/40 as much per token and carries 0.3× the water weight in our model.</p>
+              <p>Planning is short: a few hundred to a few thousand output tokens from the planner. Code is long: tens of thousands of output tokens. Agentic Fractaling puts the long part on worker models. In our Claude example, Haiku 5.5 costs 1/40 as much per token as Opus 5.5 and carries 0.3× the water weight in our model.</p>
             </li>
             <li class="cr cr-panel reason reveal">
               <span class="reason-num">2</span>
@@ -362,6 +364,7 @@
           <div class="examples">
             <h3 class="examples-title reveal">Worked examples, real numbers</h3>
             <p class="examples-lede reveal">Every figure below comes from a recorded run. "One big model" re-prices every token of that run as if Opus at high effort had written it, plus 35% for context bloat, which is how the app itself computes its comparison.</p>
+            <p class="cr-caption">Example models: Claude</p>
                       <div class="cr cr-panel results reveal">
             <h4 class="results-title">Measured on our live runs</h4>
             <div class="results-wrap">
@@ -419,7 +422,7 @@
           <div class="cr cr-panel cr--lift calc dcalc reveal" id="calc">
             <div class="calc-head">
               <h3 class="cr-title">Try it: project size → water and cost</h3>
-              <span class="cr-caption">Same constants and prices as the app's engine</span>
+              <span class="cr-caption">Example models: Claude. Same constants and prices as the app's engine</span>
             </div>
             <label class="calc-slider" for="calc-size">
               <input id="calc-size" type="range" min="0" max="100" step="1" value="75" aria-label="Project size" aria-describedby="calc-tokens">
@@ -501,7 +504,7 @@
             <h2 class="section-title">Why Agentic Fractaling saves water</h2>
             <p>Data centres use water to cool the chips, and power stations use water to make the electricity that feeds them. So every token an AI writes has a water cost.</p>
             <p>Bigger models need more compute for every token they produce. Agentic Fractaling keeps the big model on the short part of the work and lets small models write most of the tokens. Smaller contexts mean fewer tokens re-read at every step.</p>
-            <p>How we count: we start from 0.12 mL per output token, rounded up from Mistral's figure. Input and cache writes count 0.02 mL per token and cached reads 0.002 mL. Then we multiply by 1.5 on purpose, which makes an Opus output token 0.18 mL. Haiku is weighted at 0.3× Opus and Fable at 2×. The flood on the 3D school fills at 250 L for the day.</p>
+            <p>How we count: we start from 0.12 mL per output token, rounded up from Mistral's figure. Input and cache writes count 0.02 mL per token and cached reads 0.002 mL. Then we multiply by 1.5 on purpose, which makes a top-model output token (Opus in our Claude example) 0.18 mL. Small worker models are weighted at 0.3× the top model (Haiku in our example) and the escalation model at 2× (Fable). The flood on the 3D map fills at 250 L for the day.</p>
             <ol class="sources">
               <li class="cr-card source">
                 <a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference" target="_blank" rel="noopener">Google: measuring the environmental impact of AI inference</a>
@@ -556,7 +559,7 @@
             <li class="cr cr-panel feature reveal">
               <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 8S4.2 3.8 8 3.8 14.2 8 14.2 8 11.8 12.2 8 12.2 1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.8"/></svg></span>
               <h3 class="feature-title">The tree as a sky of clouds</h3>
-              <p class="feature-text">Every agent is a cloud over a 3D Iroquois Ridge High School, built from OpenStreetMap data. Orbit, tilt or follow a cloud.</p>
+              <p class="feature-text">Every agent is a cloud over a 3D map of a real place — our example is Iroquois Ridge High School in Oakville, Ontario, built from OpenStreetMap data. Orbit, tilt or follow a cloud.</p>
             </li>
             <li class="cr cr-panel feature reveal">
               <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2c2.3 2.7 3.7 4.7 3.7 6.7a3.7 3.7 0 0 1-7.4 0c0-2 1.4-4 3.7-6.7z"/></svg></span>
@@ -573,6 +576,12 @@
               <h3 class="feature-title">Your Claude Code login</h3>
               <p class="feature-text">Live runs use your own Claude Code login, with no API key to configure. Demo mode needs no login at all.</p>
             </li>
+            <li class="cr cr-panel feature feature--wide reveal">
+              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.2s4.2-4.1 4.2-7.2a4.2 4.2 0 0 0-8.4 0c0 3.1 4.2 7.2 4.2 7.2z"/><circle cx="8" cy="7" r="1.6"/></svg></span>
+              <h3 class="feature-title">Any location</h3>
+              <span class="cr cr-chip"><span class="cr-dot" data-tone="warn"></span><span>Coming soon</span></span>
+              <p class="feature-text">Coming in the next update: type any place and Fludder uses your connected AI agent to build a new 3D background from OpenStreetMap data.</p>
+            </li>
           </ul>
         </div>
       </section>
@@ -587,11 +596,11 @@
           <div class="faq">
             <details class="cr cr-panel faq-item reveal" open>
               <summary>Is it really cheaper?</summary>
-              <p>Yes. Haiku's output tokens cost $0.50 per million and Opus's cost $20, and the code is where most output tokens go. On our measured live runs Fludder used 59–70% less water and 68–89% less cost than the same tokens priced as one Opus agent. One caveat: "one big model" is a model, not a second real run. It re-prices the run's own tokens as Opus and adds 35% for context bloat. Agentic Fractaling does add some overhead, since every agent loads its harness prompt, and that's exactly why Fludder right-sizes the tree.</p>
+              <p>Yes. In our Claude example, Haiku's output tokens cost $0.50 per million and Opus's cost $20, and the code is where most output tokens go. On our measured live runs Fludder used 59–70% less water and 68–89% less cost than the same tokens priced as one big-model agent (Opus, in our Claude example). One caveat: "one big model" is a model, not a second real run. It re-prices the run's own tokens as Opus and adds 35% for context bloat. Agentic Fractaling does add some overhead, since every agent loads its harness prompt, and that's exactly why Fludder right-sizes the tree.</p>
             </details>
             <details class="cr cr-panel faq-item reveal">
               <summary>Does quality drop with small models?</summary>
-              <p>The thinking still happens on Opus. The Delegator plans and the leads write exact briefs: which files, what goes in each one and which interfaces to match. A small model given a precise, focused task does well, and that's the kind of task every worker gets. Workers touch only their listed files, so a mistake stays contained. For the genuinely hard parts, leads can escalate to Fable, which is a stronger model than Opus.</p>
+              <p>The thinking still happens on the planner model (Opus in our Claude example). The Delegator plans and the leads write exact briefs: which files, what goes in each one and which interfaces to match. A small model given a precise, focused task does well, and that's the kind of task every worker gets. Workers touch only their listed files, so a mistake stays contained. For the genuinely hard parts, leads can escalate to the escalation model (Fable in our Claude example), which is stronger than the planner.</p>
             </details>
             <details class="cr cr-panel faq-item reveal">
               <summary>What if a worker gets stuck?</summary>
@@ -607,7 +616,11 @@
             </details>
             <details class="cr cr-panel faq-item reveal">
               <summary>Which models play which role?</summary>
-              <p>Delegator: Opus 5.5, which plans and writes no code. Domain leads: Opus 5.5, at low to high effort depending on job size. Workers: Haiku 5.5 at low effort, writing the code. Escalation: Fable 5.2, for blockers only.</p>
+              <p>The roles are generic: a planner model (the Delegator, plus the domain leads at low to high effort depending on job size) plans and writes no code, worker models write the code at low effort, and an escalation model handles blockers only. Example models: Claude. Opus 5.5 is the planner, Haiku 5.5 the worker and Fable 5.2 the escalation model. Connect another harness and its models take these roles.</p>
+            </details>
+            <details class="cr cr-panel faq-item reveal">
+              <summary>Can I use my own town?</summary>
+              <p><span class="cr cr-chip"><span class="cr-dot" data-tone="warn"></span><span>Coming soon</span></span> Any location (coming in the next update): type a place and Fludder uses your connected AI agent to build a new 3D background from OpenStreetMap data. Today the example is Iroquois Ridge High School in Oakville, Ontario.</p>
             </details>
           </div>
         </div>

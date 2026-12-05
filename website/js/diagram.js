@@ -17,15 +17,15 @@
   // The <title> and <desc> stay across renders; everything else is rebuilt.
   const head = [...svg.children];
 
-  // An empty lead list means no tree: one Haiku worker straight under the Delegator.
+  // An empty lead list means no tree: one worker straight under the Delegator.
   const PRESETS = {
-    trivial: { readout: "Trivial: 1 Delegator, 1 Haiku worker, no tree", leads: [] },
+    trivial: { readout: "Trivial: 1 Delegator, 1 worker, no tree", leads: [] },
     small: {
-      readout: "Small: 1 Delegator, 1 domain lead, 2 Haiku workers",
+      readout: "Small: 1 Delegator, 1 domain lead, 2 workers",
       leads: [{ title: "Project scaffold", file: "src/main.py", workers: 2 }],
     },
     medium: {
-      readout: "Medium: 1 Delegator, 3 domain leads, 6 Haiku workers",
+      readout: "Medium: 1 Delegator, 3 domain leads, 6 workers",
       leads: [
         { title: "API", file: "api/routes.py", workers: 2 },
         { title: "Web UI", file: "web/App.tsx", workers: 2 },
@@ -33,7 +33,7 @@
       ],
     },
     large: {
-      readout: "Large: 1 Delegator, 4 domain leads, 12 Haiku workers",
+      readout: "Large: 1 Delegator, 4 domain leads, 12 workers",
       leads: [
         { title: "Sensor ingest", file: "ingest/modbus.rs", workers: 3 },
         { title: "Forecast API", file: "api/forecast.py", workers: 3 },
@@ -86,7 +86,7 @@
     delegator.append(
       make("rect", { class: "dg-box", x: 230, y: 24, width: 180, height: 64, rx: 14 }),
       label("dg-label", 320, 50, "Delegator"),
-      label("dg-sub", 320, 70, "Opus · plans, no code"),
+      label("dg-sub", 320, 70, "Planner · no code"),
     );
     layers.edges.append(edge("M174 56 H230", "scan", 1, 1));
     layers.nodes.append(scan, delegator, meter(current));
@@ -112,7 +112,7 @@
     const worker = make("g", { class: "dg-node dg-node--worker", "data-tier": "worker", "data-from": 2, "data-focus": 4 });
     worker.append(
       make("circle", { class: "dg-box", cx: 320, cy: 250, r: 26 }),
-      label("dg-label", 320, 254, "Haiku"),
+      label("dg-label", 320, 254, "Worker"),
       label("dg-sub", 320, 296, "one worker, no tree"),
     );
     layers.edges.append(edge(d, "worker", 2, 4));
@@ -135,7 +135,7 @@
     group.append(
       make("rect", { class: "dg-box", x: cx - 64, y: 176, width: 128, height: 54, rx: 12 }),
       label("dg-label", cx, 199, lead.title),
-      label("dg-sub", cx, 217, "Opus lead"),
+      label("dg-sub", cx, 217, "Domain lead"),
     );
     layers.edges.append(edge(`M320 88 C320 132 ${cx} 132 ${cx} 176`, "lead", 2, 3));
     layers.nodes.append(group, tag(cx, 238, lead.file, 3, 3));
@@ -144,7 +144,7 @@
     return Array.from({ length: n }, (_, j) => {
       const wx = cx + (j - (n - 1) / 2) * 44;
       const worker = make("g", { class: "dg-node dg-node--worker", "data-tier": "worker", "data-from": 2, "data-focus": 4 });
-      worker.append(make("circle", { class: "dg-box", cx: wx, cy: 330, r: 17 }), label("dg-label dg-label--sm", wx, 333, "Haiku"));
+      worker.append(make("circle", { class: "dg-box", cx: wx, cy: 330, r: 17 }), label("dg-label dg-label--sm", wx, 333, "Worker"));
       const d = `M${cx} 258 C${cx} 290 ${wx} 282 ${wx} 313`;
       layers.edges.append(edge(d, "worker", 2, 4));
       layers.nodes.append(worker);
@@ -185,7 +185,7 @@
     });
     fable.append(
       make("rect", { class: "dg-box", x: 448, y: 440, width: 168, height: 52, rx: 12 }),
-      label("dg-label", 532, 462, "Fable"),
+      label("dg-label", 532, 462, "Escalation"),
       label("dg-sub", 532, 480, trivial ? "no leads, not needed" : "only for a blocker"),
     );
     layers.nodes.append(fable);

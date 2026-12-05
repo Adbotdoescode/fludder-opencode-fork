@@ -1283,3 +1283,6 @@ html.js .reveal.is-in {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'%3E%3Cpath d='M0 8Q15 0 30 8T60 8T90 8T120 8V16H0Z' fill='%233f7fa6' fill-opacity='.5'/%3E%3C/svg%3E");
   }
 }
+
+/* the 'coming soon' feature spans the whole last row instead of sitting alone */
+.features .feature--wide { grid-column: 1 / -1; }
