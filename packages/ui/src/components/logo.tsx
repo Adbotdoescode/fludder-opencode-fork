@@ -67,7 +67,7 @@ export const Logo = (props: { class?: string }) => {
         font-weight="600"
         letter-spacing="4.5"
       >
-        DELEGATION STATION
+        FLOOD FILL
       </text>
     </svg>
   )

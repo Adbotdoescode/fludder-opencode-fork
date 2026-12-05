@@ -32,13 +32,13 @@ export function DelegationStation() {
         <DelegationScene />
       </div>
       <header class="ds-brand">
-        <span class="ds-brand-mark">DELEGATION STATION</span>
+        <span class="ds-brand-mark">FLOOD FILL</span>
         <A class="ds-brand-link" href="/home">
           Sessions →
         </A>
       </header>
       <div class="ds-stage" classList={{ "ds-stage--docked": sent() }}>
-        <h1 class="ds-title">Delegation Station</h1>
+        <h1 class="ds-title">Flood Fill</h1>
         <p class="ds-subtitle">Big model plans. Small models type. Less water, same code.</p>
         <Composer onSubmit={onSubmit} />
       </div>

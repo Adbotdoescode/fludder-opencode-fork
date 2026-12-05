@@ -13,7 +13,7 @@ export function StationWordmark() {
         <path d="M26 47L23.5 54M42 47L39.5 54" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
         <path d="M34 47L31.5 54" stroke="#e5412d" stroke-width="3.2" stroke-linecap="round" />
       </svg>
-      <div class="station-wordmark-title">Delegation Station</div>
+      <div class="station-wordmark-title">Flood Fill</div>
       <div class="station-wordmark-caption">DISPATCH · DELEGATE · OBSERVE</div>
     </div>
   )

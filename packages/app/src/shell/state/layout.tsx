@@ -110,7 +110,7 @@ export const currentRoute = (pathname: string, search: string): LayoutRoute => {
     }
   }
 
-  // Delegation Station owns "/", "/home", "/fx-lab"; treat anything else as home instead of crashing.
+  // Flood Fill owns "/", "/home", "/fx-lab"; treat anything else as home instead of crashing.
   return { type: "home" }
 }
 

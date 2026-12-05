@@ -233,18 +233,18 @@ const normalizeScript = (script?: string) => (script === "Aran" ? "Arab" : scrip
 
 export const DESKTOP_NATIVE_ENGLISH = {
   "desktop.microphoneUsage":
-    "Delegation Station uses your microphone for voice calls and lets websites you allow in the browser pane use it.",
-  "desktop.cameraUsage": "Delegation Station lets websites you allow in the browser pane use your camera.",
+    "Flood Fill uses your microphone for voice calls and lets websites you allow in the browser pane use it.",
+  "desktop.cameraUsage": "Flood Fill lets websites you allow in the browser pane use your camera.",
   "desktop.documentsFolderUsage":
-    "Delegation Station uses files in your Documents folder for projects you open and commands you run there.",
-  "desktop.desktopFolderUsage": "Delegation Station uses files on your Desktop for projects you open and commands you run there.",
+    "Flood Fill uses files in your Documents folder for projects you open and commands you run there.",
+  "desktop.desktopFolderUsage": "Flood Fill uses files on your Desktop for projects you open and commands you run there.",
   "desktop.downloadsFolderUsage":
-    "Delegation Station uses files in your Downloads folder for projects you open and commands you run there.",
+    "Flood Fill uses files in your Downloads folder for projects you open and commands you run there.",
   "desktop.networkVolumesUsage":
-    "Delegation Station uses files on network volumes for projects you open and commands you run there.",
+    "Flood Fill uses files on network volumes for projects you open and commands you run there.",
   "desktop.removableVolumesUsage":
-    "Delegation Station uses files on removable volumes for projects you open and commands you run there.",
-  "desktop.menu.app": "Delegation Station",
+    "Flood Fill uses files on removable volumes for projects you open and commands you run there.",
+  "desktop.menu.app": "Flood Fill",
   "desktop.menu.file": "File",
   "desktop.menu.edit": "Edit",
   "desktop.menu.view": "View",
@@ -284,11 +284,11 @@ export const DESKTOP_NATIVE_ENGLISH = {
   "desktop.menu.nextProject": "Next Project",
   "desktop.menu.minimize": "Minimize",
   "desktop.menu.maximize": "Maximize",
-  "desktop.menu.documentation": "Delegation Station Documentation",
+  "desktop.menu.documentation": "Flood Fill Documentation",
   "desktop.menu.supportForum": "Support Forum",
   "desktop.menu.shareFeedback": "Share Feedback",
   "desktop.menu.reportBug": "Report a Bug",
-  "desktop.menu.ariaLabel": "Delegation Station menu",
+  "desktop.menu.ariaLabel": "Flood Fill menu",
 
   "desktop.cli.installed.title": "CLI Installed",
   "desktop.cli.installed.message": "CLI installed to {{path}}\n\nRestart your terminal to use the 'opencode' command.",
@@ -299,9 +299,9 @@ export const DESKTOP_NATIVE_ENGLISH = {
   "desktop.recovery.action.exportLogs": "Export Logs",
   "desktop.recovery.action.keepWaiting": "Keep Waiting",
   "desktop.recovery.action.quit": "Quit",
-  "desktop.recovery.loadFailed": "Delegation Station failed to load",
-  "desktop.recovery.terminated": "Delegation Station window terminated unexpectedly",
-  "desktop.recovery.unresponsive": "Delegation Station is not responding",
+  "desktop.recovery.loadFailed": "Flood Fill failed to load",
+  "desktop.recovery.terminated": "Flood Fill window terminated unexpectedly",
+  "desktop.recovery.unresponsive": "Flood Fill is not responding",
   "desktop.recovery.unresponsive.detail": "You can relaunch the app, open the logs, or keep waiting.",
   "desktop.recovery.loadFailed.detail": "Window: {{window}}\nURL: {{url}}\nError: {{code}} {{description}}",
   "desktop.recovery.terminated.detail": "Window: {{window}}\nReason: {{reason}}\nCode: {{code}}",
@@ -319,7 +319,7 @@ export const DESKTOP_NATIVE_ENGLISH = {
   "desktop.contextMenu.spellcheck": "Spellcheck",
   "desktop.contextMenu.spellcheckLanguages": "Spellcheck Languages",
 
-  "desktop.backgroundNotice.message": "Delegation Station keeps running in the background",
+  "desktop.backgroundNotice.message": "Flood Fill keeps running in the background",
   "desktop.backgroundNotice.detail":
     "Your sessions, terminals and MCP servers keep going after you quit. You can change this anytime in Settings > General.",
   "desktop.backgroundNotice.quit": "Quit",

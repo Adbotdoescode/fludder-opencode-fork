@@ -19,7 +19,7 @@ type NodeSpec = Pick<SceneNode, "id" | "parentId" | "role" | "model" | "effort" 
 const OPUS = "claude-opus-5-5"
 const HAIKU = "claude-haiku-5-5"
 const FABLE = "claude-fable-5-2"
-const DEFAULT_PROMPT = "Delegation Station dev run"
+const DEFAULT_PROMPT = "Flood Fill dev run"
 
 const RATE: Record<Role, number> = { delegator: 900, domain: 700, subdomain: 500, worker: 350, escalation: 1200 }
 // Workers are timed from when they start coding (see addNode), so their entry is unused.

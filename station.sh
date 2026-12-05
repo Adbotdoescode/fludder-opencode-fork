@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Delegation Station: start opencode serve + Python engine + app on this Mac.
+# Flood Fill: start opencode serve + Python engine + app on this Mac.
 #   ./station.sh          -> web app in your browser (starts opencode :4096, engine :8787, web :3000)
 #   ./station.sh desktop  -> Electron dev app (the app starts opencode :4096 and engine :8787 itself)
 #   ./station.sh app      -> builds an unsigned arm64 .app into ~/Applications (the app starts its servers)
@@ -21,11 +21,11 @@ if [ "${1:-}" = "app" ]; then
   src=$(ls -d packages/desktop/dist/mac-arm64/*.app 2>/dev/null | head -1)
   [ -n "$src" ] || { echo "No .app produced under packages/desktop/dist/mac-arm64"; exit 1; }
   mkdir -p "$HOME/Applications"
-  rm -rf "$HOME/Applications/Delegation Station.app"
-  cp -R "$src" "$HOME/Applications/Delegation Station.app"
-  xattr -cr "$HOME/Applications/Delegation Station.app" 2>/dev/null || true
-  echo "Installed: $HOME/Applications/Delegation Station.app"
-  [ -n "${NO_OPEN:-}" ] || open "$HOME/Applications/Delegation Station.app"
+  rm -rf "$HOME/Applications/Flood Fill.app"
+  cp -R "$src" "$HOME/Applications/Flood Fill.app"
+  xattr -cr "$HOME/Applications/Flood Fill.app" 2>/dev/null || true
+  echo "Installed: $HOME/Applications/Flood Fill.app"
+  [ -n "${NO_OPEN:-}" ] || open "$HOME/Applications/Flood Fill.app"
   exit 0
 fi
 
@@ -45,6 +45,6 @@ engine/.venv/bin/python -m engine > logs/engine.log 2>&1 & pids+=($!)
 bun run dev:web > logs/web.log 2>&1 & pids+=($!)
 until curl -s -o /dev/null http://localhost:3000 2>/dev/null || grep -qE 'Local:.*http' logs/web.log; do sleep 1; done
 url=$(grep -oE 'http://localhost:[0-9]+' logs/web.log | head -1)
-echo "Delegation Station running at ${url:-http://localhost:3000}  (Ctrl+C to stop)"
+echo "Flood Fill running at ${url:-http://localhost:3000}  (Ctrl+C to stop)"
 [ -n "${NO_OPEN:-}" ] || open "${url:-http://localhost:3000}"
 wait

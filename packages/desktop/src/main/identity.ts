@@ -3,10 +3,10 @@ import path from "node:path"
 export type Channel = "local" | "dev" | "beta" | "prod"
 
 const appNames: Record<Channel, string> = {
-  local: "Delegation Station",
-  dev: "Delegation Station",
-  beta: "Delegation Station Beta",
-  prod: "Delegation Station",
+  local: "Flood Fill",
+  dev: "Flood Fill",
+  beta: "Flood Fill Beta",
+  prod: "Flood Fill",
 }
 
 const appIDs: Record<Channel, string> = {
@@ -24,7 +24,7 @@ const LOCAL_APP_USER_MODEL_ID = "ai.opencode.desktop.local"
 
 export function resolveIdentity(channel: Channel, packaged: boolean) {
   return {
-    appName: packaged ? appNames[channel] : "Delegation Station",
+    appName: packaged ? appNames[channel] : "Flood Fill",
     appID: packaged ? appIDs[channel] : "ai.opencode.desktop.dev",
     appUserModelID: packaged ? appIDs[channel] : LOCAL_APP_USER_MODEL_ID,
   }

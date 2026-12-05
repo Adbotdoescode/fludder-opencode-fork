@@ -1,4 +1,4 @@
-## Delegation Station (HackTheRidge 2026)
+## Flood Fill (HackTheRidge 2026)
 
 A big model plans and small models type. Each agent is a cloud over Iroquois Ridge High School, and the clouds rain and flood the school as tokens burn.
 1. Requirements: macOS, Bun, Python 3.11+, and a logged-in Claude Code (`claude auth login`). No API key is needed, because live runs use opencode's native `claude-agent` provider.
@@ -14,7 +14,7 @@ A big model plans and small models type. Each agent is a cloud over Iroquois Rid
 
 - `./station.sh`: web app at http://localhost:3000, with opencode (:4096) and the engine (:8787) started alongside it.
 - `./station.sh desktop`: Electron dev app. It starts opencode :4096 and the engine :8787 itself.
-- `./station.sh app`: builds an unsigned arm64 `.app` and installs it to `~/Applications/Delegation Station.app`. The app starts its own servers.
+- `./station.sh app`: builds an unsigned arm64 `.app` and installs it to `~/Applications/Flood Fill.app`. The app starts its own servers.
 
 Desktop logs land in `logs/desktop-*.log`. The composer "+" opens the harness switcher. The FOLDER chip picks the project folder that workers write into.
 

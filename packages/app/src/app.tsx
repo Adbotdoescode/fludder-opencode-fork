@@ -75,7 +75,7 @@ export function AppBaseProviders(
 
   return (
     <MetaProvider>
-      <Title>Delegation Station</Title>
+      <Title>Flood Fill</Title>
       <Font />
       <ThemeProvider onThemeApplied={(mode, scheme) => props.onThemeApplied?.(mode, scheme)}>
         <LanguageProvider locale={props.locale} onNativeTranslations={props.onNativeTranslations}>
