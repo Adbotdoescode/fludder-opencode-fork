@@ -58,6 +58,10 @@
   left: 18px;
 }
 
+.ds-root--mac-app .ds-bar--left {
+  left: 84px;
+}
+
 .ds-bar--right {
   right: 18px;
 }

@@ -14,6 +14,9 @@ import { ViewHint } from "./ViewHint"
 import { cancelRun, resetRun, runActive, startRun, stopAll, useDelegation } from "./store"
 import { closeChat, closePanel, openSettings, showHome, toggleChat, togglePanel, ui } from "./ui"
 
+// In the macOS desktop app the window's traffic-light buttons sit in the top-left corner.
+const MAC_APP = /Electron/.test(navigator.userAgent) && /Mac/.test(navigator.platform)
+
 export function DelegationStation() {
   const state = useDelegation()
   // the composer steps aside as soon as a run exists, whether it was started here or opened from Home
@@ -55,7 +58,7 @@ export function DelegationStation() {
   }
 
   return (
-    <div class="ds-root">
+    <div class="ds-root" classList={{ "ds-root--mac-app": MAC_APP }}>
       <div class="ds-scene">
         <DelegationScene />
       </div>
