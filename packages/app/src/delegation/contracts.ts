@@ -42,6 +42,9 @@ export type TreeEvent =
       costUsd: number
       counterfactualCostUsd: number
       weeklyBudgetMl: number
+      /** water used today across all runs (the flood measures the daily budget); optional */
+      todayMl?: number
+      budgetPeriod?: "day"
     }
   | { type: "escalation"; fromId: string; toId: string; reason: string }
   | { type: "log"; id: string; text: string }

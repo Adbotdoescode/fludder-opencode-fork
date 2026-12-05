@@ -70,12 +70,17 @@ async def post_run(body: CreateRunBody) -> dict:
         RUN_DIRS[run.id] = (directory, run.started)
         coro = run_live(run, raw_path)
     else:
-        coro = replay(run)
+        coro = replay(run, demo_fixture_for(body.prompt))
     task = asyncio.create_task(coro)
     TASKS.add(task)
     task.add_done_callback(TASKS.discard)
     run.add_task(task)
     return {"runId": run.id}
+
+
+def demo_fixture_for(prompt: str):
+    """Demo mode is the premade showcase run (no tokens). Typed prompts run live; the demo never pretends to be one."""
+    return config.DEMO_FIXTURE
 
 
 # Must be declared before /runs/{run_id}/events so "demo" is not treated as a run id.

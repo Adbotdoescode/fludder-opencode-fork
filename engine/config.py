@@ -12,6 +12,7 @@ ENGINE_DIR = Path(__file__).resolve().parent
 FIXTURES_DIR = ENGINE_DIR / "fixtures"
 SANDBOX_DIR = ENGINE_DIR / "sandbox"
 DEMO_FIXTURE = FIXTURES_DIR / "demo-run.jsonl"
+SMALL_DEMO_FIXTURE = FIXTURES_DIR / "demo-small.jsonl"
 REPLAY_SPEEDUP = 3.0
 HEARTBEAT_SECONDS = 15.0
 
@@ -23,7 +24,11 @@ BASE_ML_PER_INPUT_TOKEN = 0.02
 BASE_ML_PER_CACHED_TOKEN = 0.002
 MODEL_WATER_WEIGHT = {"haiku": 0.3, "opus": 1.0, "fable": 2.0}
 EXAGGERATION = 1.5
-WEEKLY_BUDGET_ML = 400000
+# Flood scale: the city is fully flooded when TODAY's total (all runs) reaches this.
+# 250 L/day is our chosen 'heavy but sustainable' day of agent use under the deliberately high water model; tune in Settings.
+DAILY_BUDGET_ML = 250000
+# legacy name kept for the API/event field 'weeklyBudgetMl' (now holds the daily budget)
+WEEKLY_BUDGET_ML = DAILY_BUDGET_ML
 
 COUNTERFACTUAL_MODEL = "claude-opus-5-5"
 COUNTERFACTUAL_BLOAT = 1.35

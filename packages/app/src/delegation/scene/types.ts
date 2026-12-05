@@ -18,7 +18,8 @@ export type SceneNode = {
   waterMl: number
 }
 
-export type SceneWater = { totalMl: number; weeklyBudgetMl: number }
+export type SceneWater = { totalMl: number; weeklyBudgetMl: number; todayMl?: number }
+
 export type SceneEscalation = { fromId: string; toId: string; reason: string }
 
 export type SceneState = {

@@ -49,7 +49,7 @@ class Run:
         self.done = False
         self.stopped = False
         self.subscribers: set[asyncio.Queue] = set()
-        self.meter = WaterMeter()
+        self.meter = WaterMeter(today_ml() if mode == "live" else 0.0)
         self.record_path = config.FIXTURES_DIR / f"{run_id}.jsonl" if record else None
         self.tasks: set[asyncio.Task] = set()      # every asyncio task belonging to this run
         self.sessions: dict[str, str] = {}         # node id -> opencode session id
@@ -275,6 +275,12 @@ async def send_message(run: Run, text: str, target_id: str | None) -> str:
     # A prompt steers a busy session and resumes an idle (finished) one, so the agent always answers.
     await run.client.prompt(sid, "Message from the user (project owner), answer briefly in plain text: " + text)
     return target
+
+
+def today_ml() -> float:
+    """Water used by live runs that started today (local time); the daily flood level builds on it."""
+    start = time.mktime(time.localtime()[:3] + (0, 0, 0, 0, 0, -1))
+    return sum(float(h.get("totalMl") or 0) for h in store.history() if (h.get("startedAt") or 0) / 1000 >= start)
 
 
 async def replay(run: Run, path: Path = config.DEMO_FIXTURE, speedup: float = config.REPLAY_SPEEDUP) -> None:

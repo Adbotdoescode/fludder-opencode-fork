@@ -202,7 +202,7 @@ for _, event in events:
         measure.set_model(event["id"], event["model"])
     if event["type"] == "usage":
         measure.apply_usage(event)
-scale = 0.70 * config.WEEKLY_BUDGET_ML / measure.water_event()["totalMl"]
+scale = 0.40 * config.DAILY_BUDGET_ML / measure.water_event()["totalMl"]
 for _, event in events:
     if event["type"] != "usage":
         continue
