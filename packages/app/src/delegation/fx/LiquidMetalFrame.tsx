@@ -2,7 +2,7 @@
 //
 // The rim is a 2.5px ring of layered conic gradients. A rAF loop advances two counter-rotating gradient angles at
 // a wandering speed and moves a specular glint to the pointer, so the chrome appears to reflect moving water.
-import { onCleanup, onMount } from "solid-js"
+import { onCleanup, onMount, Show } from "solid-js"
 import type { LiquidMetalFrameProps } from "../contracts"
 
 const css = `
@@ -97,6 +97,38 @@ const css = `
 .dsfx-lm-plus:hover { transform: translateY(-1px); }
 .dsfx-lm-plus:active { transform: translateY(.5px) scale(.97); }
 .dsfx-lm-content { flex: 1; min-width: 0; align-self: center; }
+
+/* Docked layout: the controls sit in a tray milled out of the frame's bottom-left corner. The tray shares the
+   frame's rim on its left and bottom, and grows a chrome bead of its own (same moving reflections) along the top
+   and right, with liquid fillets where the bead runs back into the rim. */
+.dsfx-lm-pane--dock { display: block; padding: 0; overflow: hidden; }
+.dsfx-lm-pane--dock .dsfx-lm-content { padding: 16px 20px 4px; }
+.dsfx-lm-dockrow { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.dsfx-lm-tray {
+  position: relative; display: flex; align-items: center; gap: 4px; min-width: 0;
+  height: 48px; box-sizing: border-box; padding: 2px 14px 0 10px; border-radius: 0 22px 0 0;
+  background: linear-gradient(180deg, #dde2ea 0%, #d2d8e2 100%);
+  box-shadow: inset 0 3px 5px rgba(60,75,100,.2), inset -2px 0 3px rgba(60,75,100,.08);
+}
+.dsfx-lm-tray::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px 1.5px 0 0; pointer-events: none;
+  background:
+    conic-gradient(from calc(var(--lm-a) * 1deg) at 0% 100%,
+      #6f7885 0deg, #f9fbff 22deg, #aab4c2 48deg, #39414d 80deg, #cfd6e0 104deg,
+      #ffffff 120deg, #9ee7ff 128deg, #f4c6ff 136deg, #fff3c4 143deg, #8e98a8 160deg,
+      #2f3742 200deg, #dfe5ee 228deg, #ffffff 242deg, #b8f5e6 250deg, #c3ccff 258deg,
+      #7b8594 285deg, #e9edf3 318deg, #555e6b 342deg, #6f7885 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.dsfx-lm-fillet {
+  position: absolute; width: 14px; height: 14px; pointer-events: none;
+  background: radial-gradient(circle at 100% 0, transparent 12.4px, rgba(255,255,255,.95) 12.6px, #9aa5b5 13.6px, #d2d8e2 14.2px);
+}
+.dsfx-lm-fillet--foot { left: 100%; bottom: 0; }
+.dsfx-lm-fillet--head { left: 0; bottom: 100%; background: radial-gradient(circle at 100% 0, transparent 12.4px, rgba(255,255,255,.95) 12.6px, #9aa5b5 13.6px, #dde2ea 14.2px); }
+.dsfx-lm-action { flex: none; padding: 0 12px 9px 0; }
 `
 
 export function LiquidMetalFrame(props: LiquidMetalFrameProps) {
@@ -108,6 +140,7 @@ export function LiquidMetalFrame(props: LiquidMetalFrameProps) {
 
     const move = (event: PointerEvent) => {
       const rect = root.getBoundingClientRect()
+
       if (rect.width === 0) return
       const nx = (event.clientX - rect.left) / rect.width
       const ny = (event.clientY - rect.top) / rect.height
@@ -121,6 +154,7 @@ export function LiquidMetalFrame(props: LiquidMetalFrameProps) {
       const dy = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom)
       state.targetNear = Math.max(0, 1 - Math.hypot(dx, dy) / 280)
     }
+
     window.addEventListener("pointermove", move, { passive: true })
 
     const tick = (now: number) => {
@@ -146,6 +180,7 @@ export function LiquidMetalFrame(props: LiquidMetalFrameProps) {
       root.style.setProperty("--lm-i", Math.min(1, intensity).toFixed(3))
       frame.id = requestAnimationFrame(tick)
     }
+
     frame.id = requestAnimationFrame(tick)
 
     onCleanup(() => {
@@ -164,15 +199,32 @@ export function LiquidMetalFrame(props: LiquidMetalFrameProps) {
       <div class="dsfx-lm-tick" style={{ left: "-62px", bottom: "-4px" }} />
       <div class="dsfx-lm-tick" style={{ right: "-62px", bottom: "-4px" }} />
       <div class="dsfx-lm-rim">
-        <div class="dsfx-lm-pane">
-          <button
-            type="button"
-            class="dsfx-lm-plus"
-            aria-label="Add"
-            onClick={(event) => event.currentTarget.dispatchEvent(new CustomEvent("lm-plus", { bubbles: true }))}
-          />
-          <div class="dsfx-lm-content">{props.children}</div>
-        </div>
+        <Show
+          when={props.dock}
+          fallback={
+            <div class="dsfx-lm-pane">
+              <button
+                type="button"
+                class="dsfx-lm-plus"
+                aria-label="Add"
+                onClick={(event) => event.currentTarget.dispatchEvent(new CustomEvent("lm-plus", { bubbles: true }))}
+              />
+              <div class="dsfx-lm-content">{props.children}</div>
+            </div>
+          }
+        >
+          <div class="dsfx-lm-pane dsfx-lm-pane--dock">
+            <div class="dsfx-lm-content">{props.children}</div>
+            <div class="dsfx-lm-dockrow">
+              <div class="dsfx-lm-tray">
+                <span class="dsfx-lm-fillet dsfx-lm-fillet--head" />
+                <span class="dsfx-lm-fillet dsfx-lm-fillet--foot" />
+                {props.dock}
+              </div>
+              <div class="dsfx-lm-action">{props.action}</div>
+            </div>
+          </div>
+        </Show>
       </div>
     </div>
   )

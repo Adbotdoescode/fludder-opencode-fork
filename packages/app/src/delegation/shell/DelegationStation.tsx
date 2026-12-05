@@ -1,62 +1,113 @@
 import "./delegation.css"
-import { createSignal, Show } from "solid-js"
-import { A } from "@solidjs/router"
+import { Show } from "solid-js"
 import { DelegationScene } from "../scene/DelegationScene"
+import { ChromeButton, ChromeChip, ChromeIconButton, ChromeTab } from "../fx/chrome"
 import { Composer } from "./Composer"
-import { ChatDrawer } from "./ChatDrawer"
+import { ChatWindow } from "./ChatWindow"
+import { EstimateModal } from "./EstimateModal"
+import { Home } from "./Home"
 import { NerdMode } from "./NerdMode"
+import { SettingsModal } from "./SettingsModal"
+import { StatsTab } from "./StatsTab"
 import { WasteToasts } from "./WasteToasts"
 import { ViewHint } from "./ViewHint"
-import { resetRun, runActive, startRun, stopAll, useDelegation } from "./store"
+import { cancelRun, resetRun, runActive, startRun, stopAll, useDelegation } from "./store"
+import { closeChat, closePanel, openSettings, showHome, toggleChat, togglePanel, ui } from "./ui"
 
 export function DelegationStation() {
   const state = useDelegation()
-  const [sent, setSent] = createSignal(false)
-  const [panel, setPanel] = createSignal<"none" | "chat" | "nerd">("none")
+  // the composer steps aside as soon as a run exists, whether it was started here or opened from Home
+  const docked = () => state.phase !== "idle"
 
   const onSubmit = (prompt: string, mode: "live" | "replay") => {
-    setSent(true)
-    void startRun(prompt, mode)
+    void startRun(prompt, mode, { projectId: ui.project?.id ?? null })
   }
 
-  const onNewPrompt = () => {
+  const onNewRun = () => {
     resetRun()
-    setPanel("none")
-    setSent(false)
+    closePanel()
+    closeChat()
   }
 
-  const toggle = (p: "chat" | "nerd") => setPanel(panel() === p ? "none" : p)
+  const status = () => {
+    if (state.estimate?.status === "pending") return { tone: "warn" as const, text: "Waiting for you", pulse: true }
+
+    if (runActive()) return { tone: "info" as const, text: state.order.length > 1 ? "Agents working" : "Planning", pulse: true }
+
+    if (state.phase === "error") return { tone: "danger" as const, text: state.error ?? "Something went wrong", pulse: false }
+
+    if (state.stopped) return { tone: "danger" as const, text: "Stopped", pulse: false }
+
+    if (state.phase === "done") return { tone: "ok" as const, text: "Finished", pulse: false }
+
+    return null
+  }
 
   return (
     <div class="ds-root">
       <div class="ds-scene">
         <DelegationScene />
       </div>
-      <header class="ds-brand">
-        <span class="ds-brand-mark">FLOOD FILL</span>
-        <A class="ds-brand-link" href="/home">
-          Sessions →
-        </A>
+      <header class="ds-bar ds-bar--left">
+        <div class="cr ds-brand">
+          <span class="ds-brand-drop" />
+          Flood Fill
+        </div>
+        <ChromeButton icon="home" onClick={showHome}>
+          Home
+        </ChromeButton>
+        <Show when={ui.project}>
+          {(project) => (
+            <ChromeChip tone="info" title={project().path || "No folder chosen"}>
+              {project().name}
+            </ChromeChip>
+          )}
+        </Show>
       </header>
-      <Show when={runActive()}>
-        <button type="button" class="ds-stopall ds-stopall--top" onClick={() => void stopAll()}>
-          ■ STOP ALL
-        </button>
-      </Show>
-      <Show when={!runActive() && state.stopped}>
-        <div class="ds-stopped-pill ds-stopall--top">STOPPED</div>
-      </Show>
-      <div class="ds-stage" classList={{ "ds-stage--docked": sent() }}>
+      <div class="ds-bar ds-bar--right">
+        <Show when={status()}>
+          {(s) => (
+            <ChromeChip tone={s().tone} pulse={s().pulse} class="ds-status-chip">
+              {s().text}
+            </ChromeChip>
+          )}
+        </Show>
+        <Show when={runActive()}>
+          <ChromeButton variant="danger" icon="stop" onClick={() => void stopAll()}>
+            Stop all
+          </ChromeButton>
+        </Show>
+        <Show when={docked() && !runActive()}>
+          <ChromeButton variant="primary" icon="plus" onClick={onNewRun}>
+            New run
+          </ChromeButton>
+        </Show>
+        <ChromeIconButton icon="gear" label="Settings" onClick={openSettings} />
+      </div>
+      <div class="ds-stage" classList={{ "ds-stage--docked": docked() }}>
         <h1 class="ds-title">Flood Fill</h1>
         <p class="ds-subtitle">Big model plans. Small models type. Less water, same code.</p>
         <Composer onSubmit={onSubmit} />
       </div>
-      <Show when={sent()}>
-        <ChatDrawer open={panel() === "chat"} onToggle={() => toggle("chat")} onNewPrompt={onNewPrompt} />
-      </Show>
-      <NerdMode open={panel() === "nerd"} onToggle={() => toggle("nerd")} />
+      <StatsTab />
+      <ChromeTab
+        side="right"
+        top="26vh"
+        label="Chat"
+        icon="chat"
+        badge={state.logs.length}
+        active={ui.chat.open}
+        onClick={toggleChat}
+      />
+      <NerdMode open={ui.panel === "nerd"} onToggle={() => togglePanel("nerd")} />
       <ViewHint />
       <WasteToasts />
+      <ChatWindow onNewRun={onNewRun} />
+      <EstimateModal onCancel={() => void cancelRun().then(onNewRun)} />
+      <SettingsModal />
+      <Show when={ui.view === "home"}>
+        <Home />
+      </Show>
     </div>
   )
 }

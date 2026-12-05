@@ -1,159 +1,113 @@
-.nerd-tab {
-  top: 50vh;
-}
-
-.nerd-tab--open {
-  background: #e5412d;
-  color: #fff;
-}
-
-.nerd-panel {
+/* Nerd mode: layout only; every surface comes from the chrome kit. */
+.nerd-wrap {
   position: fixed;
   right: 44px;
   top: 9vh;
-  height: 82vh;
-  width: min(430px, 88vw);
   z-index: 40;
-  overflow-y: auto;
-  background: #f3f3f1;
-  color: #1a1c1f;
-  border-radius: 22px;
-  padding: 18px;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
-  transform: translateX(calc(100% + 60px));
-  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+  display: flex;
+  width: min(420px, calc(100vw - 64px));
+  height: 82vh;
+  transform: translateX(calc(100% + 70px));
+  visibility: hidden;
+  transition:
+    transform 0.45s cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s linear 0.45s;
+}
+
+.nerd-wrap[data-open="true"] {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nerd-wrap {
+    transition: none;
+  }
+}
+
+.nerd-panel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  width: 100%;
+  height: 100%;
 }
 
-.nerd-panel--open {
-  transform: translateX(0);
+.nerd-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cr-s3);
+  padding: 16px 14px 10px 18px;
 }
 
-.nerd-title {
-  font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  font-size: 46px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
-  margin: 0;
-}
-
-.nerd-caption,
-.nerd-k,
-.nerd-v,
-table {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.nerd-caption,
-.nerd-k {
-  color: #6f7378;
-}
-
-.nerd-v {
-  color: #1a1c1f;
-  text-align: right;
-}
-
-.nerd-card {
-  background: #e6e6e3;
-  border-radius: 16px;
-  padding: 12px 14px;
+.nerd-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cr-s3);
+  padding: 4px 16px 18px;
 }
 
 .nerd-card-h {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: #6f7378;
+  margin-bottom: 4px;
+}
+
+.nerd-sources {
+  margin-top: 12px;
+}
+
+.nerd-source {
   margin-bottom: 8px;
 }
 
-.nerd-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 5px 0;
-  border-bottom: 1px dotted #c4c5c1;
-}
-
-.nerd-row:last-child {
-  border-bottom: none;
-}
-
 .nerd-bar {
-  height: 4px;
-  background: #cfd0cc;
-  border-radius: 2px;
-  margin-top: 6px;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: var(--cr-r-pill);
+  background: var(--cr-well);
+  box-shadow: inset 0 1px 2px rgba(60, 75, 100, 0.2);
 }
 
 .nerd-bar-fill {
   height: 100%;
-  border-radius: 2px;
+  border-radius: inherit;
+  background: var(--cr-dark);
+  transition: width 0.6s ease;
 }
 
-table {
+.nerd-bar-fill[data-over="true"] {
+  background: var(--cr-danger);
+}
+
+.nerd-table {
   width: 100%;
   border-collapse: collapse;
+  font-size: 12.5px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
 }
 
-th {
-  color: #6f7378;
-  font-weight: 400;
+.nerd-table th {
+  padding: 2px 0 6px;
+  font-size: 11px;
+  font-weight: 520;
+  color: var(--cr-ink-3);
+  text-align: right;
+}
+
+.nerd-table td {
+  padding: 6px 0;
+  border-top: 1px solid var(--cr-line);
+  text-align: right;
+}
+
+.nerd-table th:first-child,
+.nerd-table td:first-child {
   text-align: left;
 }
 
-td {
-  padding: 4px 0;
-}
-
-.nerd-morse {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.nerd-dot,
-.nerd-bar-mark,
-.nerd-gap {
-  background: #1a1c1f;
-}
-
-.nerd-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-.nerd-bar-mark {
-  width: 18px;
-  height: 6px;
-  border-radius: 3px;
-}
-
-.nerd-gap {
-  width: 6px;
-  height: 6px;
-  background: transparent;
-}
-
 .nerd-link {
-  color: #1a1c1f;
-  text-decoration: underline;
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 10px;
-}
-
-.nerd-close {
-  background: none;
-  border: none;
-  font-size: 22px;
-  cursor: pointer;
-  color: #1a1c1f;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--cr-accent);
 }

@@ -10,18 +10,23 @@ export type CameraRig = {
 }
 
 type Pose = { target: Vector3; d: number; phi: number; theta: number }
+
 type Tween = { from: Pose; to: Pose; elapsed: number }
 
 const TWEEN_SECONDS = 1.2
+
 const DRAG_THRESHOLD = 5
+
 const PHI_MIN = 0.02
+
 const PHI_MAX = 1.52
+
 const DEG = Math.PI / 180
 
 const BASE: Record<CameraMode, Pose> = {
   // a few degrees off vertical so walls and shadows show and the tilt-shift reads as a miniature
-  top: { target: new Vector3(0, 50, 0), d: 820, phi: 0.16, theta: 0 },
-  street: { target: new Vector3(0, 55, 0), d: 600, phi: 83 * DEG, theta: 18 * DEG },
+  top: { target: new Vector3(0, 60, 0), d: 780, phi: 0.2, theta: 0 },
+  street: { target: new Vector3(0, 62, 0), d: 500, phi: 81 * DEG, theta: 18 * DEG },
 }
 
 const DRAG_LIMIT: Record<CameraMode, { theta: [number, number]; phi: [number, number] }> = {
@@ -68,6 +73,7 @@ export function createCameraRig(camera: PerspectiveCamera, dom: HTMLElement): Ca
     tweenPose.d = mix(from.d, to.d)
     tweenPose.phi = mix(from.phi, to.phi)
     tweenPose.theta = mix(from.theta, to.theta)
+
     if (k >= 1) tween = undefined
   }
 
@@ -108,18 +114,21 @@ export function createCameraRig(camera: PerspectiveCamera, dom: HTMLElement): Ca
 
   function onPointerMove(event: PointerEvent) {
     if (!pressed) return
+
     if (!dragging) {
       if (Math.hypot(event.clientX - startX, event.clientY - startY) <= DRAG_THRESHOLD) return
       dragging = true
       lastX = event.clientX
       lastY = event.clientY
     }
+
     // deltas come from tracked positions: movementX/Y is missing on some synthetic and WebView events,
     // and a NaN here would poison the camera matrix
     const dx = event.clientX - lastX
     const dy = event.clientY - lastY
     lastX = event.clientX
     lastY = event.clientY
+
     if (!Number.isFinite(dx) || !Number.isFinite(dy)) return
     const limit = DRAG_LIMIT[mode]
     thetaOff = clamp(thetaOff - dx * 0.004, limit.theta[0], limit.theta[1])
@@ -136,6 +145,7 @@ export function createCameraRig(camera: PerspectiveCamera, dom: HTMLElement): Ca
 
   function onWheel(event: WheelEvent) {
     event.preventDefault()
+
     if (!Number.isFinite(event.deltaY)) return
     zoom = clamp(zoom * (1 + clamp(event.deltaY, -400, 400) * 0.001), 0.6, 1.4)
   }

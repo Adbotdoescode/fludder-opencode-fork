@@ -1,0 +1,26 @@
+/* Layout only for the Settings and estimate dialogs. Colours, type and surfaces come from fx/chrome. */
+
+.set-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+}
+
+@media (max-width: 520px) {
+  .set-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.set-reset {
+  margin-right: auto;
+}
+
+.set-select.cr-input {
+  flex: none;
+  width: 190px;
+}
+
+.est-body {
+  min-width: 0;
+}

@@ -17,7 +17,7 @@ import {
 } from "three"
 import type { CloudHandle, Role } from "../contracts"
 import { createCloud, createFloodWater } from "./fx-source"
-import { buildGlbCity } from "./glb-city"
+import { buildGlbCity, CITY_SCALE } from "./glb-city"
 import { PMREMGenerator } from "three"
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js"
 import { createRain } from "./rain"
@@ -74,7 +74,9 @@ const FULL_RATE: Record<Role, number> = {
 
 // Same azimuth as the clouds' baked lighting, a little lower so buildings and trees throw readable shadows.
 const SUN = new Vector3(0.604, 0.643, 0.47).normalize()
+
 const SUN_FLAT = new Vector2(SUN.x, SUN.z).normalize()
+
 // Cloud shadows land a little under half the cloud's height down-sun: far enough to show from above, close enough to pair up.
 const SHADOW_DROP = 0.45
 
@@ -160,6 +162,7 @@ export function DelegationScene() {
       camera.aspect = view.width / view.height
       camera.updateProjectionMatrix()
     }
+
     resize()
     const resizeObserver = new ResizeObserver(resize)
     resizeObserver.observe(container)
@@ -216,16 +219,19 @@ export function DelegationScene() {
         vis.delete(id)
         lastStartAt = 0
       })
+
       if (state.order.length === vis.size) return
       const fresh: Vis[] = []
       state.order.forEach((id, index) => {
         const node = state.nodes[id]
+
         if (!node || vis.has(id)) return
         const handle = createCloud({ role: node.role, seed: index + 1 })
         handle.object3D.scale.setScalar(0.001)
         scene.add(handle.object3D)
         const startAt = Math.max(now, lastStartAt + 0.25)
         lastStartAt = startAt
+
         const created: Vis = {
           handle,
           pos: new Vector3(),
@@ -237,6 +243,7 @@ export function DelegationScene() {
           link: null,
           rain: 0,
         }
+
         vis.set(id, created)
         fresh.push(created)
       })
@@ -244,11 +251,14 @@ export function DelegationScene() {
       const layout = layoutTree(
         state.order.flatMap((id) => {
           const n = state.nodes[id]
+
           return n ? [{ id, parentId: n.parentId, role: n.role }] : []
         }),
       )
+
       vis.forEach((v, id) => {
         const p = layout[id]
+
         if (p) v.target.set(p.x, p.y, p.z)
       })
       fresh.forEach((v) => v.pos.copy(v.target))
@@ -256,8 +266,10 @@ export function DelegationScene() {
       vis.forEach((v, id) => {
         const n = state.nodes[id]
         v.link = null
+
         if (!n || n.role === "escalation" || !n.parentId) return
         const parent = vis.get(n.parentId)
+
         if (!parent) return
         v.link = { from: parent.pos, to: v.pos, progress: v.wisp, alert: false }
       })
@@ -293,6 +305,7 @@ export function DelegationScene() {
       shadows.begin()
       vis.forEach((v, id) => {
         const n = state.nodes[id]
+
         if (!n) return
         const obj = v.handle.object3D
 
@@ -301,28 +314,35 @@ export function DelegationScene() {
           const esc = state.escalations.find((e) => e.toId === id) ?? state.escalations.find((e) => e.fromId === id)
           const otherId = esc ? (esc.toId === id ? esc.fromId : esc.toId) : null
           const other = otherId ? vis.get(otherId) : undefined
+
           if (other) {
             tmpDir.set(other.target.x, 0, other.target.z)
+
             if (tmpDir.lengthSq() < 1e-6) tmpDir.set(1, 0, 0)
             tmpDir.normalize()
             v.target.set(other.target.x + tmpDir.x * 90, other.target.y + 25, other.target.z + tmpDir.z * 90)
+
             if (!v.link) {
               v.link = { from: v.pos, to: other.pos, progress: 0, alert: true }
               pushLinks()
             }
+
             v.appear = Math.min(1, v.appear + dt / 0.9)
             v.link.progress = v.appear
           }
         } else {
           const parent = n.parentId ? vis.get(n.parentId) : undefined
+
           if (now >= v.startAt) {
             if (!parent) {
               v.appear = Math.min(1, v.appear + dt / 0.9)
             } else if (parent.appear >= 0.8) {
               v.wisp = Math.min(1, v.wisp + dt / 0.6)
+
               if (v.wisp >= 1) v.appear = Math.min(1, v.appear + dt / 0.9)
             }
           }
+
           if (v.link) v.link.progress = v.wisp
         }
 
@@ -341,6 +361,7 @@ export function DelegationScene() {
         v.handle.update(dt, camera)
 
         const radius = v.handle.radius * obj.scale.x
+
         if (obj.visible) {
           const drop = Math.max(0, v.pos.y - surface) * SHADOW_DROP
           shadows.add(v.pos.x - SUN_FLAT.x * drop, surface, v.pos.z - SUN_FLAT.y * drop, radius * 1.2, v.appear * (0.4 + 0.3 * load))
@@ -350,10 +371,13 @@ export function DelegationScene() {
         labels.set(id, n)
         tmpProject.copy(v.pos).applyMatrix4(camera.matrixWorldInverse)
         const depth = -tmpProject.z
+
         if (v.appear < 0.5 || depth < camera.near) {
           labels.hide(id)
+
           return
         }
+
         tmpProject.applyMatrix4(camera.projectionMatrix)
         labels.place(
           id,
@@ -368,6 +392,7 @@ export function DelegationScene() {
       emitters.length = 0
       vis.forEach((v) => {
         const obj = v.handle.object3D
+
         if (!obj.visible || v.rain <= 0.02) return
         const s = obj.scale.x
         emitters.push({
@@ -382,7 +407,7 @@ export function DelegationScene() {
       rain.update(dt, Math.max(0, shownLevel), onHit)
 
       const ratio = state.water ? state.water.totalMl / Math.max(1, state.water.weeklyBudgetMl) : 0
-      const level = Math.min(ratio, 1.5) * 7 * 1.15
+      const level = Math.min(ratio, 1.5) * 7 * 1.15 * CITY_SCALE
       const k = 1 - Math.exp(-dt * 1.1)
       shownLevel += (level - shownLevel) * k
       gloom += (Math.min(1, ratio) - gloom) * k
@@ -402,6 +427,7 @@ export function DelegationScene() {
       branches.update(dt, links, gloom)
 
       const current = card()
+
       if (!current?.pinned) {
         if (hoverId && performance.now() - hoverSince > 250) {
           if (current?.id !== hoverId) setCard({ id: hoverId, x: 0, y: 0, pinned: false })
@@ -409,14 +435,17 @@ export function DelegationScene() {
           setCard(null)
         }
       }
+
       const c = card()
       const cv = c ? vis.get(c.id) : undefined
+
       if (c && cv) {
         tmpProject.copy(cv.pos)
         tmpProject.y += cv.handle.radius * cv.handle.object3D.scale.x * 0.6
         tmpProject.project(camera)
         const x = ((tmpProject.x + 1) / 2) * view.width
         const y = ((1 - tmpProject.y) / 2) * view.height
+
         if (tmpProject.z > 1 && !c.pinned) {
           setCard(null)
         } else if (Math.abs(x - c.x) > 0.5 || Math.abs(y - c.y) > 0.5) {
@@ -427,8 +456,10 @@ export function DelegationScene() {
       // soft blur behind the composer until a run exists, then a tilt-shift band while looking down
       const idle = state.phase === undefined ? state.order.length === 0 : state.phase === "idle"
       startBlur += ((idle ? 1 : 0) - startBlur) * (1 - Math.exp(-dt * 2.4))
+
       if (!idle && startBlur < 0.004) startBlur = 0
       tilt += ((cameraMode() === "top" ? 1 : 0) - tilt) * (1 - Math.exp(-dt * 2.6))
+
       if (tilt < 0.004) tilt = 0
       post.render(scene, camera, startBlur, tilt)
     }
@@ -437,22 +468,29 @@ export function DelegationScene() {
       toNdc(clientX, clientY, ndc)
       raycaster.setFromCamera(ndc, camera)
       let best: { id: string; v: Vis; distance: number } | null = null
+
       for (const [id, v] of vis) {
         const obj = v.handle.object3D
+
         if (!obj.visible || v.appear <= 0.5) continue
         sphere.set(v.pos, v.handle.radius * obj.scale.x)
+
         if (!raycaster.ray.intersectSphere(sphere, tmpHit)) continue
         const distance = raycaster.ray.origin.distanceTo(tmpHit)
+
         if (!best || distance < best.distance) best = { id, v, distance }
       }
+
       if (!best) return null
       sphere.set(best.v.pos, best.v.handle.radius * best.v.handle.object3D.scale.x)
       raycaster.ray.intersectSphere(sphere, hitPoint)
+
       return { id: best.id, point: hitPoint, distance: best.distance }
     }
 
     function toNdc(clientX: number, clientY: number, out: Vector2) {
       const rect = canvas.getBoundingClientRect()
+
       return out.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1)
     }
 
@@ -463,13 +501,17 @@ export function DelegationScene() {
 
     function onPointerMove(event: PointerEvent) {
       const at = performance.now()
+
       if (rig.isDragging()) {
         hoverId = null
         toNdc(event.clientX, event.clientY, prevNdc)
         prevMoveAt = at
+
         return
       }
+
       const hit = pickCloud(event.clientX, event.clientY)
+
       if (hit && prevMoveAt > 0) {
         const hv = vis.get(hit.id)
         raycaster2.setFromCamera(prevNdc, camera)
@@ -479,26 +521,33 @@ export function DelegationScene() {
         velocity.subVectors(a, b).divideScalar(elapsed)
         hv?.handle.disturb(hit.point, velocity)
       }
+
       toNdc(event.clientX, event.clientY, prevNdc)
       prevMoveAt = at
 
       const hitId = hit ? hit.id : null
+
       if (hitId !== hoverId) {
         hoverId = hitId
         hoverSince = at
       }
+
       canvas.style.cursor = hit ? "pointer" : "default"
     }
 
     function onPointerUp(event: PointerEvent) {
       if (Math.hypot(event.clientX - down.x, event.clientY - down.y) > 5 || rig.isDragging()) return
       const hit = pickCloud(event.clientX, event.clientY)
+
       if (hit) {
         const c = card()
+
         if (c?.pinned && c.id === hit.id) setCard(null)
         else setCard({ id: hit.id, x: c?.x ?? 0, y: c?.y ?? 0, pinned: true })
+
         return
       }
+
       setCard(null)
       setCameraMode(cameraMode() === "top" ? "street" : "top")
     }
@@ -512,8 +561,10 @@ export function DelegationScene() {
       if (document.hidden) {
         cancelAnimationFrame(raf)
         paused = true
+
         return
       }
+
       if (!paused) return
       paused = false
       start()
