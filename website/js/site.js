@@ -1,10 +1,10 @@
-/* Flood Fill marketing site. Plain script, loaded with defer, no dependencies.
+/* Fludder marketing site. Plain script, loaded with defer, no dependencies.
    Sections in order: JS marker, OS and chip detection, pointer glint, scroll (nav, flood, glint),
    reveal, rain, download state, copy buttons, footer year. */
 (function () {
   "use strict";
 
-  // Flip on the macOS download: set this to the release asset URL (e.g. https://github.com/Adbotdoescode/flood-fill/releases/latest/download/Flood-Fill-macOS-arm64.zip). Empty keeps the "coming soon" state.
+  // Flip on the macOS download: set this to the release asset URL (e.g. https://github.com/Adbotdoescode/fludder/releases/latest/download/Fludder-macOS-arm64.zip). Empty keeps the "coming soon" state.
   const DOWNLOAD_URL = "";
 
   // 1. Mark the page as JS-enabled. CSS only hides .reveal content when html.js is present.

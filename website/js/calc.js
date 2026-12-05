@@ -1,5 +1,5 @@
-/* Flood Fill project calculator. Plain script, loaded with defer, no dependencies.
-   A project-size slider picks a delegation tree, then water and cost for Flood Fill and for one big Opus agent.
+/* Fludder project calculator. Plain script, loaded with defer, no dependencies.
+   A project-size slider picks an Agentic Fractalling tree, then water and cost for Fludder and for one big Opus agent.
    The model mirrors engine/water.py. */
 (function () {
   "use strict";

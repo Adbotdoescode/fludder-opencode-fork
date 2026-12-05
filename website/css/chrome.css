@@ -1,5 +1,5 @@
-/* Ported verbatim from packages/app/src/delegation/fx/chrome/chrome.css (Flood Fill chrome kit), plus a dark-mode palette at the end. js/site.js writes --cr-px / --cr-py / --cr-near / --cr-shift like pointer.ts. */
-/* Flood Fill chrome kit: one liquid-metal look for every surface that is not the 3D scene.
+/* Ported verbatim from packages/app/src/delegation/fx/chrome/chrome.css (Fludder chrome kit), plus a dark-mode palette at the end. js/site.js writes --cr-px / --cr-py / --cr-near / --cr-shift like pointer.ts. */
+/* Fludder chrome kit: one liquid-metal look for every surface that is not the 3D scene.
    Everything hangs off the .cr class: a pale surface plus a thin chrome rim (::before ring) whose iridescent
    highlights slide slowly and lean towards the pointer (pointer.ts writes --cr-px / --cr-py / --cr-near / --cr-shift).
    Rules:
