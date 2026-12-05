@@ -7,6 +7,19 @@
     </picture>
   </a>
 </p>
+
+## Delegation Station (HackTheRidge 2026)
+
+An agent organizer on top of opencode: a big model plans, small Haiku models write the code, and every agent is drawn as a cloud raining onto a 3D Iroquois Ridge High School that floods as the run burns water.
+
+1. Install: `bun install` then `python3 -m venv engine/.venv && engine/.venv/bin/pip install -r engine/requirements.txt`
+2. Harness (live mode only): `ANTHROPIC_API_KEY=... OPENCODE_PASSWORD=secret bun run dev serve --port 4096`
+3. Engine: `OPENCODE_PASSWORD=secret engine/.venv/bin/python -m engine` (serves http://localhost:8787)
+4. Web app: `cd packages/app && bunx vite --port 4444`, then open http://localhost:4444/
+5. Type a project rundown and press Enter. Leave DEMO on to replay `engine/fixtures/demo-run.jsonl` (offline, no tokens); switch it off for a live run through opencode.
+6. Click the sky to toggle top / street view, hover a cloud for its card, sweep the mouse through a cloud, open NERD MODE for numbers and sources.
+Water figures are exaggerated published estimates (see `engine/water.py`). Code map: `engine/` (Python), `packages/app/src/delegation/{shell,scene,fx}`; build briefs in `briefs/`.
+
 <p align="center">The open source AI coding agent.</p>
 <p align="center">
   <a href="https://opencode.ai/discord"><img alt="Discord" src="https://img.shields.io/discord/1391832426048651334?style=flat-square&label=discord" /></a>

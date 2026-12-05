@@ -90,13 +90,16 @@
 
 .ds-composer {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 8px;
-  padding: 14px 14px 10px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(14px);
+  min-width: 0;
+  padding: 4px 2px 2px;
   pointer-events: auto;
+}
+.ds-composer .ds-input {
+  width: 100%;
+  resize: none;
 }
 
 .ds-input {
