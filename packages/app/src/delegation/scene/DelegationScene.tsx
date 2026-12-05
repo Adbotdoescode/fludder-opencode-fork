@@ -106,7 +106,7 @@ export function DelegationScene() {
     const STORM_ZENITH = new Color("#2b3037")
     const skyColor = DAY_SKY.clone()
     scene.background = skyColor
-    const fog = new Fog(DAY_SKY.clone(), 1500, 4200)
+    const fog = new Fog(DAY_SKY.clone(), 900, 2100)
     scene.fog = fog
     const sky = createSky()
     scene.add(sky.object3D)
@@ -391,8 +391,8 @@ export function DelegationScene() {
       wisps.setGloom(gloom)
       skyColor.copy(DAY_SKY).lerp(STORM_SKY, gloom)
       fog.color.copy(skyColor)
-      fog.near = 1500 - 800 * gloom
-      fog.far = 4200 - 2000 * gloom
+      fog.near = 900 - 400 * gloom
+      fog.far = 2100 - 700 * gloom
       sky.horizon.copy(skyColor)
       sky.zenith.copy(DAY_ZENITH).lerp(STORM_ZENITH, gloom)
       hemi.intensity = 1.05 - 0.62 * gloom

@@ -8,9 +8,7 @@ import {
   type InstancedMesh,
   Matrix4,
   type Mesh,
-  Mesh as ThreeMesh,
-  MeshStandardMaterial,
-  PlaneGeometry,
+  type MeshStandardMaterial,
   Vector3,
 } from "three"
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
@@ -20,11 +18,12 @@ import type { City } from "./city"
 // Centre of the main school building in model coordinates (brick/stone bounding box).
 const SCHOOL_X = -39
 const SCHOOL_Z = 32
-const RADIUS = 330
-const FLOOD_HALF = RADIUS
+// keep the whole 2.8 km model so the map fills the screen; the camera never sees its edge
+const RADIUS = 1400
+const FLOOD_HALF = 1400
 
-// Greenspace and vegetation that get removed entirely.
-const DROP_MATERIALS = new Set(["grass", "meadow", "field", "field2", "sand", "water", "pine", "leaf1", "leaf2", "leaf3", "leaf4", "leaf5", "trunk"])
+// Nothing is removed; kept as a hook for trimming the model later.
+const DROP_MATERIALS = new Set<string>()
 
 // Light PBR tuning per material name: [roughness, metalness].
 const TUNE: Record<string, [number, number]> = {
@@ -52,15 +51,6 @@ export function buildGlbCity(): City & { ready: Promise<void> } {
   const object3D = new Group()
   // recentre so the school sits at the world origin, under the delegator cloud
   object3D.position.set(-SCHOOL_X, 0, -SCHOOL_Z)
-
-  const ground = new ThreeMesh(
-    new PlaneGeometry(RADIUS * 2, RADIUS * 2),
-    new MeshStandardMaterial({ color: new Color("#cdc9c0"), roughness: 0.95 }),
-  )
-  ground.rotation.x = -Math.PI / 2
-  ground.position.set(SCHOOL_X, -0.15, SCHOOL_Z)
-  ground.receiveShadow = true
-  object3D.add(ground)
 
   const ready = new GLTFLoader().loadAsync(glbUrl).then((gltf) => {
     gltf.scene.updateMatrixWorld(true)
