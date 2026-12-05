@@ -279,7 +279,7 @@ async def stats() -> dict:
     # field name kept as weekMl for the API; it now holds TODAY's usage (local day), matching the daily flood budget
     week_ago_ms = time.mktime(time.localtime()[:3] + (0, 0, 0, 0, 0, -1)) * 1000
     return {
-        "allTime": run_totals(runs),
+        "allTime": run_totals([r for r in runs if r.get("mode") == "live"]),
         "weekMl": round(sum(r["totalMl"] for r in runs if r.get("mode") == "live" and r["startedAt"] >= week_ago_ms), 1),
         "weeklyBudgetMl": config.WEEKLY_BUDGET_ML,
     }
