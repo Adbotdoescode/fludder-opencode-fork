@@ -1,0 +1,91 @@
+.ds-toast {
+  position: absolute;
+  left: 16px;
+  bottom: 56px;
+  max-width: 320px;
+  background: #101418;
+  color: #e8fff0;
+  border: 2px solid #e8fff0;
+  box-shadow: 4px 4px 0 #2bd47d;
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  image-rendering: pixelated;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: ds-toast-in 320ms steps(4) both;
+}
+
+.ds-toast--error {
+  box-shadow: 4px 4px 0 #ff4d4d;
+}
+
+.ds-toast-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #2bd47d;
+  margin-bottom: 6px;
+}
+
+.ds-toast--error .ds-toast-title {
+  color: #ff4d4d;
+}
+
+.ds-toast-cursor {
+  margin-left: 4px;
+  animation: ds-toast-blink 1s steps(1) infinite;
+}
+
+.ds-toast-body {
+  line-height: 1.4;
+}
+
+@keyframes ds-toast-in {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ds-toast-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.ds-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #2a2e33;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ds-hint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2a2e33;
+  flex: none;
+}

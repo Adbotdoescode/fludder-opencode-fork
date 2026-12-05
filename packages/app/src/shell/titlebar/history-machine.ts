@@ -96,7 +96,7 @@ export function transitionTitlebarHistory(
   const effects = state.status === "traversing" ? CLEAR : NO_EFFECTS
 
   if (state.stack.length === 0) {
-    const stack = current.url === "/" ? [current] : [{ url: "/" }, current]
+    const stack = current.url === "/home" ? [current] : [{ url: "/home" }, current]
 
     return { state: idle(state, stack, stack.length - 1), effects }
   }

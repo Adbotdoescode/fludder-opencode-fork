@@ -394,7 +394,7 @@ export const { use: useTabs, provider: TabsProvider } = createSimpleContext({
       const next = visible.find((tab) => tabKey(tab) === recentKey()) ?? visible.at(-1)
 
       if (next) navigateTab(next)
-      else navigate("/")
+      else navigate("/home")
     })
 
     const navigateTab = (tab: Tab) => {
@@ -476,7 +476,7 @@ export const { use: useTabs, provider: TabsProvider } = createSimpleContext({
 
           if (nextTab === null) {
             setRecentKey(undefined)
-            navigate("/")
+            navigate("/home")
           }
 
           if (nextTab) navigateTab(nextTab)
@@ -541,7 +541,7 @@ export const { use: useTabs, provider: TabsProvider } = createSimpleContext({
             return
           }
 
-          navigate("/")
+          navigate("/home")
         })
       },
       sessionTab(server: ServerConnection.Key, sessionID: string) {
@@ -879,7 +879,7 @@ export const { use: useTabs, provider: TabsProvider } = createSimpleContext({
 
             if (moved && !removedSessionSuccessor?.(input)) {
               if (moved.next) navigateTab(moved.next)
-              else navigate("/")
+              else navigate("/home")
             }
 
             if (removed.some((key) => key === recentKey())) setRecentKey(undefined)
@@ -954,12 +954,12 @@ export const { use: useTabs, provider: TabsProvider } = createSimpleContext({
 
         if (input.current) {
           if (input.current !== preview.current()) setRecentKey(tabKey(input.current))
-          navigate("/")
+          navigate("/home")
 
           return
         }
 
-        navigate("/")
+        navigate("/home")
       },
       toggleAutomations(input: { automations: boolean; current?: Tab }) {
         if (input.automations) {
@@ -971,7 +971,7 @@ export const { use: useTabs, provider: TabsProvider } = createSimpleContext({
             return
           }
 
-          navigate("/")
+          navigate("/home")
 
           return
         }

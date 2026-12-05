@@ -20,6 +20,12 @@ export const File = lazy(() => import("@opencode/session-ui/file").then((module)
 
 const loadSessionRoute = () => Promise.all([import("@/session/route"), File.preload()]).then(([module]) => module)
 
+// Delegation Station is the landing screen. It talks only to the Python engine, so it renders outside AppLayout
+// and never waits for an opencode server connection.
+const DelegationStation = lazy(() =>
+  import("@/delegation/shell").then((module) => ({ default: module.DelegationStation })),
+)
+
 const DraftRoute = lazy(() => import("@/new-session/route").then((module) => ({ default: module.DraftRoute })))
 
 const SettingsScreen = lazy(() => import("@/settings/shell").then((module) => ({ default: module.SettingsScreen })))
@@ -60,8 +66,10 @@ export function preloadRoute(url: string) {
 
 export function AppRoutes() {
   return (
-    <Route component={AppLayout}>
-      <Route path="/" component={Home} />
+    <>
+      <Route path="/" component={DelegationStation} />
+      <Route component={AppLayout}>
+        <Route path="/home" component={Home} />
       <Route path="/automations" component={AutomationsScreen} />
       <Route path="/settings" component={SettingsScreen} />
       <Route
@@ -84,7 +92,8 @@ export function AppRoutes() {
       />
       <Route path="/new-session" component={DraftRoute} />
       {Lab && <Route path="/components" component={Lab} />}
-    </Route>
+      </Route>
+    </>
   )
 }
 

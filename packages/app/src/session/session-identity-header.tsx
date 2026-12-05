@@ -216,7 +216,7 @@ export function SessionLocation(props: {
 
     server.ctx.projects.touch(current.worktree)
     layout.home.setSelection({ server: server.key, directory: current.worktree })
-    navigate("/")
+    navigate("/home")
   }
 
   const openProjectSettings = () => {

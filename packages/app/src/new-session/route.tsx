@@ -24,7 +24,7 @@ export function DraftRoute() {
     <Show
       when={tabs.store.find((tab): tab is DraftTab => tab.type === "draft" && tab.draftID === search.draftId)}
       keyed
-      fallback={tabs.ready() && <Navigate href="/" />}
+      fallback={tabs.ready() && <Navigate href="/home" />}
     >
       {(draft) => <ResolvedDraftRoute draft={draft} />}
     </Show>
