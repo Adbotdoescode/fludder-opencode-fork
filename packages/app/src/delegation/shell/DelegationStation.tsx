@@ -7,9 +7,10 @@ import { ChatDrawer } from "./ChatDrawer"
 import { NerdMode } from "./NerdMode"
 import { WasteToasts } from "./WasteToasts"
 import { ViewHint } from "./ViewHint"
-import { resetRun, startRun } from "./store"
+import { resetRun, runActive, startRun, stopAll, useDelegation } from "./store"
 
 export function DelegationStation() {
+  const state = useDelegation()
   const [sent, setSent] = createSignal(false)
   const [panel, setPanel] = createSignal<"none" | "chat" | "nerd">("none")
 
@@ -37,6 +38,14 @@ export function DelegationStation() {
           Sessions →
         </A>
       </header>
+      <Show when={runActive()}>
+        <button type="button" class="ds-stopall ds-stopall--top" onClick={() => void stopAll()}>
+          ■ STOP ALL
+        </button>
+      </Show>
+      <Show when={!runActive() && state.stopped}>
+        <div class="ds-stopped-pill ds-stopall--top">STOPPED</div>
+      </Show>
       <div class="ds-stage" classList={{ "ds-stage--docked": sent() }}>
         <h1 class="ds-title">Flood Fill</h1>
         <p class="ds-subtitle">Big model plans. Small models type. Less water, same code.</p>

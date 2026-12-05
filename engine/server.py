@@ -4,6 +4,7 @@ import os
 import shutil
 import subprocess
 from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
@@ -13,10 +14,17 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from engine import config
-from engine.runs import RUNS, Run, create_run, replay
+from engine.runs import RUNS, Run, create_run, replay, send_message, stop_all, stop_run
 from engine.water import constants_payload
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    await stop_all()
+
+
+app = FastAPI(lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 # Strong references to background run tasks so they are not garbage collected.
@@ -50,6 +58,7 @@ async def post_run(body: CreateRunBody) -> dict:
     task = asyncio.create_task(coro)
     TASKS.add(task)
     task.add_done_callback(TASKS.discard)
+    run.add_task(task)
     return {"runId": run.id}
 
 
@@ -60,7 +69,43 @@ async def demo_events() -> StreamingResponse:
     task = asyncio.create_task(replay(run))
     TASKS.add(task)
     task.add_done_callback(TASKS.discard)
+    run.add_task(task)
     return sse(run)
+
+
+class MessageBody(BaseModel):
+    text: str
+    targetId: str | None = None
+
+
+@app.post("/runs/{run_id}/message")
+async def run_message(run_id: str, body: MessageBody) -> dict:
+    run = RUNS.get(run_id)
+    if run is None:
+        raise HTTPException(status_code=404, detail="run not found")
+    if run.done or run.stopping:
+        raise HTTPException(status_code=409, detail="run is not active")
+    if not body.text.strip():
+        raise HTTPException(status_code=400, detail="empty message")
+    try:
+        target = await send_message(run, body.text.strip(), body.targetId)
+    except ValueError as e:
+        raise HTTPException(status_code=409, detail=str(e))
+    return {"ok": True, "targetId": target}
+
+
+@app.post("/runs/{run_id}/stop")
+async def run_stop(run_id: str) -> dict:
+    run = RUNS.get(run_id)
+    if run is None:
+        raise HTTPException(status_code=404, detail="run not found")
+    sessions = await stop_run(run)
+    return {"stopped": True, "runId": run_id, "sessions": sessions}
+
+
+@app.post("/stop-all")
+async def post_stop_all() -> dict:
+    return {"stopped": await stop_all()}
 
 
 @app.get("/runs/{run_id}/events")

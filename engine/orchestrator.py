@@ -78,6 +78,10 @@ class Tracker:
             self.last_usage[node] = ev
             self.run.emit(ev)
         elif kind == "session.execution.succeeded":
+            fut = self.futures.get(data.get("sessionID"))
+            if fut is not None and fut.done():
+                self.finish_usage(node)
+                self.set_status(node, "done")
             self.resolve(data.get("sessionID"), "ok")
         elif kind in ("session.execution.failed", "session.execution.interrupted"):
             self.resolve(data.get("sessionID"), "error")
@@ -137,6 +141,7 @@ async def run_node(
         on_added()
     tracker.set_status(node_id, "queued")
     sid = await client.create_session(directory, title, refs[key], effort)
+    run.sessions[node_id] = sid
     fut = tracker.register(sid, node_id)
     tracker.set_status(node_id, "thinking")
     await client.prompt(sid, text)
@@ -170,6 +175,7 @@ async def run_live(run: Run, project_path: str) -> None:
     run.emit({"type": "run_started", "runId": run.id, "prompt": run.prompt, "startedAt": run.started * 1000})
 
     client = OpencodeClient()
+    run.client = client
     tracker = Tracker(run)
     listener = asyncio.create_task(tracker.listen(client))
     try:
@@ -230,9 +236,12 @@ async def run_live(run: Run, project_path: str) -> None:
         run.emit({"type": "log", "id": "delegator", "text": f"Run failed: {e}"})
         tracker.set_status("delegator", "error", note=str(e)[:200])
     finally:
-        run.emit({"type": "run_done", "runId": run.id, "durationMs": round((time.time() - run.started) * 1000)})
         listener.cancel()
-        await client.aclose()
+        # When stop_run cancelled us it emits run_done itself and closes the client after interrupting sessions.
+        if not run.stopping:
+            run.emit({"type": "run_done", "runId": run.id, "durationMs": round((time.time() - run.started) * 1000)})
+            run.client = None
+            await client.aclose()
 
 
 async def run_domain(run: Run, client: OpencodeClient, tracker: Tracker, refs: dict, directory: str, index: int, d: dict) -> None:

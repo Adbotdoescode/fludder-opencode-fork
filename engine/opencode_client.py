@@ -79,6 +79,17 @@ class OpencodeClient:
         resp = await self.http.post(f"/api/session/{session_id}/prompt", json={"text": text})
         resp.raise_for_status()
 
+    async def interrupt(self, session_id: str) -> bool:
+        resp = await self.http.post(f"/api/session/{session_id}/interrupt")
+        if resp.status_code >= 400:
+            return False
+        return bool(resp.json().get("interrupted"))
+
+    async def active_sessions(self) -> list[str]:
+        resp = await self.http.get("/api/session/active")
+        resp.raise_for_status()
+        return list((resp.json().get("data") or {}).keys())
+
     async def final_text(self, session_id: str) -> str:
         resp = await self.http.get(
             f"/api/session/{session_id}/message",

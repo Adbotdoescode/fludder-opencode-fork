@@ -32,6 +32,7 @@ export type DelegationState = {
   harness: string
   files: { path: string; absPath: string; mtime: number }[]
   filesRoot: string
+  stopped: boolean
 }
 
 export const DEFAULT_CONSTANTS: WaterConstants = {
@@ -82,6 +83,7 @@ function initial(): DelegationState {
     harness: "claude-code",
     files: [],
     filesRoot: "",
+    stopped: false,
   }
 }
 
@@ -141,6 +143,46 @@ function closeSource() {
 export function resetRun() {
   closeSource()
   setState({ ...initial(), constants: unwrap(state).constants })
+}
+
+export function runActive() {
+  return state.phase === "connecting" || state.phase === "running"
+}
+
+// The engine echoes the message into the event stream as a log, so no local log is added on success.
+export function sendMessage(text: string, targetId: string): Promise<void> {
+  if (!state.run?.runId) return Promise.resolve()
+  return fetch(`${ENGINE_URL}/runs/${state.run.runId}/message`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, targetId }),
+  })
+    .then(async (r) => {
+      if (r.ok) return
+      const body = await r.text()
+      setState(produce((s) => pushLog(s.logs, "delegator", "Message not delivered: " + body)))
+    })
+    .catch(() => undefined)
+}
+
+export function stopAll(): Promise<void> {
+  setState("stopped", true)
+  return fetch(`${ENGINE_URL}/stop-all`, { method: "POST" })
+    .then((r) => {
+      if (r.ok) return
+      finishStopped()
+    })
+    .catch(() => finishStopped())
+}
+
+function finishStopped() {
+  closeSource()
+  setState(
+    produce((s) => {
+      if (s.run) s.run.done = true
+      s.phase = "done"
+    }),
+  )
 }
 
 export function startRun(prompt: string, mode: RunMode, opts: { harness?: string; projectPath?: string } = {}): Promise<void> {

@@ -561,3 +561,118 @@
   margin-top: 4px;
   margin-bottom: 4px;
 }
+
+.ds-stopall {
+  background: #e5412d;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(229, 65, 45, 0.45);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.ds-stopall:hover {
+  background: #c9301d;
+  transform: translateY(-1px);
+}
+
+.ds-stopall--top {
+  position: fixed;
+  top: 14px;
+  right: 20px;
+  z-index: 45;
+}
+
+.ds-stopall--drawer {
+  padding: 5px 11px;
+  font-size: 10px;
+  box-shadow: none;
+}
+
+.ds-stopped-pill {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(20, 22, 26, 0.72);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.ds-drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ds-log-row--user {
+  align-self: flex-end;
+  max-width: 85%;
+  background: #15171a;
+  color: #f6f7f5;
+}
+
+.ds-log-row--user .ds-log-title,
+.ds-log-row--user .ds-log-time {
+  color: rgba(246, 247, 245, 0.6);
+}
+
+.ds-msg {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 6px;
+  border: 1px solid #dcded9;
+}
+
+.ds-target-chip {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  background: #15171a;
+  color: #fff;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 5px 10px;
+  cursor: pointer;
+  max-width: 120px;
+}
+
+.ds-msg-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: #15171a;
+}
+
+.ds-msg-send {
+  border: none;
+  border-radius: 999px;
+  width: 28px;
+  height: 28px;
+  background: #15171a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.ds-msg-send:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
