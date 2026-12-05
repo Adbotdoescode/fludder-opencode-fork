@@ -12,7 +12,7 @@ export function Composer(props: {
 }) {
   const platform = usePlatform()
   const [text, setText] = createSignal("")
-  const [demo, setDemo] = createSignal(true)
+  const [demo, setDemo] = createSignal(false)
   const [harness, setHarnessState] = createSignal(localStorage.getItem("ds.harness") ?? "claude-code")
   const [projectPath, setProjectPathState] = createSignal(localStorage.getItem("ds.projectPath") ?? "")
   const [switcherOpen, setSwitcherOpen] = createSignal(false)
