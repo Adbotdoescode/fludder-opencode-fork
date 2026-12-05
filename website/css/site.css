@@ -1,0 +1,1285 @@
+/* Flood Fill marketing site. Loaded after css/chrome.css, which supplies the chrome kit (.cr, .cr-btn, .cr-chip,
+   .cr-caption, ...) and its --cr-* tokens. This file adds the page layout and the site's own pieces only. */
+
+/* ---------- tokens ---------- */
+
+:root {
+  --site-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* chrome.css resolves --cr-font through this variable, so the kit's type follows the site font too */
+  --font-family-sans: var(--site-font);
+  --page: #eef3ee;
+  --water-1: #a8dbe6;
+  --water-2: #6fb8d2;
+  --water-3: #2b7bd8;
+  --sage: #7aa77f;
+  --sage-soft: #dfeadf;
+}
+
+/* ---------- base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* sage drifting into pond blue towards the bottom of the page */
+  background-color: var(--page);
+  background-image: linear-gradient(180deg, #f3f6f2 0%, #e7efe8 45%, #e4eef0 100%);
+  color: var(--cr-ink-2);
+  font-family: var(--site-font);
+  font-size: 16.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* the construction grid sits under everything; the radial mask fades it out away from the top of the page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(40, 60, 95, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 60, 95, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(40, 60, 95, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 60, 95, 0.03) 1px, transparent 1px);
+  background-size: 92px 92px, 92px 92px, 23px 23px, 23px 23px;
+  background-position: 22px 14px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 100%);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--cr-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--cr-line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--cr-accent);
+  outline-offset: 3px;
+}
+
+/* buttons, navigation and cards are not prose links */
+a.cr-btn,
+.nav-links a,
+.footer-links a,
+.source a {
+  text-decoration: none;
+}
+
+a.cr-btn:not(.cr-btn--primary):not(.cr-btn--danger) {
+  color: var(--cr-ink);
+  background: var(--cr-surface);
+}
+
+::selection {
+  background: rgba(43, 123, 216, 0.2);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* OS gating: the HTML carries both variants, JS sets data-os on <html> */
+html:not([data-os="other"]) [data-show-on="other"] {
+  display: none !important;
+}
+
+html[data-os="other"] [data-show-on="mac"] {
+  display: none !important;
+}
+
+/* the shared content column */
+.wrap {
+  width: min(1180px, 100% - 40px);
+  margin-inline: auto;
+}
+
+/* ---------- reveal on scroll (only when JS has marked <html> as js) ---------- */
+
+html.js .reveal {
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms),
+    translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 0.2s ease;
+}
+
+html.js .reveal.is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* stagger: 60ms per child. The delay lives in a variable so hover transitions on features stay immediate. */
+.steps > :nth-child(2),
+.features > :nth-child(2),
+.stats > :nth-child(2) {
+  --reveal-delay: 60ms;
+}
+
+.steps > :nth-child(3),
+.features > :nth-child(3),
+.stats > :nth-child(3) {
+  --reveal-delay: 120ms;
+}
+
+.features > :nth-child(4) {
+  --reveal-delay: 180ms;
+}
+
+.features > :nth-child(5) {
+  --reveal-delay: 240ms;
+}
+
+.features > :nth-child(6) {
+  --reveal-delay: 300ms;
+}
+
+.features > :nth-child(7) {
+  --reveal-delay: 360ms;
+}
+
+.features > :nth-child(8) {
+  --reveal-delay: 420ms;
+}
+
+/* ---------- nav ---------- */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    padding 0.25s ease,
+    margin 0.25s ease;
+}
+
+/* once the page scrolls, the bar becomes a light glass pill */
+.nav.is-scrolled .nav-inner {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--cr-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: var(--cr-shadow-sm);
+}
+
+.nav-brand {
+  height: 34px;
+  padding: 0 14px 0 12px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--cr-ink);
+}
+
+.nav-cta {
+  flex: none;
+}
+
+/* a 10px water drop: a blue ellipse with a tip and a highlight */
+.brand-drop {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 12px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85) 0, rgba(255, 255, 255, 0) 30%),
+    linear-gradient(180deg, #5aa2f0, #1f6fd0);
+  box-shadow: 0 1px 2px rgba(31, 111, 208, 0.4);
+}
+
+.nav-links {
+  display: flex;
+  gap: 26px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--cr-ink-2);
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: var(--cr-ink);
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  padding-top: 120px;
+  text-align: center;
+}
+
+/* falling rain behind the hero text; the mask fades it out above the stats */
+.hero-rain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent 90%);
+  mask-image: linear-gradient(#000 55%, transparent 90%);
+}
+
+.hero-inner,
+.hero-shot,
+.stats {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-chip {
+  margin-bottom: 22px;
+}
+
+.hero-title {
+  font-size: clamp(56px, 9vw, 120px);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--cr-ink);
+  text-wrap: balance;
+}
+
+.hero-tag {
+  max-width: 900px;
+  margin: 18px auto 0;
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--cr-ink);
+}
+
+.hero-tag-em {
+  color: var(--water-3);
+  text-decoration: underline wavy;
+  text-decoration-color: rgba(43, 123, 216, 0.45);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.hero-lede {
+  max-width: 620px;
+  margin: 22px auto 0;
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: var(--cr-ink-2);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.btn-lg {
+  height: 46px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+
+.btn-xl {
+  height: 56px;
+  padding: 0 28px;
+  font-size: 16.5px;
+}
+
+.hero-meta {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cr-ink-3);
+}
+
+/* the product screenshot in its liquid-metal frame, with construction guides */
+.hero-shot {
+  margin: 64px auto 0;
+}
+
+.frame {
+  --frame-guide: rgba(40, 60, 95, 0.25);
+  --frame-tick: rgba(30, 48, 80, 0.6);
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.frame-guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* the frame's top and bottom edges, extended 40px past the left and right sides */
+.frame-guides::before {
+  content: "";
+  position: absolute;
+  left: -40px;
+  right: -40px;
+  top: 0;
+  bottom: 0;
+  border-top: 1px dashed var(--frame-guide);
+  border-bottom: 1px dashed var(--frame-guide);
+}
+
+/* two vertical guides, 30px in from each side, extended 28px past the top and bottom */
+.frame-guides::after {
+  content: "";
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: -28px;
+  bottom: -28px;
+  border-left: 1px dashed var(--frame-guide);
+  border-right: 1px dashed var(--frame-guide);
+}
+
+/* registration ticks where the extended guides end */
+.frame-tick {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--frame-tick), var(--frame-tick)) center / 11px 1px no-repeat,
+    linear-gradient(var(--frame-tick), var(--frame-tick)) center / 1px 11px no-repeat;
+}
+
+.frame-tick[data-corner="tl"] {
+  top: -5px;
+  left: -45px;
+}
+
+.frame-tick[data-corner="tr"] {
+  top: -5px;
+  right: -45px;
+}
+
+.frame-tick[data-corner="bl"] {
+  bottom: -5px;
+  left: -45px;
+}
+
+.frame-tick[data-corner="br"] {
+  bottom: -5px;
+  right: -45px;
+}
+
+/* the chrome rim sits over the screenshot; nothing scrolls inside it, so it can clip */
+.frame-rim {
+  --cr-rim: 3px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: var(--cr-inset), var(--cr-shadow), 0 50px 120px rgba(20, 40, 60, 0.25);
+}
+
+.frame-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-shot figcaption {
+  max-width: 640px;
+  margin: 18px auto 0;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* headline numbers under the hero shot */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 56px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  padding: 22px 24px;
+  text-align: left;
+}
+
+.stat-num {
+  display: block;
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cr-ink);
+}
+
+.stat-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--cr-ink-2);
+}
+
+/* ---------- sections ---------- */
+
+.section {
+  position: relative;
+  padding: 120px 0;
+}
+
+/* a pond-water band across the full width */
+.section--water {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(111, 184, 210, 0.12) 18%,
+    rgba(111, 184, 210, 0.16) 82%,
+    transparent
+  );
+}
+
+.section-head {
+  max-width: 720px;
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--water-3);
+}
+
+.section-title {
+  margin: 0 0 16px;
+  font-size: clamp(30px, 4.2vw, 48px);
+  line-height: 1.08;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: var(--cr-ink);
+  text-wrap: balance;
+}
+
+.section-lede {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--cr-ink-2);
+}
+
+/* ---------- how it works ---------- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 0;
+  overflow: hidden;
+}
+
+.step-num {
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--cr-well);
+  font-family: var(--cr-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--cr-ink-3);
+}
+
+.step-title {
+  margin: 14px 0 8px;
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--cr-ink);
+}
+
+.step-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cr-ink-2);
+}
+
+/* the mock controls are not buttons: they show the state, they do nothing */
+.step-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 18px;
+}
+
+.step-controls .cr-btn {
+  cursor: default;
+}
+
+.step-controls .cr-btn:hover {
+  transform: none;
+  filter: none;
+}
+
+/* the screenshot runs to the card's edges and peeks out of the bottom, cropped by the card */
+.step-shot {
+  display: block;
+  width: calc(100% + 52px);
+  max-width: none;
+  height: auto;
+  margin: auto -26px 0;
+  border-radius: 14px 14px 0 0;
+  box-shadow:
+    0 -1px 0 var(--cr-line),
+    0 10px 30px rgba(20, 30, 50, 0.12);
+  translate: 0 6px;
+}
+
+/* ---------- water ---------- */
+
+.water {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.water-copy p + p {
+  margin-top: 16px;
+}
+
+.sources {
+  display: grid;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.source {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+}
+
+.source a {
+  font-size: 15px;
+  font-weight: 620;
+  color: var(--cr-ink);
+}
+
+.source a:hover {
+  text-decoration: underline;
+}
+
+.source-value {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  color: var(--water-3);
+}
+
+.source-note {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--cr-ink-3);
+}
+
+.water-copy a {
+  color: var(--water-3);
+}
+
+.water-note {
+  margin-top: 22px;
+  padding-left: 12px;
+  border-left: 2px solid var(--water-2);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cr-ink-3);
+}
+
+/* the calculator stays in view while the copy beside it scrolls */
+.calc {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  display: grid;
+  gap: 18px;
+  padding: 26px;
+}
+
+.calc-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calc-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.calc-slider output {
+  min-width: 92px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  color: var(--cr-ink);
+}
+
+.calc-slider input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.calc-slider input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cr-well);
+  box-shadow:
+    inset 0 1px 2px rgba(60, 75, 100, 0.2),
+    inset 0 0 0 0.5px var(--cr-line);
+}
+
+.calc-slider input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cr-well);
+  box-shadow:
+    inset 0 1px 2px rgba(60, 75, 100, 0.2),
+    inset 0 0 0 0.5px var(--cr-line);
+}
+
+/* the thumb matches the app's toggle thumb */
+.calc-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #ffffff 0%, #f1f3f7 45%, #dde1e8 100%);
+  box-shadow:
+    0 1px 3px rgba(20, 30, 50, 0.4),
+    0 0 0 0.5px rgba(20, 30, 50, 0.35);
+}
+
+.calc-slider input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #ffffff 0%, #f1f3f7 45%, #dde1e8 100%);
+  box-shadow:
+    0 1px 3px rgba(20, 30, 50, 0.4),
+    0 0 0 0.5px rgba(20, 30, 50, 0.35);
+}
+
+.calc-slider input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--cr-accent);
+  outline-offset: 2px;
+}
+
+.calc-slider input[type="range"]:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--cr-accent);
+  outline-offset: 2px;
+}
+
+.bar-row,
+.budget {
+  display: grid;
+  gap: 6px;
+}
+
+.bar-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--cr-ink-2);
+}
+
+.bar-label strong {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  color: var(--cr-ink);
+}
+
+.bar,
+.bar--budget {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--cr-well);
+  box-shadow:
+    inset 0 1px 2px rgba(60, 75, 100, 0.16),
+    inset 0 0 0 0.5px var(--cr-line);
+}
+
+.bar-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bar-fill--big {
+  background: linear-gradient(90deg, #8e98a8, #555e6b);
+}
+
+.bar-fill--ff {
+  background: linear-gradient(90deg, var(--water-1), var(--water-2), var(--water-3));
+}
+
+/* the budget bar is the one place the red accent fills a shape */
+.bar-fill--budget {
+  background: linear-gradient(90deg, rgba(212, 65, 44, 0.7), var(--cr-danger));
+}
+
+.calc-result {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calc-saved {
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: var(--cr-ink);
+}
+
+.calc-relatable {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--cr-ink-2);
+}
+
+.calc-foot {
+  margin: 0;
+}
+
+/* ---------- features ---------- */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  padding: 22px;
+}
+
+.feature:hover {
+  transform: translateY(-2px);
+}
+
+.feature-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--cr-raise);
+  box-shadow:
+    inset 0 0 0 0.5px var(--cr-line-strong),
+    0 1px 2px rgba(20, 30, 50, 0.08);
+  color: var(--water-3);
+}
+
+.feature-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.feature-title {
+  margin: 14px 0 6px;
+  font-size: 16.5px;
+  line-height: 1.3;
+  font-weight: 680;
+  color: var(--cr-ink);
+}
+
+.feature-text {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--cr-ink-2);
+}
+
+/* ---------- download ---------- */
+
+.download {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 48px;
+  padding: 48px;
+}
+
+.download-main,
+.install {
+  position: relative;
+  z-index: 1;
+}
+
+.download-cta {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.dl-meta {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cr-ink-3);
+}
+
+.dl-warn {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--cr-warn);
+}
+
+.dl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.dl-alt {
+  font-size: 14px;
+  color: var(--cr-ink-2);
+  text-decoration: underline;
+}
+
+.install {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.install-step {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: start;
+  gap: 14px;
+}
+
+.install-step > div {
+  min-width: 0;
+}
+
+.install-num {
+  display: grid;
+  place-items: center;
+  justify-self: start;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cr-surface);
+  box-shadow:
+    var(--cr-inset),
+    0 0 0 0.5px var(--cr-line-strong);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cr-ink);
+}
+
+.install-step strong {
+  display: block;
+  font-size: 15.5px;
+  line-height: 1.4;
+  font-weight: 650;
+  color: var(--cr-ink);
+}
+
+.install-step p {
+  margin-top: 4px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--cr-ink-2);
+}
+
+.cmd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 8px 8px 14px;
+}
+
+.cmd code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--cr-mono);
+  font-size: 13.5px;
+  color: var(--cr-ink);
+}
+
+.copy-btn {
+  flex: none;
+}
+
+.copy-btn[data-copied="true"] {
+  color: var(--cr-ok);
+}
+
+/* ---------- footer ---------- */
+
+/* the bottom padding leaves room for the flood band */
+.footer {
+  padding: 56px 0 150px;
+  border-top: 1px solid var(--cr-line);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-brand strong {
+  font-size: 15px;
+  color: var(--cr-ink);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-links a {
+  font-size: 14px;
+  color: var(--cr-ink-2);
+}
+
+.footer-links a:hover {
+  color: var(--cr-ink);
+  text-decoration: underline;
+}
+
+.footer-credits {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--cr-ink-3);
+}
+
+.footer-credits a {
+  color: var(--water-3);
+}
+
+/* ---------- flood band: fills from the bottom as the reader scrolls (--flood, 0..1, set on <html>) ---------- */
+
+.flood {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  height: calc(var(--flood, 0) * 110px);
+  /* hide the wave crest until the page has scrolled a little */
+  opacity: clamp(0, calc(var(--flood, 0) * 12), 1);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(111, 184, 210, 0.45), rgba(43, 123, 216, 0.55));
+  -webkit-backdrop-filter: blur(3px) saturate(1.3);
+  backdrop-filter: blur(3px) saturate(1.3);
+  transition: height 0.25s linear;
+}
+
+/* the wave sits just above the band's surface. It hides at zero height so the empty band shows no line. */
+.flood-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 16px;
+  opacity: clamp(0, calc(var(--flood, 0) * 1000), 1);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'%3E%3Cpath d='M0 8Q15 0 30 8T60 8T90 8T120 8V16H0Z' fill='%236fb8d2' fill-opacity='.45'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 120px 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flood-wave {
+    animation: flood-wave 6s linear infinite;
+  }
+}
+
+@keyframes flood-wave {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: 120px;
+  }
+}
+
+/* ---------- layout: laptops and tablets ---------- */
+
+@media (max-width: 960px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .water {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .calc {
+    position: static;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .download {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 759px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 96px;
+  }
+
+  .hero-actions > .cr-btn {
+    flex: 1 1 100%;
+  }
+
+  .frame-guides,
+  .frame-tick {
+    display: none;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  .download {
+    padding: 24px;
+  }
+
+  .download-cta > .btn-xl {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* long labels wrap on the largest button rather than overflow a 390px screen */
+@media (max-width: 480px) {
+  .btn-xl {
+    height: auto;
+    min-height: 56px;
+    padding: 12px 20px;
+    white-space: normal;
+    line-height: 1.3;
+    text-align: center;
+  }
+}
+
+/* ---------- reduced motion: no reveal, no transforms, no sweeping animation ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js .reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .feature:hover {
+    transform: none;
+  }
+
+  .bar-fill {
+    transition: none;
+  }
+}
+
+/* ---------- dark: the same kit tokens (chrome.css) with the page and water retuned ---------- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #12171c;
+  }
+
+  body {
+    background-color: var(--page);
+    background-image: linear-gradient(180deg, #12171c 0%, #0f1a1d 100%);
+  }
+
+  body::before {
+    background-image:
+      linear-gradient(rgba(190, 210, 240, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(190, 210, 240, 0.05) 1px, transparent 1px),
+      linear-gradient(rgba(190, 210, 240, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(190, 210, 240, 0.025) 1px, transparent 1px);
+  }
+
+  .hero-tag-em {
+    color: #79b8f5;
+    text-decoration-color: rgba(90, 162, 240, 0.5);
+  }
+
+  .eyebrow {
+    color: #79b8f5;
+  }
+
+  .source-value {
+    color: #79b8f5;
+  }
+
+  .water-copy a {
+    color: #79b8f5;
+  }
+
+  .section--water {
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(111, 184, 210, 0.07) 18%,
+      rgba(111, 184, 210, 0.09) 82%,
+      transparent
+    );
+  }
+
+  .frame {
+    --frame-guide: rgba(190, 210, 240, 0.25);
+    --frame-tick: rgba(200, 218, 242, 0.6);
+  }
+
+  .frame-rim {
+    box-shadow: var(--cr-inset), var(--cr-shadow), 0 50px 120px rgba(0, 0, 0, 0.4);
+  }
+
+  .step-shot {
+    box-shadow:
+      0 -1px 0 var(--cr-line),
+      0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .flood {
+    background: linear-gradient(180deg, rgba(42, 96, 130, 0.5), rgba(22, 66, 142, 0.6));
+  }
+
+  .flood-wave {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'%3E%3Cpath d='M0 8Q15 0 30 8T60 8T90 8T120 8V16H0Z' fill='%233f7fa6' fill-opacity='.5'/%3E%3C/svg%3E");
+  }
+}

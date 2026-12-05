@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" data-os="mac">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flood Fill · Big model plans. Small models type.</title>
+    <meta name="description" content="Flood Fill is a macOS desktop agent harness. A big model plans the project, small models write the code, and a 3D school floods as your water use climbs.">
+    <meta name="theme-color" content="#eef3ee" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#161b21" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Flood Fill · Big model plans. Small models type.">
+    <meta property="og:description" content="Flood Fill is a macOS desktop agent harness. A big model plans the project, small models write the code, and a 3D school floods as your water use climbs.">
+    <meta property="og:image" content="assets/hero-run.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Flood Fill · Big model plans. Small models type.">
+    <meta name="twitter:description" content="Less water, same code. A desktop agent harness that lets small models write most of the tokens.">
+    <meta name="twitter:image" content="assets/hero-run.jpg">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%232b7bd8' d='M8 1.5c2.6 3.1 4.2 5.5 4.2 7.6a4.2 4.2 0 0 1-8.4 0C3.8 7 5.4 4.6 8 1.5z'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/chrome.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/site.js" defer></script>
+  </head>
+  <body>
+    <div class="flood" aria-hidden="true"><div class="flood-wave"></div></div>
+
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="cr cr-btn nav-brand" href="#top"><span class="brand-drop"></span>Flood Fill</a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#how">How it works</a>
+          <a href="#water">Water</a>
+          <a href="#features">Features</a>
+          <a href="#download">Download</a>
+        </nav>
+        <a class="cr cr-btn cr-btn--primary cr-btn--sm nav-cta" href="#download">Download</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <canvas id="rain" class="hero-rain" aria-hidden="true"></canvas>
+        <div class="wrap hero-inner">
+          <span class="cr cr-chip hero-chip"><span class="cr-dot" data-tone="ok" data-pulse="true"></span><span>Built for HackTheRidge 2026</span></span>
+          <h1 class="hero-title">Flood Fill</h1>
+          <p class="hero-tag">Big model plans. Small models type. <span class="hero-tag-em">Less water, same code.</span></p>
+          <p class="hero-lede">Opus plans your project and hands the typing to Haiku agents. Every agent is a cloud over a 3D model of Iroquois Ridge High School, and the school floods as your day's water use climbs.</p>
+          <div class="hero-actions">
+            <a class="cr cr-btn cr-btn--primary btn-lg" data-show-on="mac" href="https://github.com/Adbotdoescode/flood-fill/releases/latest/download/Flood-Fill-macOS-arm64.zip"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.8v7.4M4.6 7 8 10.4 11.4 7M3 13.2h10"/></svg>Download for macOS</a>
+            <a class="cr cr-btn cr-btn--primary btn-lg" data-show-on="other" href="https://github.com/Adbotdoescode/flood-fill#readme">Build from source</a>
+            <a class="cr cr-btn btn-lg" href="#how">See how it works</a>
+          </div>
+          <p class="hero-meta" data-show-on="mac">Apple Silicon · v0.1.0 · free and open source</p>
+          <p class="hero-meta" data-show-on="other">macOS only for now. Windows and Linux can build from source.</p>
+        </div>
+
+        <figure class="wrap hero-shot">
+          <div class="frame">
+            <span class="frame-guides" aria-hidden="true"></span>
+            <span class="frame-tick" data-corner="tl" aria-hidden="true"></span>
+            <span class="frame-tick" data-corner="tr" aria-hidden="true"></span>
+            <span class="frame-tick" data-corner="bl" aria-hidden="true"></span>
+            <span class="frame-tick" data-corner="br" aria-hidden="true"></span>
+            <div class="cr cr--lift frame-rim">
+              <img class="frame-img" src="assets/hero-run.jpg" width="1440" height="900" alt="A live Flood Fill run: a 3D model of Iroquois Ridge High School with agent clouds hovering over the buildings, some of them raining, and pond-blue water rising across the campus." fetchpriority="high">
+            </div>
+          </div>
+          <figcaption class="cr-caption">A live run. The Delegator (Opus) sits in the middle, with team leads and Haiku workers around it, and the pond-blue flood rises across the campus as the day's water use climbs.</figcaption>
+        </figure>
+
+        <ul class="wrap stats">
+          <li class="cr cr-panel stat reveal"><span class="stat-num">26–52%</span><span class="stat-label">less water than one big model on our recorded runs</span></li>
+          <li class="cr cr-panel stat reveal"><span class="stat-num">0.3×</span><span class="stat-label">Haiku's water weight next to Opus in our model</span></li>
+          <li class="cr cr-panel stat reveal"><span class="stat-num">250 L</span><span class="stat-label">daily budget before the school is fully flooded</span></li>
+        </ul>
+      </section>
+
+      <section id="how" class="section">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">How it works</p>
+            <h2 class="section-title">Describe it. The Delegator plans it. Clouds build it.</h2>
+            <p class="section-lede">Three steps from a prompt to a finished project. Nothing big runs until you have seen the estimate.</p>
+          </header>
+          <ol class="steps">
+            <li class="cr cr-panel cr--grid step reveal">
+              <span class="step-num">01</span>
+              <h3 class="step-title">Describe what you want built</h3>
+              <p class="step-text">Type a prompt and pick a folder, or press Start run for a recorded demo.</p>
+              <img class="step-shot" src="assets/step-describe.jpg" width="1440" height="900" alt="The Flood Fill start screen with the prompt box labelled Describe what you want built." loading="lazy">
+            </li>
+            <li class="cr cr-panel cr--grid step reveal">
+              <span class="step-num">02</span>
+              <h3 class="step-title">The Delegator sizes and plans</h3>
+              <p class="step-text">Opus scans the folder and decides how big the job really is. A one-line fix gets one worker. A full project gets team leads and workers. You see an estimate of water and cost before anything runs, and you can Continue or Cancel.</p>
+              <img class="step-shot" src="assets/step-estimate.jpg" width="1440" height="900" alt="The Ready to start? estimate dialog, showing about 100 L of water and an estimate 52% lower than one big model doing the same job." loading="lazy">
+            </li>
+            <li class="cr cr-panel cr--grid step reveal">
+              <span class="step-num">03</span>
+              <h3 class="step-title">Clouds rain while agents build</h3>
+              <p class="step-text">Each agent is a cloud over the school. It rains as it burns tokens, and the flood rises. Hit Stop all to halt every agent at once, or open the chat and talk to the Delegator, or any agent, mid-run.</p>
+              <div class="step-controls">
+                <span class="cr cr-btn cr-btn--danger cr-btn--sm"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor" stroke="none"/></svg>Stop all</span>
+                <span class="cr cr-chip"><span class="cr-dot" data-tone="info"></span><span>Talk to the Delegator</span></span>
+              </div>
+              <img class="step-shot" src="assets/water-stats.jpg" width="1440" height="900" alt="The Water and cost panel during a run, showing the water used so far, the cost, and the share of the daily budget." loading="lazy">
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="water" class="section section--water">
+        <div class="wrap water">
+          <div class="water-copy reveal">
+            <p class="eyebrow">The water model</p>
+            <h2 class="section-title">Why small models save water</h2>
+            <p>Data centres use water to cool the chips, and power stations use water to make the electricity that feeds them. So every token an AI writes has a water cost.</p>
+            <p>Bigger models need more compute for every token they produce. Flood Fill keeps the big model on the short part of the work, the planning and the review, and lets small models write most of the tokens.</p>
+            <p>A single big model doing everything also re-reads more context. It carries the whole project in every call, so it burns more tokens for the same work.</p>
+            <p>How we count: we start from 0.12 mL per output token, rounded up from Mistral's figure, then multiply by 1.5 on purpose. That gives 0.18 mL for an Opus token. Haiku is weighted at 0.3× Opus.</p>
+            <ol class="sources">
+              <li class="cr-card source">
+                <a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference" target="_blank" rel="noopener">Google: measuring the environmental impact of AI inference</a>
+                <span class="source-value">~0.26 mL per prompt</span>
+                <span class="source-note">Google, May 2025. The median Gemini text prompt. Counts data-centre cooling only.</span>
+              </li>
+              <li class="cr-card source">
+                <a href="https://arxiv.org/abs/2304.03271" target="_blank" rel="noopener">Li et al., Making AI Less Thirsty</a>
+                <span class="source-value">~17 mL per response</span>
+                <span class="source-note">A medium-length GPT-3 response. Counts cooling and power-station water.</span>
+              </li>
+              <li class="cr-card source">
+                <a href="https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai" target="_blank" rel="noopener">Mistral and Carbone 4, Le Chat life-cycle analysis</a>
+                <span class="source-value">~45 mL per 400 tokens</span>
+                <span class="source-note">A 2025 life-cycle analysis of one 400-token reply. The figure we round from.</span>
+              </li>
+            </ol>
+            <p class="water-note">These are estimates, and they are deliberately high: we would rather overstate the water than hide it.</p>
+          </div>
+
+          <div class="cr cr-panel cr--lift calc reveal">
+            <div class="calc-head">
+              <h3 class="cr-title">Try a project size</h3>
+              <span class="cr-caption">Output tokens the agents write</span>
+            </div>
+            <label class="calc-slider" for="calc-tokens">
+              <input id="calc-tokens" type="range" min="20000" max="2000000" step="10000" value="400000" aria-label="Output tokens the agents write">
+              <output id="calc-tokens-out" for="calc-tokens">400k tokens</output>
+            </label>
+            <div class="bar-row">
+              <div class="bar-label"><span>One big model</span><strong id="calc-big">–</strong></div>
+              <div class="bar"><span class="bar-fill bar-fill--big" id="calc-big-bar"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Flood Fill (Opus plans, Haiku types)</span><strong id="calc-ff">–</strong></div>
+              <div class="bar"><span class="bar-fill bar-fill--ff" id="calc-ff-bar"></span></div>
+            </div>
+            <div class="calc-result cr-well"><span class="calc-saved" id="calc-saved">–</span><span class="calc-relatable" id="calc-relatable">–</span></div>
+            <div class="budget">
+              <div class="bar-label"><span>Share of the 250 L daily budget</span><strong id="calc-budget">–</strong></div>
+              <div class="bar bar--budget"><span class="bar-fill bar-fill--budget" id="calc-budget-bar"></span></div>
+            </div>
+            <p class="calc-foot cr-caption">Simplified: counts output tokens only. Real runs also pay for input and cache reads, so recorded savings are smaller (26–52%).</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">Features</p>
+            <h2 class="section-title">Everything in one calm window</h2>
+            <p class="section-lede">Planning, building, watching the map and keeping an eye on water, in one place.</p>
+          </header>
+          <ul class="features">
+            <li class="cr cr-panel feature reveal">
+              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="3.8" r="1.6"/><circle cx="3.8" cy="12" r="1.6"/><circle cx="12.2" cy="12" r="1.6"/><path d="M8 5.4v2.4M8 7.8 4.4 10.5M8 7.8l3.6 2.7"/></svg></span>
+              <h3 class="feature-title">Smart project sizing</h3>
+              <p class="feature-text">The Delegator sizes each job as trivial, small, medium or large, then plans only the agents it needs.</p>
+            </li>
+            <li class="cr cr-panel feature reveal">
+              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 8S4.2 3.8 8 3.8 14.2 8 14.2 8 11.8 12.2 8 12.2 1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.8"/></svg></span>
+              <h3 class="feature-title">A live 3D school</h3>
+              <p class="feature-text">Iroquois Ridge High School in Oakville, Ontario, built from OpenStreetMap data. Orbit, tilt, or follow a cloud.</p>
+            </li>
+            <li class="cr cr-panel feature reveal">
+              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2c2.3 2.7 3.7 4.7 3.7 6.7a3.7 3.7 0 0 1-7.4 0c0-2 1.4-4 3.7-6.7z"/></svg></span>
+              <h3 class="feature-title">Daily water budget</h3>
+              <p class="feature-text">The flood level tracks today's total across every run. Set your own budget. The default is 250 L.</p>
+            </li>
+            <li class="cr cr-panel feature reveal">
+              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.4 8 2.8l5.5 4.6M4 6.4v6.4h8V6.4M6.7 12.8V9.4h2.6v3.4"/></svg></span>
+              <h3 class="feature-title">Home and projects</h3>
+              <p class="feature-text">Every folder you have worked in, with its runs and agents, in one place.</p>
+            </li>
+            <li class="cr cr-panel feature reveal">
+              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13V8.5M6.3 13V4.5M9.7 13V7M13 13V3"/></svg></span>
+              <h3 class="feature-title">Stats</h3>
+              <p class="feature-text">Water, cost and tokens per run and all-time, next to what one big model would have used.</p>
+            </li>
+            <li class="cr cr-panel feature reveal">
+              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/></svg></span>
+              <h3 class="feature-title">Settings for veterans</h3>
+              <p class="feature-text">Choose the model for each role, the effort level, whether to skip the estimate, and your daily budget.</p>
+            </li>
+            <li class="cr cr-panel feature reveal">
+              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 4.2a1.4 1.4 0 0 1 1.4-1.4h8a1.4 1.4 0 0 1 1.4 1.4v5a1.4 1.4 0 0 1-1.4 1.4H7.4L4.6 13v-2.4H4a1.4 1.4 0 0 1-1.4-1.4z"/></svg></span>
+              <h3 class="feature-title">In-house chat</h3>
+              <p class="feature-text">Talk to the Delegator or any agent without leaving the map.</p>
+            </li>
+            <li class="cr cr-panel feature reveal">
+              <span class="feature-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3" width="11.6" height="10" rx="1.6"/><path d="M5 6.6 7 8.2 5 9.8M8.6 10h2.4"/></svg></span>
+              <h3 class="feature-title">Your Claude Code login</h3>
+              <p class="feature-text">Live runs use your own Claude Code subscription, with nothing to configure. Demo mode needs no login.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="download" class="section">
+        <div class="wrap">
+          <div class="cr cr-panel cr--grid cr--lift download reveal">
+            <span class="cr-ticks" aria-hidden="true"></span>
+            <div class="download-main">
+              <p class="eyebrow">Download</p>
+              <h2 class="section-title">Get Flood Fill</h2>
+              <div class="download-cta" data-show-on="mac">
+                <a class="cr cr-btn cr-btn--primary btn-xl" href="https://github.com/Adbotdoescode/flood-fill/releases/latest/download/Flood-Fill-macOS-arm64.zip"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.8v7.4M4.6 7 8 10.4 11.4 7M3 13.2h10"/></svg>Download for macOS (Apple Silicon)</a>
+                <p class="dl-meta">v0.1.0 · Flood-Fill-macOS-arm64.zip · needs macOS on an M-series chip</p>
+                <p id="arch-note" class="dl-warn" hidden>This looks like an Intel Mac. The download is built for Apple Silicon only; build from source instead.</p>
+              </div>
+              <div class="download-cta" data-show-on="other">
+                <span class="cr cr-chip"><span class="cr-dot" data-tone="warn"></span><span>macOS only for now</span></span>
+                <p class="dl-meta">Flood Fill ships for Apple Silicon Macs today. On Windows or Linux you can build it from source.</p>
+                <div class="dl-row">
+                  <a class="cr cr-btn cr-btn--primary btn-lg" href="https://github.com/Adbotdoescode/flood-fill#readme">Build from source</a>
+                  <a class="dl-alt" href="https://github.com/Adbotdoescode/flood-fill/releases/latest/download/Flood-Fill-macOS-arm64.zip">Download the macOS build anyway</a>
+                </div>
+              </div>
+            </div>
+
+            <ol class="install">
+              <li class="install-step">
+                <span class="install-num">1</span>
+                <div>
+                  <strong>Unzip it</strong>
+                  <p>Double-click Flood-Fill-macOS-arm64.zip in Downloads.</p>
+                </div>
+              </li>
+              <li class="install-step">
+                <span class="install-num">2</span>
+                <div>
+                  <strong>Drag Flood Fill to Applications</strong>
+                  <p>Move the app into your Applications folder, then open it from there.</p>
+                </div>
+              </li>
+              <li class="install-step">
+                <span class="install-num">3</span>
+                <div>
+                  <strong>First launch: right-click → Open</strong>
+                  <p>The app is not signed yet, so macOS asks once. Choose Open.</p>
+                </div>
+              </li>
+              <li class="install-step">
+                <span class="install-num">4</span>
+                <div>
+                  <strong>Sign in to Claude Code</strong>
+                  <p>Live runs use your own Claude Code login. Run this in Terminal. Demo mode works without it.</p>
+                  <div class="cmd cr-well"><code>claude auth login</code><button class="cr cr-icon-btn copy-btn" type="button" data-copy="claude auth login" aria-label="Copy command"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.2" y="5.2" width="8" height="8" rx="1.6"/><path d="M10.8 5.2V4a1.4 1.4 0 0 0-1.4-1.4H4A1.4 1.4 0 0 0 2.6 4v5.4A1.4 1.4 0 0 0 4 10.8h1.2"/></svg></button></div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <span class="brand-drop"></span>
+          <strong>Flood Fill</strong>
+          <span class="cr-caption">Big model plans. Small models type. Less water, same code.</span>
+        </div>
+        <nav class="footer-links" aria-label="Project links">
+          <a href="https://github.com/Adbotdoescode/flood-fill" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Adbotdoescode/flood-fill/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Adbotdoescode/flood-fill#readme" target="_blank" rel="noopener">README</a>
+        </nav>
+        <p class="footer-credits">Built for HackTheRidge 2026 at Iroquois Ridge High School.<br>Built on <a href="https://github.com/sst/opencode" target="_blank" rel="noopener">opencode</a> (MIT).<br>3D campus from <a href="https://github.com/AenXeros/iroquois-ridge-3d" target="_blank" rel="noopener">github.com/AenXeros/iroquois-ridge-3d</a>.<br>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, ODbL. © <span id="year">2026</span> Flood Fill.</p>
+      </div>
+    </footer>
+  </body>
+</html>
