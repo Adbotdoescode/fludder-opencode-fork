@@ -40,7 +40,13 @@ async def create_run(body: CreateRunBody):
         from .orchestrator import run_live
 
         run = Run(run_id, body.prompt, record_path=FIXTURES_DIR / f"{run_id}.jsonl")
-        project_path = body.projectPath or os.getcwd()
+        # Blank or "." gets a fresh sandbox folder per run, so live agents never write into this repo.
+        raw = (body.projectPath or "").strip()
+        if raw in ("", "."):
+            project_path = os.path.join(os.path.expanduser("~/DelegationStationRuns"), run_id)
+        else:
+            project_path = os.path.abspath(os.path.expanduser(raw))
+        os.makedirs(project_path, exist_ok=True)
         spawn(run_live(run, body.prompt, project_path))
     RUNS[run_id] = run
     return {"runId": run_id}

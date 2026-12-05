@@ -15,10 +15,13 @@ from .water import WaterMeter
 
 OPENCODE_URL = os.environ.get("OPENCODE_URL", "http://127.0.0.1:4096")
 OPENCODE_PASSWORD = os.environ.get("OPENCODE_PASSWORD")
-OPUS = "claude-opus-5-5"
-HAIKU = "claude-haiku-5-5"
-FABLE = "claude-fable-5-2"
-PROVIDER = "anthropic"
+# PROVIDER "claude-agent" runs every node through the local Claude Code login (opencode's Claude Agent provider);
+# there the model ids are Claude Code aliases ("opus", "haiku"). "anthropic" uses ANTHROPIC_API_KEY instead.
+PROVIDER = os.environ.get("OPENCODE_PROVIDER", "claude-agent")
+_AGENT = PROVIDER == "claude-agent"
+OPUS = os.environ.get("DS_OPUS_MODEL", "opus" if _AGENT else "claude-opus-5-5")
+HAIKU = os.environ.get("DS_HAIKU_MODEL", "haiku" if _AGENT else "claude-haiku-5-5")
+FABLE = os.environ.get("DS_FABLE_MODEL", "claude-fable-5-2")
 MAX_DOMAINS = 4
 MAX_WORKERS = 3
 SESSION_TIMEOUT = 900

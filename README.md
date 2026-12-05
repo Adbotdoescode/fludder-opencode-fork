@@ -13,7 +13,7 @@
 An agent organizer on top of opencode: a big model plans, small Haiku models write the code, and every agent is drawn as a cloud raining onto a 3D Iroquois Ridge High School that floods as the run burns water.
 
 1. Install: `bun install` then `python3 -m venv engine/.venv && engine/.venv/bin/pip install -r engine/requirements.txt`
-2. Harness (live mode only): `ANTHROPIC_API_KEY=... OPENCODE_PASSWORD=secret bun run dev serve --port 4096`
+2. Harness (live mode only): `OPENCODE_PASSWORD=secret bun run dev serve --port 4096`, then once: `curl -u opencode:secret -X POST localhost:4096/api/integration/claude-agent/connect/external -H 'content-type: application/json' -d '{"methodID":"claude-login"}'` (runs every agent through your local Claude Code login; set `OPENCODE_PROVIDER=anthropic` + `ANTHROPIC_API_KEY` to use an API key instead)
 3. Engine: `OPENCODE_PASSWORD=secret engine/.venv/bin/python -m engine` (serves http://localhost:8787)
 4. Web app: `cd packages/app && bunx vite --port 4444`, then open http://localhost:4444/
 5. Type a project rundown and press Enter. Leave DEMO on to replay `engine/fixtures/demo-run.jsonl` (offline, no tokens); switch it off for a live run through opencode.
